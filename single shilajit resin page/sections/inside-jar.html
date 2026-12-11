@@ -1,0 +1,100 @@
+<!-- BlackRoc: "What's inside every jar" orbit section -->
+<section class="bri" id="bri-inside" aria-labelledby="bri-title">
+  <style>
+    .bri{--g:#c5a028;--gd:#8f7118;position:relative;overflow:hidden;padding:100px 0;background:radial-gradient(700px 500px at 75% 50%,rgba(197,160,40,.16),transparent 70%),#fcfaf5;color:#111;font-family:Inter,sans-serif}
+    .bri *{box-sizing:border-box}
+    .bri__wrap{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+    .bri__eyebrow{font:700 12px Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gd)}
+    .bri h2.bri__title{margin:14px 0 0;font:800 clamp(32px,4.2vw,52px)/1.02 'Parkinsans',sans-serif !important;letter-spacing:-.035em;text-transform:uppercase;color:#111}
+    .bri__title em{font-style:normal;color:var(--g)}
+    .bri p.bri__sub{margin:16px 0 0;max-width:470px;font-size:16.5px;line-height:1.65;color:#555}
+    .bri__stats{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:12px;max-width:470px}
+    .bri__stat{display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:18px;background:#fff;border:1px solid rgba(197,160,40,.25);box-shadow:0 8px 24px rgba(17,17,17,.05);
+      opacity:0;transform:translateX(-24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+    .bri.is-in .bri__stat{opacity:1;transform:none}
+    .bri__stat:hover{box-shadow:0 12px 30px rgba(197,160,40,.18)}
+    .bri__num{min-width:118px;font:800 34px/1 'Parkinsans',sans-serif;letter-spacing:-.03em;color:var(--g);font-variant-numeric:tabular-nums}
+    .bri__lbl b{display:block;font:700 15px Inter,sans-serif;color:#111}
+    .bri__lbl span{display:block;margin-top:3px;font-size:13px;color:#777}
+    .bri__bar{height:4px;margin-top:8px;border-radius:4px;background:rgba(197,160,40,.15);overflow:hidden}
+    .bri__bar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--gd),var(--g),#e9cf7a);transition:width 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+
+    /* orbit */
+    .bri__orbit{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto}
+    .bri__ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(197,160,40,.45)}
+    .bri__ring--2{inset:14%;border-style:solid;border-color:rgba(197,160,40,.2)}
+    .bri__ring--3{inset:28%;border:0;background:radial-gradient(circle,rgba(197,160,40,.25),transparent 70%);animation:briGlow 4s ease-in-out infinite}
+    @keyframes briGlow{50%{transform:scale(1.08);opacity:.7}}
+    .bri__core{position:absolute;inset:27%;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 1px rgba(197,160,40,.5),0 24px 50px rgba(17,17,17,.25);animation:briFloat 6s ease-in-out infinite}
+    .bri__core img{width:100%;height:100%;object-fit:cover;display:block}
+    @keyframes briFloat{50%{transform:translateY(-8px)}}
+    .bri__spin{position:absolute;inset:0;animation:briSpin 36s linear infinite}
+    .bri__chip{position:absolute;left:50%;top:50%;width:0;height:0;animation:briSpin 36s linear infinite reverse}
+    .bri__chip>span{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:100px;background:#111;color:#fff;white-space:nowrap;
+      font:600 13px Inter,sans-serif;box-shadow:0 10px 24px rgba(17,17,17,.2)}
+    .bri__chip b{color:#e9cf7a;font:800 14px 'Parkinsans',sans-serif}
+    .bri__spin:hover,.bri__spin:hover .bri__chip{animation-play-state:paused}
+    @keyframes briSpin{to{transform:rotate(360deg)}}
+
+    @media (max-width:900px){
+      .bri{padding:72px 0}
+      .bri__wrap{grid-template-columns:1fr;gap:40px}
+      .bri__head{text-align:center}.bri p.bri__sub,.bri__stats{margin-left:auto;margin-right:auto}
+      .bri__orbit{order:-1}
+      .bri__orbit{width:min(100%,340px)}.bri__spin{inset:15%}.bri__core{inset:31%}
+      .bri__chip>span{padding:7px 10px;gap:5px;font-size:10.5px!important}.bri__chip b{font-size:11px!important}
+      .bri__num{min-width:96px;font-size:28px}
+    }
+    @media (prefers-reduced-motion:reduce){.bri__spin,.bri__chip,.bri__core,.bri__ring--3{animation:none}.bri__stat{opacity:1;transform:none}}
+  </style>
+
+  <div class="bri__wrap">
+    <div class="bri__head">
+      <span class="bri__eyebrow">What&rsquo;s Inside</span>
+      <h2 class="bri__title" id="bri-title">Nature&rsquo;s Most <em>Mineral-Dense</em> Resin</h2>
+      <p class="bri__sub">No fillers. No binders. Just pure Himalayan resin &mdash; with every number independently verified in the lab.</p>
+      <ul class="bri__stats">
+        <li class="bri__stat"><span class="bri__num" data-to="76.5" data-dec="1" data-suf="%">0%</span><div class="bri__lbl" style="flex:1"><b>Fulvic Acid</b><span>Confirmed by Eurofins UK</span><div class="bri__bar"><i data-w="76.5"></i></div></div></li>
+        <li class="bri__stat" style="transition-delay:.12s"><span class="bri__num" data-to="81.8" data-dec="1" data-suf="%">0%</span><div class="bri__lbl" style="flex:1"><b>Total Humic Extract</b><span>Natural bioactive matrix</span><div class="bri__bar"><i data-w="81.8"></i></div></div></li>
+        <li class="bri__stat" style="transition-delay:.24s"><span class="bri__num" data-to="85" data-dec="0" data-suf="+">0+</span><div class="bri__lbl" style="flex:1"><b>Ionic Trace Minerals</b><span>From 16,000+ ft in the Himalayas</span><div class="bri__bar"><i data-w="85"></i></div></div></li>
+      </ul>
+    </div>
+
+    <div class="bri__orbit" aria-hidden="true">
+      <div class="bri__ring"></div><div class="bri__ring bri__ring--2"></div><div class="bri__ring bri__ring--3"></div>
+      <div class="bri__core"><img src="https://blackrocherbals.com/cdn/shop/files/how_to_use_1_b8d8e823-44ea-41ca-b051-55c8f00ccf93.webp?width=700" alt="" loading="lazy"></div>
+      <div class="bri__spin">
+        <div class="bri__chip" style="transform:rotate(0deg) translateY(-50%) rotate(0deg)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    var root=document.getElementById('bri-inside'); if(!root) return;
+    var chips=[['76.5%','Fulvic Acid'],['81.8%','Humic Extract'],['85+','Trace Minerals'],['0','Fillers'],['16,000 ft','Source'],['250&ndash;500mg','Daily Serving']];
+    var spin=root.querySelector('.bri__spin'), mq=window.matchMedia('(max-width:600px)');
+    function build(){
+      var list=mq.matches?[chips[0],chips[1],chips[2],chips[5]]:chips; spin.innerHTML='';
+      list.forEach(function(c,i){
+        var a=i*360/list.length, r=50, x=50+r*Math.sin(a*Math.PI/180), y=50-r*Math.cos(a*Math.PI/180);
+        var el=document.createElement('div'); el.className='bri__chip'; el.style.left=x+'%'; el.style.top=y+'%';
+        el.innerHTML='<span><b>'+c[0]+'</b>'+c[1]+'</span>'; spin.appendChild(el);
+      });
+    }
+    build(); if(mq.addEventListener) mq.addEventListener('change',build);
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function run(){
+      root.classList.add('is-in');
+      root.querySelectorAll('.bri__bar i').forEach(function(b){b.style.width=b.getAttribute('data-w')+'%'});
+      root.querySelectorAll('.bri__num').forEach(function(n){
+        var to=+n.getAttribute('data-to'),dec=+n.getAttribute('data-dec'),suf=n.getAttribute('data-suf'),t0=null,dur=reduce?0:1600;
+        function step(t){if(!t0)t0=t;var p=dur?Math.min(1,(t-t0)/dur):1;p=1-Math.pow(1-p,3);n.textContent=(to*p).toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)}
+        requestAnimationFrame(step);
+      });
+    }
+    if(!('IntersectionObserver' in window)){run();return}
+    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){run();io.disconnect()}},{threshold:.25}); io.observe(root);
+  })();
+  </script>
+</section>

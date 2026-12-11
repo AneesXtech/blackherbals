@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Parkinsans:wght@500;600;700;800&display=block');
+:root{--g:#c5a028;--gl:#e9cf7a;--ink:#070707;--mut:rgba(255,255,255,.68)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1500px;height:1500px;overflow:hidden}
+body{font-family:Inter,sans-serif;color:#fff;background:
+  radial-gradient(900px 700px at 80% 20%,rgba(197,160,40,.22),transparent 65%),
+  radial-gradient(800px 600px at 10% 100%,rgba(197,160,40,.12),transparent 70%),
+  linear-gradient(160deg,#141210 0%,#070707 55%,#0b0a08 100%);position:relative}
+body::after{content:"";position:absolute;inset:28px;border:1.5px solid rgba(197,160,40,.35);border-radius:28px;pointer-events:none}
+.logo{position:absolute;top:70px;left:90px;display:flex;align-items:center;gap:14px;font:700 22px Parkinsans;letter-spacing:.22em;color:var(--gl)}
+.logo img{height:64px}
+.eyebrow{font:600 24px Inter;letter-spacing:.32em;text-transform:uppercase;color:var(--g)}
+h1{font:800 96px/0.98 Parkinsans,sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--g)}
+.sub{font:500 30px/1.4 Inter;color:var(--mut)}
+.photo{border-radius:32px;overflow:hidden;border:2px solid rgba(197,160,40,.55);box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 60px rgba(197,160,40,.15);background:#e9e9e9}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border:1.5px solid rgba(197,160,40,.5);border-radius:100px;font:600 22px Inter;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.04)}
+.ico{flex:none;width:64px;height:64px;border-radius:50%;background:linear-gradient(145deg,#e9cf7a,#c5a028 55%,#8f7118);display:flex;align-items:center;justify-content:center;color:#111}
+.ico svg{width:34px;height:34px}
+.foot{position:absolute;left:90px;right:90px;bottom:70px;display:flex;justify-content:space-between;font:600 20px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.foot span{display:flex;align-items:center;gap:10px}
+.foot span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--g)}

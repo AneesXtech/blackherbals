@@ -1,0 +1,154 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap' rel=stylesheet><title>Preview</title></head><body style='margin:0'>
+
+
+
+<style>
+  #nys-p{--gold:#e9c46a;--gold2:#b8862b;--ink:#0b0b0d;--card:#16161a;--line:rgba(233,196,106,.22);--txt:#f5f1e8;--mut:#b9b3a6;--red:#dc2626;
+    position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 50% -10%,#2a2112 0%,var(--ink) 60%);color:var(--txt);
+    font-family:Inter,sans-serif;padding:clamp(48px,7vw,88px) 20px}
+  #nys-p *{box-sizing:border-box}
+  #nys-p .nys-spark{position:absolute;inset:0;pointer-events:none;background-image:
+    radial-gradient(2px 2px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 12%,#e9c46aaa 50%,transparent 51%),
+    radial-gradient(2px 2px at 88% 64%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 78%,#e9c46a99 50%,transparent 51%),
+    radial-gradient(1px 1px at 50% 40%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 64% 88%,#fff5 50%,transparent 51%);
+    animation:nysTw 4s ease-in-out infinite alternate}
+  @keyframes nysTw{from{opacity:.45}to{opacity:1}}
+  #nys-p .nys-wrap{position:relative;max-width:1180px;margin:0 auto;text-align:center}
+  #nys-p .nys-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:100px;
+    background:rgba(255,255,255,.04);font-size:13px;color:var(--txt);text-decoration:none}
+  #nys-p .nys-stars{color:#00b67a;letter-spacing:1px}
+  #nys-p .nys-eyebrow{margin:22px 0 6px;font:600 13px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  #nys-p h2.nys-title{margin:0;font:800 clamp(38px,6.4vw,76px)/1 "DM Sans",sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:var(--txt)}
+  #nys-p .nys-title span{background:linear-gradient(100deg,#f7e3a3,var(--gold) 40%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  #nys-p .nys-sub{max-width:620px;margin:16px auto 0;color:var(--mut);font-size:clamp(15px,1.6vw,18px);line-height:1.55}
+  #nys-p .nys-cd{display:flex;justify-content:center;gap:10px;margin:28px 0 8px}
+  #nys-p .nys-cd div{min-width:74px;padding:12px 8px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+  #nys-p .nys-cd b{display:block;font:700 30px/1 "DM Sans",sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+  #nys-p .nys-cd small{display:block;margin-top:6px;font-size:10px;letter-spacing:.18em;color:var(--mut)}
+  #nys-p .nys-cdlbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  #nys-p .nys-code{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:8px 8px 8px 18px;border:1.5px dashed var(--gold);border-radius:100px;font-size:14px}
+  #nys-p .nys-code strong{color:var(--gold);letter-spacing:.12em}
+  #nys-p .nys-code button{border:0;border-radius:100px;padding:8px 16px;background:var(--gold);color:#1a1405;font:700 12px Inter,sans-serif;cursor:pointer}
+  #nys-p .nys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:44px 0 0;text-align:left}
+  #nys-p .nys-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;
+    text-decoration:none;color:var(--txt);transition:transform .25s,border-color .25s}
+  #nys-p .nys-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+  #nys-p .nys-card .img{aspect-ratio:1;background:radial-gradient(circle at 50% 60%,#2b2416,#141417);display:flex;align-items:center;justify-content:center;padding:18px}
+  #nys-p .nys-card img{width:100%;height:100%;object-fit:contain}
+  #nys-p .nys-off{position:absolute;top:12px;left:12px;padding:5px 10px;border-radius:100px;background:var(--red);color:#fff;font:700 12px Inter,sans-serif}
+  #nys-p .nys-card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  #nys-p .nys-card h3{margin:0;font:600 16px/1.3 "DM Sans",sans-serif;color:var(--txt)}
+  #nys-p .nys-price{display:flex;gap:8px;align-items:baseline}
+  #nys-p .nys-price b{font-size:20px;color:var(--gold)}
+  #nys-p .nys-price s{font-size:14px;color:var(--mut)}
+  #nys-p .nys-card .go{margin-top:auto;padding:11px;border-radius:100px;text-align:center;background:rgba(233,196,106,.1);border:1px solid var(--line);font:600 13px Inter,sans-serif;color:var(--gold)}
+  #nys-p .nys-card:hover .go{background:var(--gold);color:#1a1405}
+  #nys-p .nys-cta{display:inline-block;margin-top:36px;padding:17px 42px;border-radius:100px;background:linear-gradient(135deg,#f7e3a3,var(--gold) 45%,var(--gold2));
+    color:#1a1405;font:800 15px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px rgba(233,196,106,.25)}
+  #nys-p .nys-trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px}
+  #nys-p .nys-trust div{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);text-align:left}
+  #nys-p .nys-trust svg{flex:none;width:30px;height:30px;color:var(--gold)}
+  #nys-p .nys-trust b{display:block;font-size:14px}
+  #nys-p .nys-trust span{font-size:12px;color:var(--mut)}
+  #nys-p .nys-social{margin-top:40px;padding-top:30px;border-top:1px solid var(--line)}
+  #nys-p .nys-social p{margin:0 0 14px;color:var(--mut);font-size:14px}
+  #nys-p .nys-social p b{color:var(--txt)}
+  #nys-p .nys-icons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  #nys-p .nys-icons a{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line);color:var(--txt);transition:.2s}
+  #nys-p .nys-icons a:hover{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+  #nys-p .nys-icons svg{width:20px;height:20px}
+  #nys-p.is-ended .nys-cd,#nys-p.is-ended .nys-cdlbl{display:none}
+  @media (max-width:860px){#nys-p .nys-trust{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){
+    #nys-p .nys-cd div{min-width:62px;padding:10px 4px}#nys-p .nys-cd b{font-size:24px}
+    #nys-p .nys-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    #nys-p .nys-card .body{padding:12px}#nys-p .nys-card h3{font-size:14px}#nys-p .nys-price b{font-size:17px}
+    #nys-p .nys-trust{grid-template-columns:1fr 1fr;gap:10px}#nys-p .nys-trust div{flex-direction:column;text-align:center;padding:14px 10px}
+  }
+  @media (prefers-reduced-motion:reduce){#nys-p .nys-spark{animation:none}#nys-p .nys-card{transition:none}}
+</style>
+
+<section id="nys-p" data-end="2027-01-07T23:59:00Z">
+  <div class="nys-spark" aria-hidden="true"></div>
+  <div class="nys-wrap">
+    <a class="nys-pill" href="https://www.trustpilot.com/review/blackrocherbals.com" target="_blank" rel="noopener">
+      <span class="nys-stars">★★★★★</span> Rated 4.9/5 by our customers on Trustpilot
+    </a>
+
+    <p class="nys-eyebrow">Happy New Year 2027</p>
+    <h2 class="nys-title">New Year Sale<br><span>Up to 40% Off</span></h2>
+    <p class="nys-sub">Start 2027 strong with pure Skardu Shilajit — Resin, Drops, Capsules & Gummies. Lab-tested, sourced from the Himalayas.</p>
+
+    <p class="nys-cdlbl" style="margin-top:28px">Sale ends in</p>
+    <div class="nys-cd" role="timer" aria-live="off">
+      <div><b data-d>00</b><small>DAYS</small></div>
+      <div><b data-h>00</b><small>HRS</small></div>
+      <div><b data-m>00</b><small>MINS</small></div>
+      <div><b data-s>00</b><small>SECS</small></div>
+    </div>
+
+    
+      <div class="nys-code">
+        <span>Use code <strong>NEWYEAR27</strong> at checkout</span>
+        <button type="button" data-copy="NEWYEAR27">Copy</button>
+      </div>
+    
+
+    
+      <div class="nys-grid">
+        <a class="nys-card" href="#"><span class="nys-off">-38%</span><div class="img"><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/4831F174-F919-4789-842E-299CE7409F6D.png?width=600" alt=""></div><div class="body"><h3>Shilajit Gummies (Apple Flavour)</h3><div class="nys-price"><b>&pound;39.99</b><s>&pound;65.00</s></div><span class="go">Shop now</span></div></a>
+<a class="nys-card" href="#"><span class="nys-off">-42%</span><div class="img"><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/IMG-3428.png?width=600" alt=""></div><div class="body"><h3>Shilajit Capsule (Gold Graded)</h3><div class="nys-price"><b>&pound;39.99</b><s>&pound;70.00</s></div><span class="go">Shop now</span></div></a>
+<a class="nys-card" href="#"><span class="nys-off">-16%</span><div class="img"><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/image_1775740521946_m25owe.png?width=600" alt=""></div><div class="body"><h3>Pure Himalayan Shilajit Liquid Drops</h3><div class="nys-price"><b>&pound;49.99</b><s>&pound;59.99</s></div><span class="go">Shop now</span></div></a>
+<a class="nys-card" href="#"><span class="nys-off">-29%</span><div class="img"><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/shilajit_20g.webp?width=600" alt=""></div><div class="body"><h3>Pure Himalayan Shilajit Resin</h3><div class="nys-price"><b>&pound;29.99</b><s>&pound;42.35</s></div><span class="go">Shop now</span></div></a>
+      </div>
+    
+
+    <a class="nys-cta" href="/collections/all">Shop New Year Sale</a>
+
+    <div class="nys-trust">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg>
+        <p style="margin:0"><b>Lab Tested</b><span>Eurofins &amp; PCSIR certified</span></p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M9 12l2 2 4-4"/></svg>
+        <p style="margin:0"><b>30-Day Guarantee</b><span>Full money back</span></p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h13v10H1zM14 10h4l4 3v3h-8"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+        <p style="margin:0"><b>Fast UK Delivery</b><span>Tracked shipping</span></p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <p style="margin:0"><b>Secure Checkout</b><span>Encrypted payments</span></p></div>
+    </div>
+
+    <div class="nys-social">
+      <p><b>Follow @blackrocherbals</b> for New Year offers, tips & real results.</p>
+      <div class="nys-icons">
+        <a href="https://www.instagram.com/blackrocherbals/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.tiktok.com/@blackrocherbals" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg></a>
+        <a href="https://www.facebook.com/share/17cWT1yLcC/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6A22 22 0 0 0 14.7 2.5c-2.3 0-3.9 1.4-3.9 4v2H8.3v3.2h2.5V21.5H14v-9.8h2.6l.4-3.2z"/></svg></a>
+        <a href="https://www.youtube.com/@Blackrocherbals" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg></a>
+        <a href="https://www.trustpilot.com/review/blackrocherbals.com" target="_blank" rel="noopener" aria-label="Trustpilot reviews"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.4-5.5 4.6 1.8 7.1L12 17l-6.3 4 1.8-7.1L2 9.3l7.1-.4z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('nys-p'); if(!root) return;
+  var end=new Date(root.getAttribute('data-end')).getTime();
+  var q=function(s){return root.querySelector(s)}, pad=function(n){return String(n).padStart(2,'0')};
+  function tick(){
+    var t=end-Date.now();
+    if(isNaN(t)||t<=0){root.classList.add('is-ended');return false}
+    q('[data-d]').textContent=pad(Math.floor(t/864e5));
+    q('[data-h]').textContent=pad(Math.floor(t/36e5)%24);
+    q('[data-m]').textContent=pad(Math.floor(t/6e4)%60);
+    q('[data-s]').textContent=pad(Math.floor(t/1e3)%60);
+    return true;
+  }
+  if(tick()){var iv=setInterval(function(){if(!tick())clearInterval(iv)},1000)}
+  var b=root.querySelector('[data-copy]');
+  if(b) b.addEventListener('click',function(){
+    navigator.clipboard&&navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy'},1800)});
+  });
+})();
+</script>
+
+</body></html>
