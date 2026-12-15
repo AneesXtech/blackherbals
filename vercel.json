@@ -1,6 +1,11 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/gummies", "destination": "/gummies-package/index.html" },
+    { "source": "/gummies/", "destination": "/gummies-package/index.html" },
+    { "source": "/images/:path*", "destination": "/gummies-package/images/:path*" }
+  ],
   "redirects": [
     { "source": "/", "destination": "/shilajit-resin", "permanent": false },
     { "source": "/single shilajit resin page", "destination": "/shilajit-resin", "permanent": true },
