@@ -829,10 +829,10 @@ span,p,div{font-family:Harmonia Sans W01 Regular}.r-xtjyv2{background-image:unse
 <!-- 12-point scalloped sunburst badge -->
 <path d="M100 6 L117 22 L140 15 L149 38 L173 41 L171 65 L192 79 L180 100 L192 121 L171 135 L173 159 L149 162 L140 185 L117 178 L100 194 L83 178 L60 185 L51 162 L27 159 L29 135 L8 121 L20 100 L8 79 L29 65 L27 41 L51 38 L60 15 L83 22 Z" fill="url(#brSealGrad)"></path>
 <!-- Top & bottom curved text -->
-<text fill="#141414" font-family="Parkinsans, Poppins, sans-serif" font-size="14.5" font-weight="800" letter-spacing="0.8">
+<text fill="#141414" font-family="Parkinsans, Poppins, sans-serif" font-size="11.4" font-weight="800" letter-spacing="0.45">
 <textpath href="#brTopArc" startoffset="50%" text-anchor="middle">MONEY-BACK GUARANTEE</textpath>
 </text>
-<text fill="#141414" font-family="Parkinsans, Poppins, sans-serif" font-size="14.5" font-weight="800" letter-spacing="0.8">
+<text fill="#141414" font-family="Parkinsans, Poppins, sans-serif" font-size="11.4" font-weight="800" letter-spacing="0.45">
 <textpath href="#brBotArc" startoffset="50%" text-anchor="middle">MONEY-BACK GUARANTEE</textpath>
 </text>
 <!-- Subtle side separator ticks -->
@@ -3578,7 +3578,7 @@ span,p,div{font-family:Harmonia Sans W01 Regular}.r-xtjyv2{background-image:unse
       var isOpen = acc.classList.toggle('is-open');
       trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       if (isOpen) {
-        panel.style.maxHeight = panel.scrollHeight + 32 + 'px';
+        panel.style.maxHeight = '2400px';
       } else {
         panel.style.maxHeight = '0px';
       }
@@ -3800,7 +3800,6 @@ span,p,div{font-family:Harmonia Sans W01 Regular}.r-xtjyv2{background-image:unse
     });
   })();
 </script>
-
 <style id="br-unified-type-motion-css">
   :root {
     --br-font-head: 'Parkinsans', sans-serif;
@@ -4035,5 +4034,134 @@ span,p,div{font-family:Harmonia Sans W01 Regular}.r-xtjyv2{background-image:unse
   items.forEach(function (el) { io.observe(el); });
 })();
 </script>
+
+<style id="br-mobile-spacing-polish">
+  /* 1. Buybox Accordion: clean spacing & never clips bottom line */
+  .mpv1-accordion__trigger {
+    padding: 15px 18px !important;
+  }
+  .mpv1-accordion.is-open .mpv1-accordion__panel {
+    height: auto !important;
+    max-height: 2400px !important;
+    overflow: visible !important;
+    padding: 4px 18px 20px !important;
+  }
+  .mpv1-accordion__content h3 {
+    margin: 4px 0 8px 0 !important;
+    font-size: 15.5px !important;
+  }
+  .mpv1-accordion__content ul, .mpv1-accordion__content ol {
+    margin: 10px 0 0 0 !important;
+    padding-left: 18px !important;
+  }
+  .mpv1-accordion__content li {
+    margin-bottom: 6px !important;
+  }
+
+  /* 2. Guarantee Banner spacing */
+  .mpv1-guarantee-main-banner, .mpv1-guarantee-banner {
+    padding: 12px 16px !important;
+    gap: 14px !important;
+    align-items: center !important;
+  }
+  .mpv1-guarantee-main-banner p, .mpv1-guarantee-banner p {
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+  }
+
+  /* 3. BEST SELLER badge moved to top-right open negative space so it NEVER overlaps Slide 1's left icons */
+  .br-gallery-badge {
+    left: auto !important;
+    right: 14px !important;
+    top: 14px !important;
+    padding: 6px 13px !important;
+    font-size: 11px !important;
+  }
+
+  /* 4. Lightbox Popup arrows always crisp on top (z-index: 10) */
+  .br-lb__arrow {
+    z-index: 10 !important;
+  }
+  .br-lb__stage {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* 5. Mobile-specific compact spacing (<= 600px) */
+  @media (max-width: 600px) {
+    .br-gallery-badge {
+      top: 10px !important;
+      right: 10px !important;
+      padding: 5px 10px !important;
+      font-size: 10px !important;
+    }
+    /* Compact bundle cards so "2 Bottles (50 ml)" & "3 Bottles (75 ml)" stay on ONE crisp line */
+    .mpv1-switcher {
+      padding: 12px 10px !important;
+      gap: 8px !important;
+    }
+    .mpv1-switcher__img-wrap {
+      width: 54px !important;
+      height: 54px !important;
+    }
+    .mpv1-switcher__title {
+      font-size: 13.5px !important;
+      line-height: 1.25 !important;
+      white-space: nowrap !important;
+    }
+    .mpv1-switcher__subtitle {
+      font-size: 11px !important;
+      line-height: 1.35 !important;
+    }
+    .mpv1-switcher__total-amount {
+      font-size: 14.5px !important;
+    }
+    .mpv1-switcher__compare {
+      font-size: 11.5px !important;
+    }
+    /* Sub-perks compact horizontal wrap */
+    .mpv1-sub-perks {
+      gap: 6px 14px !important;
+      margin-top: 8px !important;
+    }
+    .mpv1-sub-perks__item {
+      font-size: 11.5px !important;
+      gap: 5px !important;
+    }
+    .br-check-ico, .br-check-ico svg {
+      width: 16px !important;
+      height: 16px !important;
+    }
+    /* Guarantee banner compact on mobile */
+    .br-guarantee-seal, .br-guarantee-seal svg {
+      width: 68px !important;
+      height: 68px !important;
+    }
+    .mpv1-guarantee-main-banner, .mpv1-guarantee-banner {
+      padding: 10px 12px !important;
+      gap: 10px !important;
+    }
+    .mpv1-guarantee-main-banner p, .mpv1-guarantee-banner p {
+      font-size: 12.5px !important;
+      line-height: 1.4 !important;
+    }
+    /* Mobile Lightbox arrows cleanly inside frame on top */
+    .br-lb {
+      padding: 14px !important;
+    }
+    .br-lb__stage {
+      max-width: 94vw !important;
+    }
+    .br-lb__arrow {
+      width: 38px !important;
+      height: 38px !important;
+      background: rgba(255, 255, 255, 0.96) !important;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.45) !important;
+    }
+    .br-lb__arrow--prev { left: 8px !important; }
+    .br-lb__arrow--next { right: 8px !important; }
+  }
+</style>
 </body>
 </html>
