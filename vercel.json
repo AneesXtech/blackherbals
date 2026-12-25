@@ -1,19 +1,16 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false,
+  "trailingSlash": true,
   "redirects": [
     { "source": "/", "destination": "/shilajit-resin/", "permanent": false },
     { "source": "/drops", "destination": "/blackroc-shilajit-drops/", "permanent": false },
-    { "source": "/drops/", "destination": "/blackroc-shilajit-drops/", "permanent": false },
     { "source": "/gummies", "destination": "/Gummiess/", "permanent": false },
-    { "source": "/gummies/", "destination": "/Gummiess/", "permanent": false },
     { "source": "/resin", "destination": "/shilajit-resin/", "permanent": false },
-    { "source": "/resin/", "destination": "/shilajit-resin/", "permanent": false },
     { "source": "/single shilajit resin page", "destination": "/shilajit-resin/", "permanent": true },
     { "source": "/single shilajit resin page/index.html", "destination": "/shilajit-resin/", "permanent": true },
     { "source": "/single%20shilajit%20resin%20page", "destination": "/shilajit-resin/", "permanent": true },
     { "source": "/single%20shilajit%20resin%20page/index.html", "destination": "/shilajit-resin/", "permanent": true },
-    { "source": "/homepage new year/index.html", "destination": "/new-year-homepage", "permanent": true },
-    { "source": "/homepage%20new%20year/index.html", "destination": "/new-year-homepage", "permanent": true }
+    { "source": "/homepage new year/index.html", "destination": "/new-year-homepage/", "permanent": true },
+    { "source": "/homepage%20new%20year/index.html", "destination": "/new-year-homepage/", "permanent": true }
   ]
 }
