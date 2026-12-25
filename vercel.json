@@ -1,18 +1,14 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    { "source": "/drops", "destination": "/blackroc-shilajit-drops/index.html" },
-    { "source": "/drops/", "destination": "/blackroc-shilajit-drops/index.html" },
-    { "source": "/drops/images/:path*", "destination": "/blackroc-shilajit-drops/images/:path*" },
-    { "source": "/gummies", "destination": "/Gummiess/index.html" },
-    { "source": "/gummies/", "destination": "/Gummiess/index.html" },
-    { "source": "/gummies/images/:path*", "destination": "/Gummiess/images/:path*" },
-    { "source": "/resin", "destination": "/shilajit-resin/index.html" },
-    { "source": "/resin/", "destination": "/shilajit-resin/index.html" }
-  ],
   "redirects": [
     { "source": "/", "destination": "/shilajit-resin/", "permanent": false },
+    { "source": "/drops", "destination": "/blackroc-shilajit-drops/", "permanent": false },
+    { "source": "/drops/", "destination": "/blackroc-shilajit-drops/", "permanent": false },
+    { "source": "/gummies", "destination": "/Gummiess/", "permanent": false },
+    { "source": "/gummies/", "destination": "/Gummiess/", "permanent": false },
+    { "source": "/resin", "destination": "/shilajit-resin/", "permanent": false },
+    { "source": "/resin/", "destination": "/shilajit-resin/", "permanent": false },
     { "source": "/single shilajit resin page", "destination": "/shilajit-resin/", "permanent": true },
     { "source": "/single shilajit resin page/index.html", "destination": "/shilajit-resin/", "permanent": true },
     { "source": "/single%20shilajit%20resin%20page", "destination": "/shilajit-resin/", "permanent": true },
