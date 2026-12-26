@@ -19,6 +19,9 @@
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Turn white (w) or light grey (g) photo backgrounds into the page cream -->
+  <filter id="cream-w" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix values=".98 0 0 0 0 0 .953 0 0 0 0 0 .875 0 0 0 0 0 1 0"/></filter>
+  <filter id="cream-g" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix in="SourceGraphic" values="1.5 0 0 0 0 0 1.5 0 0 0 0 0 1.51 0 0 0 0 0 1 0"/><feColorMatrix values=".98 0 0 0 0 0 .953 0 0 0 0 0 .875 0 0 0 0 0 1 0" result="p"/><feColorMatrix in="SourceGraphic" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -14 0 19 0 -1.2" result="m"/><feComposite in="p" in2="m" operator="in" result="c"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="c"/></feMerge></filter>
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6.600 7.100.800-5.300 4.800 1.500 7L12 17.600 5.700 21.200l1.500-7L1.900 9.400 9 8.600z"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
@@ -56,7 +59,7 @@
   <div class="wrap hero__grid">
     <div class="hero__l">
       <div class="gal__main" id="gal">
-        <img id="galImg" src="images/gal-hero.webp" alt="BlackRoc Shilajit Drops bottle in front of mountains, with four key points" width="1200" height="1200" fetchpriority="high">
+        <img id="galImg" src="images/gal-hero.webp" alt="BlackRoc Shilajit Drops bottle with four key points" width="1200" height="1200" fetchpriority="high">
         <span class="badge"><svg class="ic" style="stroke-width:2.6"><use href="#drop"/></svg>25 ML LIQUID</span>
         <button class="gal__btn gal__btn--p first" type="button" data-gal="-1" aria-label="Previous photo"><svg class="ic"><use href="#left"/></svg></button>
         <button class="gal__btn gal__btn--n" type="button" data-gal="1" aria-label="Next photo"><svg class="ic"><use href="#right"/></svg></button>
@@ -64,7 +67,7 @@
       </div>
       <!-- data-plain: this photo has its own headline, so the 25 ML LIQUID badge stays off it -->
       <div class="gal__thumbs" id="thumbs">
-        <button type="button" data-full="images/gal-hero.webp" data-alt="BlackRoc Shilajit Drops bottle in front of mountains, with four key points" aria-label="Photo 1 of 12" aria-current="true"><img src="images/th-hero.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-full="images/gal-hero.webp" data-alt="BlackRoc Shilajit Drops bottle with four key points" aria-label="Photo 1 of 12" aria-current="true"><img src="images/th-hero.webp" alt="" width="88" height="88"></button>
         <button type="button" data-full="images/gal-studio.webp" data-alt="BlackRoc Drops box and bottle. Easy to mix, made over 90 days, in our own factory" aria-label="Photo 2 of 12"><img src="images/th-studio.webp" alt="" width="88" height="88"></button>
         <button type="button" data-plain data-full="images/gal-facts.webp" data-alt="90 summer days in one bottle: Gold grade stone, cleaned and filtered, 90-day process, 25 ml with dropper. Halal, ISO 9001, ISO 22000 and GMP. Shilajit tested by Eurofins and PCSIR" aria-label="Photo 3 of 12"><img src="images/th-facts.webp" alt="" width="88" height="88"></button>
         <button type="button" data-plain data-full="images/gal-how.webp" data-alt="How to take it: shake, measure the daily amount on your label, stir into warm water, milk or tea and drink" aria-label="Photo 4 of 12"><img src="images/th-how.webp" alt="" width="88" height="88"></button>
@@ -103,8 +106,8 @@
       <!-- Store names of these two options: "1-2 MONTH SUPPLY" and "2-3 MONTH SUPPLY" -->
       <fieldset class="packs" id="packs">
         <legend hidden>Number of bottles</legend>
-        <label class="pack"><input type="radio" name="pack" value="d1" checked><span class="pack__r"></span><img src="images/pack-1.webp" alt="" width="123" height="360"><span class="pack__i"><span class="pack__t">1 Bottle (25 ml)</span><span class="pack__s">A good way to try it</span></span><span class="pack__p">£49.99<s>£59.99</s></span></label>
-        <label class="pack"><span class="flag">SAVE £9.99</span><input type="radio" name="pack" value="d2"><span class="pack__r"></span><img src="images/pack-2.webp" alt="" width="284" height="355"><span class="pack__i"><span class="pack__t">2 Bottles (2&nbsp;×&nbsp;25&nbsp;ml)</span><span class="pack__s">£45.00 per bottle</span></span><span class="pack__p">£89.99<s>£109.99</s></span></label>
+        <label class="pack" data-short="1 Bottle"><input type="radio" name="pack" value="d1" checked><span class="pack__r"></span><img src="images/pack-1.webp" alt="" width="123" height="360"><span class="pack__i"><span class="pack__t">1 Bottle (25 ml)</span><span class="pack__s">A good way to try it</span></span><span class="pack__p">£49.99<s>£59.99</s></span></label>
+        <label class="pack" data-short="2 Bottles"><span class="flag">SAVE £9.99</span><input type="radio" name="pack" value="d2"><span class="pack__r"></span><img src="images/pack-2.webp" alt="" width="284" height="355"><span class="pack__i"><span class="pack__t">2 Bottles (2&nbsp;×&nbsp;25&nbsp;ml)</span><span class="pack__s">£45.00 per bottle</span></span><span class="pack__p">£89.99<s>£109.99</s></span></label>
       </fieldset>
       <button class="atc" type="button" id="atc" data-add-selected><svg class="ic" aria-hidden="true"><use href="#bagi"/></svg>ADD TO CART — <span data-price>£49.99</span></button>
       <p class="pay"><svg class="ic" aria-hidden="true"><use href="#lock"/></svg><span>Secure checkout</span><b>Visa</b><b>Mastercard</b><b>Amex</b></p>
@@ -360,8 +363,27 @@
   </div>
 </section>
 
-<!-- 15. FAQ -->
-<section class="sec" id="faq">
+<!-- 15. YOU MAY ALSO LIKE -->
+<section class="sec" id="also-like">
+  <div class="wrap">
+    <h2 class="h2 rise">You May Also Like</h2>
+    <p class="sub rise">More from BlackRoc. Free UK delivery on every order.</p>
+    <div class="sl sl--also rise" data-slider><ul class="sl__t also" tabindex="0" aria-label="More BlackRoc products">
+      <!-- Labels, ratings and packs as on blackrocherbals.com, 27 December 2026. Delete a pc__b label when it is no longer true. -->
+      <li><div class="pc__t"><span class="pc__b">Low Stock</span><span class="pc__r" role="img" aria-label="Rated 4.5 out of 5, 28 Reviews"><svg><use href="#star"/></svg>4.5<i></i>28 Reviews</span></div><a class="pc__i" href="../shilajit-resin-new/" tabindex="-1" aria-hidden="true"><img class="cr-g" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/shilajit_20g.webp?width=700" alt="" loading="lazy" width="700" height="700"></a><h3><a href="../shilajit-resin-new/">Pure Himalayan Shilajit Resin</a></h3><div class="pc__p" aria-live="polite"><strong>£29.99</strong><s>£42.35</s><em>29% OFF</em></div>
+        <select aria-label="Pure Himalayan Shilajit Resin: choose a pack"><option value="r20" data-old="42.35">1 JAR (20G) 80 SERVINGS</option><option value="resin" data-old="53.00">1 JAR (30G) 120 SERVINGS</option><option value="r40" data-old="85.00">2 JARS (2X20G) 160 SERVINGS</option><option value="r60" data-old="106.00">2 JARS (2X30G) 240 SERVINGS</option></select><button class="btn" type="button" data-add-card aria-label="Add Pure Himalayan Shilajit Resin to cart">ADD TO CART</button></li>
+      <li><div class="pc__t"><span class="pc__b">New Arrival</span><span class="pc__r">60 Gummies</span></div><a class="pc__i" href="../Gummiess/" tabindex="-1" aria-hidden="true"><img src="images/up-gummies.webp" alt="" loading="lazy" width="700" height="700"></a><h3><a href="../Gummiess/">Shilajit Gummies (Apple Flavour)</a></h3><div class="pc__p" aria-live="polite"><strong>£39.99</strong><s>£65.00</s><em>38% OFF</em></div>
+        <select aria-label="Shilajit Gummies (Apple Flavour): choose a pack"><option value="gummies" data-old="65.00">1 JAR (60 GUMMIES)</option><option value="gummies" data-n="2" data-old="130.00">2 JARS (120 GUMMIES)</option><option value="gummies" data-n="3" data-old="195.00">3 JARS (180 GUMMIES)</option></select><button class="btn" type="button" data-add-card aria-label="Add Shilajit Gummies (Apple Flavour) to cart">ADD TO CART</button></li>
+      <li><div class="pc__t"><span class="pc__b">New Arrival</span><span class="pc__r">60 Capsules</span></div><a class="pc__i" href="../capsules/" tabindex="-1" aria-hidden="true"><img src="images/up-capsules.webp" alt="" loading="lazy" width="700" height="700"></a><h3><a href="../capsules/">Shilajit Capsules (Gold Graded)</a></h3><div class="pc__p" aria-live="polite"><strong>£39.99</strong><s>£70.00</s><em>43% OFF</em></div>
+        <select aria-label="Shilajit Capsules (Gold Graded): choose a pack"><option value="capsules" data-old="70.00">1 JAR (60 CAPSULES)</option><option value="capsules" data-n="2" data-old="140.00">2 JARS (120 CAPSULES)</option><option value="capsules" data-n="3" data-old="210.00">3 JARS (180 CAPSULES)</option></select><button class="btn" type="button" data-add-card aria-label="Add Shilajit Capsules (Gold Graded) to cart">ADD TO CART</button></li>
+      <li><div class="pc__t"><span class="pc__r" role="img" aria-label="Rated 5.0 out of 5, 1 Review"><svg><use href="#star"/></svg>5.0<i></i>1 Review</span></div><a class="pc__i" href="https://blackrocherbals.com/products/fresh-royal-jelly" tabindex="-1" aria-hidden="true"><img class="cr-g" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=700" alt="" loading="lazy" width="700" height="700"></a><h3><a href="https://blackrocherbals.com/products/fresh-royal-jelly">Fresh Royal Jelly</a></h3><p>Avoid with asthma or a bee allergy.</p><div class="pc__p" aria-live="polite"><strong>£39.99</strong><s>£60.00</s><em>33% OFF</em></div>
+        <select aria-label="Fresh Royal Jelly: choose a pack"><option value="jelly" data-old="60.00">50 GRAM</option><option value="jelly2" data-old="120.00">100 GRAM</option></select><button class="btn" type="button" data-add-card aria-label="Add Fresh Royal Jelly to cart">ADD TO CART</button></li>
+    </ul><div class="sl__n"><button type="button" data-go="-1" aria-label="Previous"><svg class="ic"><use href="#left"/></svg></button><span class="sl__d" aria-hidden="true"></span><button type="button" data-go="1" aria-label="Next"><svg class="ic"><use href="#right"/></svg></button></div></div>
+  </div>
+</section>
+
+<!-- 16. FAQ -->
+<section class="sec sec--cream" id="faq">
   <div class="wrap">
     <h2 class="h2 rise">Frequently Asked Questions</h2>
     <p class="sub rise" style="margin-bottom:30px">Quick answers before you order.</p>
@@ -379,25 +401,17 @@
     </div>
   </div>
 </section>
-
-<!-- 16. YOU MAY ALSO LIKE -->
-<section class="sec sec--cream" id="also-like">
-  <div class="wrap">
-    <h2 class="h2 rise">You May Also Like</h2>
-    <p class="sub rise">More from BlackRoc. Free UK delivery on every order.</p>
-    <div class="sl sl--also rise" data-slider><ul class="sl__t also" tabindex="0" aria-label="More BlackRoc products">
-      <li><a href="../shilajit-resin-new/" tabindex="-1" aria-hidden="true"><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/Black_Roc_Shilajit_30g_Website.png?width=700" alt="" loading="lazy" width="700" height="700"></a><div><h3><a href="../shilajit-resin-new/">Shilajit Resin</a></h3><p>30 g jar. Sun dried for 60 days.</p><strong>£39.99</strong><button class="btn" type="button" data-add="resin" aria-label="Add Shilajit Resin to cart">ADD TO CART</button></div></li>
-      <li><a href="../Gummiess/" tabindex="-1" aria-hidden="true"><img src="images/up-gummies.webp" alt="" loading="lazy" width="700" height="700"></a><div><h3><a href="../Gummiess/">Shilajit Gummies</a></h3><p>Apple flavour, no strong taste.</p><strong>£39.99</strong><button class="btn" type="button" data-add="gummies" aria-label="Add Shilajit Gummies to cart">ADD TO CART</button></div></li>
-      <li><a href="../capsules/" tabindex="-1" aria-hidden="true"><img src="images/up-capsules.webp" alt="" loading="lazy" width="700" height="700"></a><div><h3><a href="../capsules/">Shilajit Capsules</a></h3><p>Easy to carry, nothing to mix.</p><strong>£39.99</strong><button class="btn" type="button" data-add="capsules" aria-label="Add Shilajit Capsules to cart">ADD TO CART</button></div></li>
-      <li><a href="https://blackrocherbals.com/products/fresh-royal-jelly" tabindex="-1" aria-hidden="true"><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=700" alt="" loading="lazy" width="700" height="700"></a><div><h3><a href="https://blackrocherbals.com/products/fresh-royal-jelly">Fresh Royal Jelly</a></h3><p>50 g jar. Not for anyone with asthma or a bee allergy.</p><strong>£39.99</strong><button class="btn" type="button" data-add="jelly" aria-label="Add Fresh Royal Jelly to cart">ADD TO CART</button></div></li>
-    </ul><div class="sl__n"><button type="button" data-go="-1" aria-label="Previous"><svg class="ic"><use href="#left"/></svg></button><span class="sl__d" aria-hidden="true"></span><button type="button" data-go="1" aria-label="Next"><svg class="ic"><use href="#right"/></svg></button></div></div>
-  </div>
-</section>
 </main>
 
 <!-- STICKY ADD TO CART -->
 <div class="stick" id="stick">
-  <div class="wrap stick__in"><img id="stickImg" src="images/pack-1.webp" alt=""><div><p>Shilajit Drops</p><span data-name>1 Bottle (25 ml)</span></div><button class="btn" type="button" data-add-selected>ADD TO CART — <b data-price style="font-weight:inherit">£49.99</b></button></div>
+  <div class="stick__in">
+    <img class="stick__i" id="stickImg" src="images/pack-1.webp" alt="">
+    <div class="stick__n"><p>Shilajit Drops</p><span data-name>1 Bottle (25 ml)</span></div>
+    <div class="stick__v" id="stickV" role="radiogroup" aria-label="Choose your pack"></div>
+    <div class="stick__p" aria-live="polite"><b data-price>£49.99</b><s data-was>£59.99</s></div>
+    <button class="btn" type="button" data-add-selected><svg class="ic" aria-hidden="true"><use href="#bagi"/></svg>ADD TO CART</button>
+  </div>
 </div>
 
 <!-- BAG BUTTON: shows only when something is in the bag -->

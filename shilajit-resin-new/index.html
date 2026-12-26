@@ -19,6 +19,10 @@
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Turn white (w) or light grey (g) photo backgrounds into the page cream. white-g turns light grey into white. -->
+  <filter id="cream-w" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix values=".98 0 0 0 0 0 .953 0 0 0 0 0 .875 0 0 0 0 0 1 0"/></filter>
+  <filter id="cream-g" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix in="SourceGraphic" values="1.5 0 0 0 0 0 1.5 0 0 0 0 0 1.51 0 0 0 0 0 1 0"/><feColorMatrix values=".98 0 0 0 0 0 .953 0 0 0 0 0 .875 0 0 0 0 0 1 0" result="p"/><feColorMatrix in="SourceGraphic" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -14 0 19 0 -1.2" result="m"/><feComposite in="p" in2="m" operator="in" result="c"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="c"/></feMerge></filter>
+  <filter id="white-g" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix in="SourceGraphic" values="1.5 0 0 0 0 0 1.5 0 0 0 0 0 1.51 0 0 0 0 0 1 0" result="p"/><feColorMatrix in="SourceGraphic" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -14 0 19 0 -1.2" result="m"/><feComposite in="p" in2="m" operator="in" result="c"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="c"/></feMerge></filter>
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.1.8-5.3 4.8 1.5 7L12 17.6 5.7 21.200l1.500-7L1.900 9.400 9 8.600z"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
@@ -58,12 +62,21 @@
         <button class="gal__btn gal__btn--n" type="button" data-gal="1" aria-label="Next image"><svg class="ic"><use href="#right"/></svg></button>
         <button class="gal__zoom" type="button" id="galZoom" aria-label="Zoom image"><svg class="ic"><use href="#zoom"/></svg></button>
       </div>
+      <!-- data-plain: this photo has its own headline, so the LAB TESTED badge stays off it -->
       <div class="gal__thumbs" id="thumbs">
-        <button type="button" aria-current="true" aria-label="Image 1"><img src="images/gal-hero.webp" alt="BlackRoc Shilajit Resin jar with four key points" width="88" height="88"></button>
-        <button type="button" aria-label="Image 2"><img src="images/resin-spoon.webp" alt="Thick, glossy shilajit resin on a gold spoon" width="88" height="88"></button>
-        <button type="button" aria-label="Image 3"><img src="images/gal-ways.webp" alt="Four ways to enjoy shilajit resin" width="88" height="88"></button>
-        <button type="button" aria-label="Image 4"><img src="images/gal-origin.webp" alt="Where BlackRoc resin comes from" width="88" height="88"></button>
-        <button type="button" aria-label="Image 5"><img src="images/gal-minerals.webp" alt="Resin jar with naturally occurring minerals" width="88" height="88"></button>
+        <button type="button" data-full="images/gal-hero.webp" data-alt="BlackRoc Shilajit Resin jar with four key points" aria-label="Photo 1 of 13" aria-current="true"><img src="images/th-hero.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-full="images/resin-spoon.webp" data-alt="Thick, glossy shilajit resin on a gold spoon" aria-label="Photo 2 of 13"><img src="images/th-spoon.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-box.webp" data-alt="What you get: a jar of pure resin, a spoon marked in grams and the BlackRoc box" aria-label="Photo 3 of 13"><img src="images/th-box.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-facts.webp" data-alt="120 servings in one 30 g jar: 250 mg a serving, 76.5% fulvic acid on dry matter, 60 days of sun, one ingredient" aria-label="Photo 4 of 13"><img src="images/th-facts.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-women.webp" data-alt="A woman with a jar of BlackRoc resin. One 250 mg piece, once a day, in a warm drink" aria-label="Photo 5 of 13"><img src="images/th-women.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-labs.webp" data-alt="Eurofins and PCSIR lab reports for BlackRoc shilajit, with the lead, cadmium and mercury results" aria-label="Photo 6 of 13"><img src="images/th-labs.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-use.webp" data-alt="How to use it: scoop 250 mg, stir into a warm drink, wait 2 to 3 minutes and enjoy" aria-label="Photo 7 of 13"><img src="images/th-use.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-men.webp" data-alt="A man with a jar of BlackRoc resin. Dried in the sun for 60 days in our own factory" aria-label="Photo 8 of 13"><img src="images/th-men.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-ways.webp" data-alt="Easy ways to enjoy shilajit resin: warm water, herbal tea, once a day" aria-label="Photo 9 of 13"><img src="images/th-ways.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-check.webp" data-alt="What to check before you buy: open lab reports, own factory, one ingredient, sent from Preston" aria-label="Photo 10 of 13"><img src="images/th-check.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-origin.webp" data-alt="Where BlackRoc resin comes from: Himalayan stone, own factory, sun dried, two labs" aria-label="Photo 11 of 13"><img src="images/th-origin.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-minerals.webp" data-alt="Resin jar with naturally occurring minerals" aria-label="Photo 12 of 13"><img src="images/th-minerals.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-uk.webp" data-alt="Sent from Preston, UK: free delivery in 2 to 4 working days, a real address, quick dispatch" aria-label="Photo 13 of 13"><img src="images/th-uk.webp" alt="" width="88" height="88"></button>
       </div>
       <div class="mini mini--d">
         <span class="mini__av" aria-hidden="true">R</span>
@@ -89,9 +102,9 @@
       <h2 class="pick">Choose Your Jar:</h2>
       <fieldset class="packs" id="packs">
         <legend hidden>Jar size</legend>
-        <label class="pack"><input type="radio" name="pack" value="r20"><span class="pack__r"></span><img src="images/jar.webp" alt="" width="76" height="62"><span class="pack__i"><span class="pack__t">1 Jar (20 g)</span><span class="pack__s">80 servings · 37p each</span></span><span class="pack__p">£29.99<s>£42.35</s></span></label>
-        <label class="pack"><span class="flag">BEST VALUE</span><input type="radio" name="pack" value="r30" checked><span class="pack__r"></span><img src="images/jar-30.webp" alt="" width="76" height="62"><span class="pack__i"><span class="pack__t">1 Jar (30 g)</span><span class="pack__s">120 servings · 33p each</span></span><span class="pack__p">£39.99<s>£53.00</s></span></label>
-        <label class="pack"><span class="flag flag--k">STOCK UP</span><input type="radio" name="pack" value="r60"><span class="pack__r"></span><img src="images/jar-2.webp" alt="" width="76" height="56"><span class="pack__i"><span class="pack__t">2 Jars (2 × 30 g)</span><span class="pack__s">240 servings · 33p each</span></span><span class="pack__p">£79.99<s>£106.00</s></span></label>
+        <label class="pack" data-short="20 g"><input type="radio" name="pack" value="r20"><span class="pack__r"></span><img src="images/jar.webp" alt="" width="76" height="62"><span class="pack__i"><span class="pack__t">1 Jar (20 g)</span><span class="pack__s">80 servings · 37p each</span></span><span class="pack__p">£29.99<s>£42.35</s></span></label>
+        <label class="pack" data-short="30 g"><span class="flag">BEST VALUE</span><input type="radio" name="pack" value="r30" checked><span class="pack__r"></span><img src="images/jar-30.webp" alt="" width="76" height="62"><span class="pack__i"><span class="pack__t">1 Jar (30 g)</span><span class="pack__s">120 servings · 33p each</span></span><span class="pack__p">£39.99<s>£53.00</s></span></label>
+        <label class="pack" data-short="2 × 30 g"><span class="flag flag--k">STOCK UP</span><input type="radio" name="pack" value="r60"><span class="pack__r"></span><img src="images/jar-2.webp" alt="" width="76" height="56"><span class="pack__i"><span class="pack__t">2 Jars (2 × 30 g)</span><span class="pack__s">240 servings · 33p each</span></span><span class="pack__p">£79.99<s>£106.00</s></span></label>
       </fieldset>
       <p class="eta"><svg class="ic"><use href="#truck"/></svg><span>Order today, estimated UK delivery <strong data-eta>in 2 to 4 working days</strong></span></p>
       <button class="atc" type="button" id="atc" data-add-selected>ADD TO CART — <span data-price>£39.99</span></button>
@@ -243,10 +256,10 @@
 </section>
 
 <!-- 10. PRODUCT FACTS (photos come from the live store) -->
-<section class="sec sec--cream" id="facts">
+<section class="sec" id="facts">
   <div class="wrap split">
     <div class="box rise">
-      <figure><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/shilajit_30g.webp?width=1000" alt="Open BlackRoc jar being filled with dark shilajit resin, next to its box" loading="lazy" width="1000" height="1000"></figure>
+      <figure><img class="wh-g" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/shilajit_30g.webp?width=1000" alt="Open BlackRoc jar being filled with dark shilajit resin, next to its box" loading="lazy" width="1000" height="1000"></figure>
       <figure><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/how_to_use_1_b8d8e823-44ea-41ca-b051-55c8f00ccf93.webp?width=600" alt="Resin on the BlackRoc measuring spoon" loading="lazy" width="600" height="600"><figcaption>Spoon marked in grams</figcaption></figure>
       <figure><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/Black_Roc_Shilajit_30g_Website.png?width=600" alt="BlackRoc resin jar and spoon next to the box" loading="lazy" width="600" height="600"><figcaption>Comes in its own box</figcaption></figure>
     </div>
@@ -267,15 +280,15 @@
 </section>
 
 <!-- 11. HOW TO USE (photos come from the live store) -->
-<section class="sec" id="how-to-use">
+<section class="sec sec--cream" id="how-to-use">
   <div class="wrap">
     <h2 class="h2 rise">How to Use It</h2>
     <p class="sub rise">Four small steps, once a day.</p>
     <ol class="use">
-      <li class="rise"><figure><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/how_to_use_1_b8d8e823-44ea-41ca-b051-55c8f00ccf93.webp?width=800" alt="Taking resin from the jar with the measuring spoon" loading="lazy" width="800" height="800"><span class="dot dot--gold">1</span></figure><div><h3>Scoop</h3><p>Fill the spoon to the 0.25 mark. That is 250 mg.</p></div></li>
-      <li class="rise"><figure><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/how_to_use_2.webp?width=800" alt="Resin melting into a hot drink" loading="lazy" width="800" height="800"><span class="dot dot--gold">2</span></figure><div><h3>Stir</h3><p>Dip the spoon into hot water, tea or milk.</p></div></li>
-      <li class="rise"><figure><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/how_to_use_3.webp?width=800" alt="Cup of tea with resin melting for two to three minutes" loading="lazy" width="800" height="800"><span class="dot dot--gold">3</span></figure><div><h3>Wait</h3><p>Give it 2 to 3 minutes to melt.</p></div></li>
-      <li class="rise"><figure><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/how_to_use_4.webp?width=800" alt="Golden brown shilajit drink next to the open jar" loading="lazy" width="800" height="800"><span class="dot dot--gold">4</span></figure><div><h3>Enjoy</h3><p>When it turns golden brown, it is ready to drink.</p></div></li>
+      <li class="rise"><figure><img class="cr-w" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/how_to_use_1_b8d8e823-44ea-41ca-b051-55c8f00ccf93.webp?width=800" alt="Taking resin from the jar with the measuring spoon" loading="lazy" width="800" height="800"><span class="dot dot--gold">1</span></figure><div><h3>Scoop</h3><p>Fill the spoon to the 0.25 mark. That is 250 mg.</p></div></li>
+      <li class="rise"><figure><img class="cr-w" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/how_to_use_2.webp?width=800" alt="Resin melting into a hot drink" loading="lazy" width="800" height="800"><span class="dot dot--gold">2</span></figure><div><h3>Stir</h3><p>Dip the spoon into hot water, tea or milk.</p></div></li>
+      <li class="rise"><figure><img class="cr-w" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/how_to_use_3.webp?width=800" alt="Cup of tea with resin melting for two to three minutes" loading="lazy" width="800" height="800"><span class="dot dot--gold">3</span></figure><div><h3>Wait</h3><p>Give it 2 to 3 minutes to melt.</p></div></li>
+      <li class="rise"><figure><img class="cr-w" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/how_to_use_4.webp?width=800" alt="Golden brown shilajit drink next to the open jar" loading="lazy" width="800" height="800"><span class="dot dot--gold">4</span></figure><div><h3>Enjoy</h3><p>When it turns golden brown, it is ready to drink.</p></div></li>
     </ol>
     <div class="days rise">
       <div><b>DAY 1</b><h3>Get to know the taste</h3><p>It is strong and earthy. Tea or milk makes it softer.</p></div>
@@ -314,8 +327,27 @@
   </div>
 </section>
 
-<!-- 14. FAQ -->
-<section class="sec" id="faq">
+<!-- 14. YOU MAY ALSO LIKE -->
+<section class="sec" id="also-like">
+  <div class="wrap">
+    <h2 class="h2 rise">You May Also Like</h2>
+    <p class="sub rise">More from BlackRoc. Free UK delivery on every order.</p>
+    <div class="sl sl--also rise" data-slider><ul class="sl__t also" tabindex="0" aria-label="More BlackRoc products">
+      <!-- Labels, ratings and packs as on blackrocherbals.com, 27 December 2026. Delete a pc__b label when it is no longer true. -->
+      <li><div class="pc__t"><span class="pc__b">Low Stock</span><span class="pc__r" role="img" aria-label="Rated 5.0 out of 5, 3 Reviews"><svg><use href="#star"/></svg>5.0<i></i>3 Reviews</span></div><a class="pc__i" href="../blackroc-shilajit-drops/" tabindex="-1" aria-hidden="true"><img src="images/up-drops.webp" alt="" loading="lazy" width="700" height="700"></a><h3><a href="../blackroc-shilajit-drops/">Pure Himalayan Shilajit Liquid Drops</a></h3><div class="pc__p" aria-live="polite"><strong>£49.99</strong><s>£59.99</s><em>17% OFF</em></div>
+        <select aria-label="Pure Himalayan Shilajit Liquid Drops: choose a pack"><option value="drops" data-old="59.99">1 BOTTLE (25 ML)</option><option value="drops2" data-old="109.99">2 BOTTLES (2X25ML)</option></select><button class="btn" type="button" data-add-card aria-label="Add Pure Himalayan Shilajit Liquid Drops to cart">ADD TO CART</button></li>
+      <li><div class="pc__t"><span class="pc__b">New Arrival</span><span class="pc__r">60 Gummies</span></div><a class="pc__i" href="../Gummiess/" tabindex="-1" aria-hidden="true"><img src="images/up-gummies.webp" alt="" loading="lazy" width="700" height="700"></a><h3><a href="../Gummiess/">Shilajit Gummies (Apple Flavour)</a></h3><div class="pc__p" aria-live="polite"><strong>£39.99</strong><s>£65.00</s><em>38% OFF</em></div>
+        <select aria-label="Shilajit Gummies (Apple Flavour): choose a pack"><option value="gummies" data-old="65.00">1 JAR (60 GUMMIES)</option><option value="gummies" data-n="2" data-old="130.00">2 JARS (120 GUMMIES)</option><option value="gummies" data-n="3" data-old="195.00">3 JARS (180 GUMMIES)</option></select><button class="btn" type="button" data-add-card aria-label="Add Shilajit Gummies (Apple Flavour) to cart">ADD TO CART</button></li>
+      <li><div class="pc__t"><span class="pc__b">New Arrival</span><span class="pc__r">60 Capsules</span></div><a class="pc__i" href="../capsules/" tabindex="-1" aria-hidden="true"><img src="images/up-capsules.webp" alt="" loading="lazy" width="700" height="700"></a><h3><a href="../capsules/">Shilajit Capsules (Gold Graded)</a></h3><div class="pc__p" aria-live="polite"><strong>£39.99</strong><s>£70.00</s><em>43% OFF</em></div>
+        <select aria-label="Shilajit Capsules (Gold Graded): choose a pack"><option value="capsules" data-old="70.00">1 JAR (60 CAPSULES)</option><option value="capsules" data-n="2" data-old="140.00">2 JARS (120 CAPSULES)</option><option value="capsules" data-n="3" data-old="210.00">3 JARS (180 CAPSULES)</option></select><button class="btn" type="button" data-add-card aria-label="Add Shilajit Capsules (Gold Graded) to cart">ADD TO CART</button></li>
+      <li><div class="pc__t"><span class="pc__r" role="img" aria-label="Rated 5.0 out of 5, 1 Review"><svg><use href="#star"/></svg>5.0<i></i>1 Review</span></div><a class="pc__i" href="https://blackrocherbals.com/products/fresh-royal-jelly" tabindex="-1" aria-hidden="true"><img class="cr-g" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=700" alt="" loading="lazy" width="700" height="700"></a><h3><a href="https://blackrocherbals.com/products/fresh-royal-jelly">Fresh Royal Jelly</a></h3><p>Avoid with asthma or a bee allergy.</p><div class="pc__p" aria-live="polite"><strong>£39.99</strong><s>£60.00</s><em>33% OFF</em></div>
+        <select aria-label="Fresh Royal Jelly: choose a pack"><option value="jelly" data-old="60.00">50 GRAM</option><option value="jelly2" data-old="120.00">100 GRAM</option></select><button class="btn" type="button" data-add-card aria-label="Add Fresh Royal Jelly to cart">ADD TO CART</button></li>
+    </ul><div class="sl__n"><button type="button" data-go="-1" aria-label="Previous"><svg class="ic"><use href="#left"/></svg></button><span class="sl__d" aria-hidden="true"></span><button type="button" data-go="1" aria-label="Next"><svg class="ic"><use href="#right"/></svg></button></div></div>
+  </div>
+</section>
+
+<!-- 15. FAQ -->
+<section class="sec sec--cream" id="faq">
   <div class="wrap">
     <h2 class="h2 rise">Frequently Asked Questions</h2>
     <p class="sub rise" style="margin-bottom:30px">Quick answers before you order.</p>
@@ -331,38 +363,17 @@
     </div>
   </div>
 </section>
-
-<!-- 15. CHOOSE YOUR JAR -->
-<section class="sec sec--dark" id="jars">
-  <div class="wrap">
-    <h2 class="h2 rise">Choose Your Jar</h2>
-    <p class="sub rise">Free UK delivery and a 30-day guarantee on every size.</p>
-    <ul class="jars">
-      <li class="rise"><img src="images/jar.webp" alt="One 20 gram jar" loading="lazy" width="170" height="140"><h3>1 Jar (20 g)</h3><p>80 servings · 37p each</p><strong>£29.99<s>£42.35</s></strong><button class="btn btn--line" type="button" data-add="r20">ADD TO CART</button></li>
-      <li class="hot rise"><span class="flag">BEST VALUE</span><img src="images/jar-30.webp" alt="One 30 gram jar" loading="lazy" width="170" height="140"><h3>1 Jar (30 g)</h3><p>120 servings · 33p each</p><strong>£39.99<s>£53.00</s></strong><button class="btn" type="button" data-add="r30">ADD TO CART</button></li>
-      <li class="rise"><img src="images/jar-2.webp" alt="Two 30 gram jars" loading="lazy" width="190" height="140"><h3>2 Jars (2 × 30 g)</h3><p>240 servings · 33p each</p><strong>£79.99<s>£106.00</s></strong><button class="btn btn--line" type="button" data-add="r60">ADD TO CART</button></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 16. YOU MAY ALSO LIKE -->
-<section class="sec sec--cream" id="also-like">
-  <div class="wrap">
-    <h2 class="h2 rise">You May Also Like</h2>
-    <p class="sub rise">More from BlackRoc. Free UK delivery on every order.</p>
-    <div class="sl sl--also rise" data-slider><ul class="sl__t also" tabindex="0" aria-label="More BlackRoc products">
-      <li><a href="../blackroc-shilajit-drops/" tabindex="-1" aria-hidden="true"><img src="images/up-drops.webp" alt="" loading="lazy" width="700" height="700"></a><div><h3><a href="../blackroc-shilajit-drops/">Shilajit Drops</a></h3><p>Liquid shilajit with a dropper.</p><strong>£49.99</strong><button class="btn" type="button" data-add="drops" aria-label="Add Shilajit Drops to cart">ADD TO CART</button></div></li>
-      <li><a href="../Gummiess/" tabindex="-1" aria-hidden="true"><img src="images/up-gummies.webp" alt="" loading="lazy" width="700" height="700"></a><div><h3><a href="../Gummiess/">Shilajit Gummies</a></h3><p>Apple flavour, no strong taste.</p><strong>£39.99</strong><button class="btn" type="button" data-add="gummies" aria-label="Add Shilajit Gummies to cart">ADD TO CART</button></div></li>
-      <li><a href="../capsules/" tabindex="-1" aria-hidden="true"><img src="images/up-capsules.webp" alt="" loading="lazy" width="700" height="700"></a><div><h3><a href="../capsules/">Shilajit Capsules</a></h3><p>Easy to carry, nothing to mix.</p><strong>£39.99</strong><button class="btn" type="button" data-add="capsules" aria-label="Add Shilajit Capsules to cart">ADD TO CART</button></div></li>
-      <li><a href="https://blackrocherbals.com/products/fresh-royal-jelly" tabindex="-1" aria-hidden="true"><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=700" alt="" loading="lazy" width="700" height="700"></a><div><h3><a href="https://blackrocherbals.com/products/fresh-royal-jelly">Fresh Royal Jelly</a></h3><p>50 g jar. Not for anyone with asthma or a bee allergy.</p><strong>£39.99</strong><button class="btn" type="button" data-add="jelly" aria-label="Add Fresh Royal Jelly to cart">ADD TO CART</button></div></li>
-    </ul><div class="sl__n"><button type="button" data-go="-1" aria-label="Previous"><svg class="ic"><use href="#left"/></svg></button><span class="sl__d" aria-hidden="true"></span><button type="button" data-go="1" aria-label="Next"><svg class="ic"><use href="#right"/></svg></button></div></div>
-  </div>
-</section>
 </main>
 
 <!-- STICKY ADD TO CART -->
 <div class="stick" id="stick">
-  <div class="wrap stick__in"><img id="stickImg" src="images/jar-30.webp" alt=""><div><p>Shilajit Resin</p><span data-name>1 Jar (30 g)</span></div><button class="btn" type="button" data-add-selected>ADD TO CART — <b data-price style="font-weight:inherit">£39.99</b></button></div>
+  <div class="stick__in">
+    <img class="stick__i" id="stickImg" src="images/jar-30.webp" alt="">
+    <div class="stick__n"><p>Shilajit Resin</p><span data-name>1 Jar (30 g)</span></div>
+    <div class="stick__v" id="stickV" role="radiogroup" aria-label="Choose your jar"></div>
+    <div class="stick__p" aria-live="polite"><b data-price>£39.99</b><s data-was>£53.00</s></div>
+    <button class="btn" type="button" data-add-selected><svg class="ic" aria-hidden="true"><use href="#bagi"/></svg>ADD TO CART</button>
+  </div>
 </div>
 
 <!-- BAG BUTTON: shows only when something is in the bag -->

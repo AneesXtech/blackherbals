@@ -12,10 +12,14 @@
   const P = {
     d1: { id: 51985069506902, name: 'Shilajit Drops', sub: '1 Bottle (25 ml)', price: 49.99, img: 'images/pack-1.webp' },
     d2: { id: 52359427391830, name: 'Shilajit Drops', sub: '2 Bottles (2 × 25 ml)', price: 89.99, img: 'images/pack-2.webp' },
-    resin: { id: 51961926025558, name: 'Shilajit Resin', sub: '1 Jar (30 g)', price: 39.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/Black_Roc_Shilajit_30g_Website.png?width=400', full: true },
+    resin: { id: 51961926025558, name: 'Shilajit Resin', sub: '1 Jar (30 g)', price: 39.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/Black_Roc_Shilajit_30g_Website.png?width=400', full: true, bg: 'cr-w' },
     gummies: { id: 53106510987606, name: 'Shilajit Gummies', sub: 'Apple flavour', price: 39.99, img: 'images/up-gummies.webp', full: true },
     capsules: { id: 55621829198166, name: 'Shilajit Capsules', sub: 'Nothing to mix', price: 39.99, img: 'images/up-capsules.webp', full: true },
-    jelly: { id: 55131756233046, name: 'Fresh Royal Jelly', sub: '50 g jar', price: 39.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=400', full: true, note: 'Not for anyone with asthma or a bee allergy' }
+    jelly: { id: 55131756233046, name: 'Fresh Royal Jelly', sub: '50 g jar', price: 39.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=400', full: true, bg: 'cr-g', note: 'Not for anyone with asthma or a bee allergy' },
+    r20: { id: 51961925927254, name: 'Shilajit Resin', sub: '1 Jar (20 g)', price: 29.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/shilajit_20g.webp?width=400', full: true, bg: 'cr-g' },
+    r40: { id: 52310927343958, name: 'Shilajit Resin', sub: '2 Jars (2 × 20 g)', price: 59.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/shilajit_20g.webp?width=400', full: true, bg: 'cr-g' },
+    r60: { id: 52310948151638, name: 'Shilajit Resin', sub: '2 Jars (2 × 30 g)', price: 79.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/Black_Roc_Shilajit_30g_Website.png?width=400', full: true, bg: 'cr-w' },
+    jelly2: { id: 55164756164950, name: 'Fresh Royal Jelly', sub: '100 g', price: 79.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=400', full: true, bg: 'cr-g', note: 'Not for anyone with asthma or a bee allergy' }
   };
   const SUGGEST = ['resin', 'gummies', 'capsules', 'jelly'];
 
@@ -134,12 +138,15 @@
 
   /* Pack picker */
   let sel = 'd1';
+  /* The bar at the bottom copies its options from the pack picker: short names (data-short), pictures and prices are changed there only */
+  $('#stickV').innerHTML = $$('#packs .pack').map(l => { const f = $('.flag', l); return `<label>${f ? `<em>${f.textContent}</em>` : ''}<input type="radio" name="stickpack" value="${$('input', l).value}"><img src="${$('img', l).getAttribute('src')}" alt=""><span>${l.dataset.short}</span></label>`; }).join('');
   const pick = k => {
     sel = k; const p = P[k];
     $$('[data-price]').forEach(e => e.textContent = gbp(p.price));
     $('[data-name]').textContent = p.sub; $('#stickImg').src = p.img;
+    $$('#packs input, #stickV input').forEach(i => { i.checked = i.value === String(sel); }); $('[data-was]').textContent = $('#packs .pack:has(:checked) s').textContent;
   };
-  $('#packs').addEventListener('change', e => pick(e.target.value));
+  ['#packs', '#stickV'].forEach(b => $(b).addEventListener('change', e => pick(e.target.value)));
   pick($('#packs :checked').value);
 
   /* Delivery estimate: sent the same or next working day, 2 to 4 UK working days. Add new bank holidays here. */
@@ -152,15 +159,15 @@
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem('br_drops_cart')) || {}; } catch (e) { }
   Object.keys(cart).forEach(k => { if (!P[k] || !(cart[k] > 0)) delete cart[k]; });
-  const pic = p => `<img class="${p.full ? 'full' : ''}" src="${p.img}" alt="">`;
+  const pic = p => `<img class="${p.full ? 'full' : ''} ${p.bg || ''}" src="${p.img}" alt="">`;
   const render = () => {
     const ks = Object.keys(cart), n = ks.reduce((a, k) => a + cart[k], 0);
     $$('[data-count]').forEach(e => e.textContent = n); $('#bag').hidden = !n;
     $('#items').innerHTML = ks.length ? ks.map(k => { const p = P[k]; return `<div class="ci">${pic(p)}<div><h3>${p.name}</h3><small>${p.sub}${p.note ? '. ' + p.note : ''}</small><br><span class="qty"><button type="button" data-q="-1" data-k="${k}" aria-label="Remove one ${p.name}">−</button><span>${cart[k]}</span><button type="button" data-q="1" data-k="${k}" aria-label="Add one ${p.name}">+</button></span></div><span class="p">${gbp(p.price * cart[k])}</span></div>`; }).join('')
       : '<div class="empty">Your bag is empty.<br><button class="btn" type="button" data-add-selected>ADD SHILAJIT DROPS</button></div>';
-    const s = SUGGEST.filter(k => !cart[k]);
+    const has = ks.map(k => P[k].name), s = SUGGEST.filter(k => !has.includes(P[k].name));
     $('#sug').hidden = !s.length;
-    $('#sugList').innerHTML = s.map(k => { const p = P[k]; return `<li><img src="${p.img}" alt=""><div><b>${p.name}</b><small>${p.note || p.sub}</small><span>${gbp(p.price)}</span><button class="btn" type="button" data-add="${k}" aria-label="Add ${p.name}">+ ADD</button></div></li>`; }).join('');
+    $('#sugList').innerHTML = s.map(k => { const p = P[k]; return `<li><img class="${p.bg || ''}" src="${p.img}" alt=""><div><b>${p.name}</b><small>${p.note || p.sub}</small><span>${gbp(p.price)}</span><button class="btn" type="button" data-add="${k}" aria-label="Add ${p.name}">+ ADD</button></div></li>`; }).join('');
     $$('[data-sug]').forEach(b => b.hidden = s.length < 3);
     $('#drawF').hidden = !ks.length;
     $('#total').textContent = gbp(ks.reduce((a, k) => a + P[k].price * cart[k], 0));
@@ -185,12 +192,23 @@
     }
   });
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-add],[data-add-selected],[data-q],[data-open-cart]'); if (!t) return;
-    if (t.dataset.q) { const k = t.dataset.k; cart[k] += +t.dataset.q; if (cart[k] < 1) delete cart[k]; }
+    const t = e.target.closest('[data-add],[data-add-card],[data-add-selected],[data-q],[data-open-cart]'); if (!t) return;
+    if ('addCard' in t.dataset) { const o = $('select', t.closest('li')).selectedOptions[0]; cart[o.value] = (cart[o.value] || 0) + +(o.dataset.n || 1); }
+    else if (t.dataset.q) { const k = t.dataset.k; cart[k] += +t.dataset.q; if (cart[k] < 1) delete cart[k]; }
     else if (!('openCart' in t.dataset)) { const k = t.dataset.add || sel; cart[k] = (cart[k] || 0) + 1; }
     render(); toggle(true);
   });
   render();
+
+  /* Cards in "You May Also Like": price, old price, % off and photo follow the chosen pack (data-n = jars, data-old = old price) */
+  $$('.also select').forEach(s => {
+    const show = () => {
+      const o = s.selectedOptions[0], c = s.closest('li'), p = P[o.value], now = p.price * (o.dataset.n || 1), was = +o.dataset.old, i = $('.pc__i img', c), src = p.img.replace('width=400', 'width=700');
+      $('strong', c).textContent = gbp(now); $('s', c).textContent = gbp(was); $('em', c).textContent = Math.round((1 - now / was) * 100) + '% OFF';
+      if (i.getAttribute('src') !== src) { i.src = src; i.className = p.bg || ''; }
+    };
+    s.onchange = show; show();
+  });
 
   /* Customer videos */
   const tr = $('#vids'), vc = $$('.vc', tr); let cur = Math.floor(vc.length / 2);

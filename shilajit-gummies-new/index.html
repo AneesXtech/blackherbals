@@ -19,6 +19,9 @@
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- turn the white and grey paper of the shop photos into the page's cream -->
+  <filter id="cream-w" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix values=".98 0 0 0 0 0 .953 0 0 0 0 0 .875 0 0 0 0 0 1 0"/></filter>
+  <filter id="cream-g" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix in="SourceGraphic" values="1.5 0 0 0 0 0 1.5 0 0 0 0 0 1.51 0 0 0 0 0 1 0"/><feColorMatrix values=".98 0 0 0 0 0 .953 0 0 0 0 0 .875 0 0 0 0 0 1 0" result="p"/><feColorMatrix in="SourceGraphic" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -14 0 19 0 -1.2" result="m"/><feComposite in="p" in2="m" operator="in" result="c"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="c"/></feMerge></filter>
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6.600 7.100.800-5.300 4.800 1.500 7L12 17.600 5.700 21.200l1.500-7L1.900 9.400 9 8.600z"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
@@ -59,7 +62,7 @@
   <div class="wrap hero__grid">
     <div class="hero__l">
       <div class="gal__main" id="gal">
-        <img id="galImg" src="images/gal-hero.webp" alt="BlackRoc Shilajit Gummies on a stone counter with a green apple. 200 mg shilajit per serving, natural apple flavour, 30 days in one jar" width="1200" height="1200" fetchpriority="high">
+        <img id="galImg" src="images/gal-hero.webp" alt="BlackRoc Shilajit Gummies jar with a green apple and round black gummies. 200 mg shilajit per serving, natural apple flavour, 30 days in one jar" width="1200" height="1200" fetchpriority="high">
         <span class="badge"><svg class="ic" style="stroke-width:2.6"><use href="#apple"/></svg>60 GUMMIES</span>
         <button class="gal__btn gal__btn--p first" type="button" data-gal="-1" aria-label="Previous photo"><svg class="ic"><use href="#left"/></svg></button>
         <button class="gal__btn gal__btn--n" type="button" data-gal="1" aria-label="Next photo"><svg class="ic"><use href="#right"/></svg></button>
@@ -67,16 +70,16 @@
       </div>
       <!-- data-plain: this photo has its own headline, so the 60 GUMMIES badge stays off it -->
       <div class="gal__thumbs" id="thumbs">
-        <button type="button" data-full="images/gal-hero.webp" data-alt="BlackRoc Shilajit Gummies on a stone counter with a green apple. 200 mg shilajit per serving, natural apple flavour, 30 days in one jar" aria-label="Photo 1 of 11" aria-current="true"><img src="images/th-hero.webp" alt="" width="88" height="88"></button>
-        <button type="button" data-plain data-full="images/gal-women.webp" data-alt="Smiling woman behind the BlackRoc Gummies jar and a green apple. Two a day, for women and men aged 18 and over" aria-label="Photo 2 of 11"><img src="images/th-women.webp" alt="" width="88" height="88"></button>
-        <button type="button" data-plain data-full="images/gal-serving.webp" data-alt="Woman’s hand holding the BlackRoc Gummies jar. 200 mg of shilajit in 2 gummies, 2 a day, one jar lasts 30 days" aria-label="Photo 3 of 11"><img src="images/th-serving.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-full="images/gal-hero.webp" data-alt="BlackRoc Shilajit Gummies jar with a green apple and round black gummies. 200 mg shilajit per serving, natural apple flavour, 30 days in one jar" aria-label="Photo 1 of 11" aria-current="true"><img src="images/th-hero.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-women.webp" data-alt="Woman behind the BlackRoc Gummies jar, a green apple and round black gummies. Two a day, for women and men aged 18 and over" aria-label="Photo 2 of 11"><img src="images/th-women.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-serving.webp" data-alt="Hand holding the BlackRoc Gummies jar by its lid, next to two round black gummies. 200 mg of shilajit in 2 gummies, 2 a day, one jar lasts 30 days" aria-label="Photo 3 of 11"><img src="images/th-serving.webp" alt="" width="88" height="88"></button>
         <button type="button" data-plain data-full="images/gal-facts.webp" data-alt="30 days in one jar: 200 mg shilajit in every serving, 60 gummies, natural apple flavour, made with our own shilajit" aria-label="Photo 4 of 11"><img src="images/th-facts.webp" alt="" width="88" height="88"></button>
-        <button type="button" data-plain data-full="images/gal-how.webp" data-alt="How to take them: take 2, chew well, once every day, never more than 2 a day" aria-label="Photo 5 of 11"><img src="images/th-how.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-how.webp" data-alt="One round black gummy between finger and thumb. How to take them: take 2, chew well, once every day, never more than 2 a day" aria-label="Photo 5 of 11"><img src="images/th-how.webp" alt="" width="88" height="88"></button>
         <button type="button" data-plain data-full="images/gal-vs.webp" data-alt="Gummies or resin: apple flavour and just chew, or a strong earthy taste stirred into a warm drink" aria-label="Photo 6 of 11"><img src="images/th-vs.webp" alt="" width="88" height="88"></button>
         <button type="button" data-plain data-full="images/gal-labs.webp" data-alt="Eurofins and PCSIR lab reports for the shilajit we use, with the lead, cadmium and mercury results" aria-label="Photo 7 of 11"><img src="images/th-labs.webp" alt="" width="88" height="88"></button>
         <button type="button" data-plain data-full="images/gal-check.webp" data-alt="What to check before you buy any shilajit gummy: amount per serving, open lab reports, who makes the shilajit, a seller you can reach" aria-label="Photo 8 of 11"><img src="images/th-check.webp" alt="" width="88" height="88"></button>
         <button type="button" data-plain data-full="images/gal-source.webp" data-alt="From stone to gummy: raw stone, filter, 60 days of sun and the finished gummies" aria-label="Photo 9 of 11"><img src="images/th-source.webp" alt="" width="88" height="88"></button>
-        <button type="button" data-plain data-full="images/gal-travel.webp" data-alt="BlackRoc Gummies jar in a travel bag. Desk, gym, suitcase: no spoon, no mixing, just chew" aria-label="Photo 10 of 11"><img src="images/th-travel.webp" alt="" width="88" height="88"></button>
+        <button type="button" data-plain data-full="images/gal-travel.webp" data-alt="Hand holding the BlackRoc Gummies jar. Desk, gym, suitcase: no spoon, no mixing, just chew" aria-label="Photo 10 of 11"><img src="images/th-travel.webp" alt="" width="88" height="88"></button>
         <button type="button" data-plain data-full="images/gal-uk.webp" data-alt="Sent from Preston, UK: free delivery in 2 to 4 working days, quick dispatch, email support, 30-day returns for unused jars" aria-label="Photo 11 of 11"><img src="images/th-uk.webp" alt="" width="88" height="88"></button>
       </div>
       <div class="mini mini--d">
@@ -105,9 +108,9 @@
       <!-- The store sells one jar only, so 2 and 3 jars are simply that jar times 2 or 3, with no discount. For "Buy 2, get 1 free", set the offer up in Shopify first, then change PACK in script.js and the prices here. -->
       <fieldset class="packs" id="packs">
         <legend hidden>Number of jars</legend>
-        <label class="pack"><input type="radio" name="pack" value="1" checked><span class="pack__r"></span><img src="images/pack-1.webp" alt="" width="218" height="420"><span class="pack__i"><span class="pack__t">1 Jar (60 gummies)</span><span class="pack__s">Lasts 30 days, £1.33 a day</span></span><span class="pack__p">£39.99<s>£65.00</s></span></label>
-        <label class="pack"><input type="radio" name="pack" value="2"><span class="pack__r"></span><img src="images/pack-2.webp" alt="" width="361" height="420"><span class="pack__i"><span class="pack__t">2 Jars (120 gummies)</span><span class="pack__s">Lasts 60 days</span></span><span class="pack__p">£79.98<s>£130.00</s></span></label>
-        <label class="pack"><input type="radio" name="pack" value="3"><span class="pack__r"></span><img src="images/pack-3.webp" alt="" width="420" height="391"><span class="pack__i"><span class="pack__t">3 Jars (180 gummies)</span><span class="pack__s">Lasts 90 days</span></span><span class="pack__p">£119.97<s>£195.00</s></span></label>
+        <label class="pack" data-short="1 Jar"><input type="radio" name="pack" value="1" checked><span class="pack__r"></span><img src="images/pack-1.webp" alt="" width="232" height="420"><span class="pack__i"><span class="pack__t">1 Jar (60 gummies)</span><span class="pack__s">Lasts 30 days, £1.33 a day</span></span><span class="pack__p">£39.99<s>£65.00</s></span></label>
+        <label class="pack" data-short="2 Jars"><input type="radio" name="pack" value="2"><span class="pack__r"></span><img src="images/pack-2.webp" alt="" width="376" height="420"><span class="pack__i"><span class="pack__t">2 Jars (120 gummies)</span><span class="pack__s">Lasts 60 days</span></span><span class="pack__p">£79.98<s>£130.00</s></span></label>
+        <label class="pack" data-short="3 Jars"><input type="radio" name="pack" value="3"><span class="pack__r"></span><img src="images/pack-3.webp" alt="" width="420" height="378"><span class="pack__i"><span class="pack__t">3 Jars (180 gummies)</span><span class="pack__s">Lasts 90 days</span></span><span class="pack__p">£119.97<s>£195.00</s></span></label>
       </fieldset>
       <button class="atc" type="button" id="atc" data-add-selected><svg class="ic" aria-hidden="true"><use href="#bagi"/></svg>ADD TO CART — <span data-price>£39.99</span></button>
       <p class="pay"><svg class="ic" aria-hidden="true"><use href="#lock"/></svg><span>Secure checkout</span><b>Visa</b><b>Mastercard</b><b>Amex</b></p>
@@ -162,7 +165,7 @@
   <div class="wrap split">
     <div class="tst rise">
       <figure><img src="images/taste-apple.webp" alt="Green apple with a fresh slice" loading="lazy" width="720" height="960"><figcaption>Natural apple flavour</figcaption></figure>
-      <figure><img src="images/taste-gummy.webp" alt="Three dark shilajit gummies, close up" loading="lazy" width="720" height="960"><figcaption>Chewy gummies</figcaption></figure>
+      <figure><img src="images/taste-gummy.webp" alt="Round black shilajit gummies with a raised pattern, close up" loading="lazy" width="720" height="960"><figcaption>Chewy gummies</figcaption></figure>
     </div>
     <div class="rise">
       <span class="eyebrow">Taste and feel</span>
@@ -187,11 +190,11 @@
     <h2 class="h2 rise">Easy to Fit into Any Day</h2>
     <p class="sub rise">No spoon, no mixing and nothing to measure. Just two gummies, wherever you are.</p>
     <ul class="day">
-      <li class="day__big rise"><img src="images/day-women.webp" alt="Smiling woman behind a counter with the BlackRoc Gummies jar, a green apple and three gummies" loading="lazy" width="1100" height="1241"><div><b>For women and men, 18 and over</b><h3>Open, chew, done</h3><p>Take two gummies and close the jar. Your hands stay clean.</p></div></li>
-      <li class="rise"><img src="images/day-hand.webp" alt="Woman’s hand holding the BlackRoc Gummies jar" loading="lazy" width="700" height="804"><div><b>Not sure how much?</b><h3>200 mg every time</h3></div></li>
-      <li class="rise"><img src="images/day-desk.webp" alt="BlackRoc Gummies jar on a desk next to a laptop and a glass of water" loading="lazy" width="700" height="804"><div><b>Busy at work?</b><h3>Chew at your desk</h3></div></li>
-      <li class="rise"><img src="images/day-bag.webp" alt="BlackRoc Gummies jar in a canvas travel bag in a car" loading="lazy" width="700" height="804"><div><b>Going away?</b><h3>Put it in your bag</h3></div></li>
-      <li class="rise"><img src="images/why-gym.webp" alt="Man holding the BlackRoc Gummies jar in a gym" loading="lazy" width="800" height="930"><div><b>At the gym?</b><h3>Nothing to mix</h3></div></li>
+      <li class="day__big rise"><img src="images/day-women.webp" alt="Smiling woman at a table with the BlackRoc Gummies jar, a green apple and round black gummies" loading="lazy" width="1100" height="1241"><div><b>For women and men, 18 and over</b><h3>Open, chew, done</h3><p>Take two gummies and close the jar. Your hands stay clean.</p></div></li>
+      <li class="rise"><img src="images/day-hand.webp" alt="Hand holding the BlackRoc Gummies jar by its lid" loading="lazy" width="700" height="804"><div><b>Not sure how much?</b><h3>200 mg every time</h3></div></li>
+      <li class="day__cr rise"><img src="images/day-desk.webp" alt="BlackRoc Gummies jar with two gummies and a glass of water" loading="lazy" width="700" height="804"><div><b>Busy at work?</b><h3>Chew at your desk</h3></div></li>
+      <li class="day__cr rise"><img src="images/day-bag.webp" alt="BlackRoc Gummies jar next to a black travel bottle" loading="lazy" width="700" height="804"><div><b>Going away?</b><h3>Put it in your bag</h3></div></li>
+      <li class="day__t rise"><img src="images/why-gym.webp" alt="Man in a sports T-shirt holding the BlackRoc Gummies jar" loading="lazy" width="800" height="930"><div><b>At the gym?</b><h3>Nothing to mix</h3></div></li>
     </ul>
   </div>
 </section>
@@ -202,10 +205,10 @@
     <h2 class="h2 rise">How to Take Them</h2>
     <p class="sub rise">Two gummies, once a day. That is all.</p>
     <ol class="use">
-      <li class="rise"><figure><img src="images/use-1.webp" alt="Open BlackRoc Gummies jar on a kitchen counter" loading="lazy" width="800" height="860"><span class="dot dot--gold">1</span></figure><div><h3>Take 2</h3><p>Two gummies are one serving, with 200 mg of shilajit.</p></div></li>
-      <li class="rise"><figure><img src="images/use-2.webp" alt="Two shilajit gummies in an open hand" loading="lazy" width="800" height="860"><span class="dot dot--gold">2</span></figure><div><h3>Chew</h3><p>Chew them well. You do not need a drink or a spoon.</p></div></li>
-      <li class="rise"><figure><img src="images/use-3.webp" alt="BlackRoc Gummies jar on a kitchen counter in the morning light" loading="lazy" width="800" height="860"><span class="dot dot--gold">3</span></figure><div><h3>Same time every day</h3><p>Pick a time you will remember, such as after breakfast.</p></div></li>
-      <li class="rise use__or"><figure><img src="images/use-4.webp" alt="Man at a kitchen counter with the gummies jar and two green apples" loading="lazy" width="800" height="860"><span class="dot dot--gold">?</span></figure><div><h3>Forgot a day?</h3><p>Just take your normal two the next day. Never double up.</p></div></li>
+      <li class="rise"><figure><img src="images/use-1.webp" alt="Two round black gummies in an open hand next to the BlackRoc Gummies jar" loading="lazy" width="800" height="860"><span class="dot dot--gold">1</span></figure><div><h3>Take 2</h3><p>Two gummies are one serving, with 200 mg of shilajit.</p></div></li>
+      <li class="rise"><figure><img src="images/use-2.webp" alt="One round black gummy between finger and thumb" loading="lazy" width="800" height="860"><span class="dot dot--gold">2</span></figure><div><h3>Chew</h3><p>Chew them well. You do not need a drink or a spoon.</p></div></li>
+      <li class="rise"><figure><img src="images/use-3.webp" alt="BlackRoc Gummies jar with a green apple and round black gummies" loading="lazy" width="800" height="860"><span class="dot dot--gold">3</span></figure><div><h3>Same time every day</h3><p>Pick a time you will remember, such as after breakfast.</p></div></li>
+      <li class="rise use__or"><figure><img src="images/use-4.webp" alt="Smiling man at a table with the BlackRoc Gummies jar, two green apples and a glass of water" loading="lazy" width="800" height="860"><span class="dot dot--gold">?</span></figure><div><h3>Forgot a day?</h3><p>Just take your normal two the next day. Never double up.</p></div></li>
     </ol>
     <div class="days">
       <h3 class="rise">Your First 30 Days with One Jar</h3>
@@ -227,7 +230,7 @@
     <h2 class="h2 rise">What Is in the Jar</h2>
     <p class="sub rise">Match the number on the jar to the fact next to it.</p>
     <div class="ana">
-      <figure class="rise"><img src="images/jar-pins.webp" alt="BlackRoc Shilajit Gummies jar on a wet rock in front of snowy mountains" loading="lazy" width="900" height="1125"><i style="left:68%;top:11%" aria-hidden="true">1</i><i style="left:79%;top:35%" aria-hidden="true">2</i><i style="left:22.5%;top:62.5%" aria-hidden="true">3</i><i style="left:77.5%;top:62.5%" aria-hidden="true">4</i><i style="left:65%;top:71%" aria-hidden="true">5</i><i style="left:79%;top:76.5%" aria-hidden="true">6</i></figure>
+      <figure class="rise"><img src="images/jar-pins.webp" alt="BlackRoc Shilajit Gummies jar with a slice of green apple and round black gummies" loading="lazy" width="900" height="1125"><i style="left:65.4%;top:11%" aria-hidden="true">1</i><i style="left:80.5%;top:37.5%" aria-hidden="true">2</i><i style="left:38%;top:72.2%" aria-hidden="true">3</i><i style="left:70.5%;top:63.4%" aria-hidden="true">4</i><i style="left:64%;top:73%" aria-hidden="true">5</i><i style="left:81%;top:75.6%" aria-hidden="true">6</i></figure>
       <ol>
         <li class="rise"><b>1</b><div><h3>Lid on, cool and dry</h3><p>That is all the storage they need.</p></div><svg class="ic"><use href="#temp"/></svg></li>
         <li class="rise"><b>2</b><div><h3>30 days in one jar</h3><p>60 gummies, two a day.</p></div><svg class="ic"><use href="#cal"/></svg></li>
@@ -335,7 +338,7 @@
           <li><img src="images/tour-tanks.webp" alt="BlackRoc steel tanks in the filter room" loading="lazy" width="1000" height="1250"><div class="tour__c"><b>STOP 3 OF 6</b><h3>Steel tanks</h3><p>The pieces are dissolved here to separate the rock.</p></div></li>
           <li><img src="images/tour-water.webp" alt="Two blue BlackRoc filter towers" loading="lazy" width="1000" height="1250"><div class="tour__c"><b>STOP 4 OF 6</b><h3>Filter towers</h3><p>These towers stand next to the tanks in our filter room.</p></div></li>
           <li><img src="images/tour-sun.webp" alt="Glass sun racks in the factory yard" loading="lazy" width="1000" height="1250"><div class="tour__c"><b>STOP 5 OF 6</b><h3>Sun drying racks</h3><p>Trays sit behind glass in the sun for 60 days.</p></div></li>
-          <li><img src="images/tour-gummies.webp" alt="Open gummies jar and two gummies in a hand" loading="lazy" width="1000" height="1250"><div class="tour__c"><b>STOP 6 OF 6</b><h3>Your gummies</h3><p>200 mg of our shilajit goes into every serving.</p></div></li>
+          <li><img src="images/tour-gummies.webp" alt="BlackRoc Gummies jar with round black gummies around it" loading="lazy" width="1000" height="1250"><div class="tour__c"><b>STOP 6 OF 6</b><h3>Your gummies</h3><p>200 mg of our shilajit goes into every serving.</p></div></li>
         </ul><div class="sl__n"><button type="button" data-go="-1" aria-label="Previous"><svg class="ic"><use href="#left"/></svg></button><span class="sl__d" aria-hidden="true"></span><button type="button" data-go="1" aria-label="Next"><svg class="ic"><use href="#right"/></svg></button></div></div>
       <ol class="tour__l" id="tourL">
         <li><button type="button"><b>1</b><span><strong>Raw stone</strong><span>It all starts with one big piece of Himalayan stone.</span></span></button></li>
@@ -361,7 +364,7 @@
     <p class="sub rise">All three are BlackRoc shilajit. The difference is how you like to take it.</p>
     <div class="duo duo--3">
       <article class="duo__c duo__c--us rise">
-        <div class="duo__i"><img src="images/group.webp" alt="BlackRoc Shilajit Gummies jar with a green apple" loading="lazy" width="925" height="825"></div>
+        <div class="duo__i"><img src="images/group.webp" alt="BlackRoc Shilajit Gummies jar with a green apple and round black gummies" loading="lazy" width="925" height="847"></div>
         <h3>Choose Gummies if…</h3>
         <ul data-yn="check"><li>You do not enjoy a strong taste</li><li>You want the same amount every day</li><li>You do not want to mix anything</li></ul>
         <dl><div><dt>Form</dt><dd>Chewy gummy</dd></div><div><dt>How to take it</dt><dd>Chew 2 a day</dd></div><div><dt>Price</dt><dd>£39.99 for 60</dd></div></dl>
@@ -437,6 +440,25 @@
   </div>
 </section>
 
+<!-- 16. YOU MAY ALSO LIKE -->
+<section class="sec sec--cream" id="also-like">
+  <div class="wrap">
+    <h2 class="h2 rise">You May Also Like</h2>
+    <p class="sub rise">More from BlackRoc. Free UK delivery on every order.</p>
+    <div class="sl sl--also rise" data-slider><ul class="sl__t also" tabindex="0" aria-label="More BlackRoc products">
+      <!-- Labels, ratings and packs as on blackrocherbals.com, 27 December 2026. Delete a pc__b label when it is no longer true. -->
+      <li><div class="pc__t"><span class="pc__b">Low Stock</span><span class="pc__r" role="img" aria-label="Rated 4.5 out of 5, 28 Reviews"><svg><use href="#star"/></svg>4.5<i></i>28 Reviews</span></div><a class="pc__i" href="../shilajit-resin-new/" tabindex="-1" aria-hidden="true"><img class="cr-g" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/shilajit_20g.webp?width=700" alt="" loading="lazy" width="700" height="700"></a><h3><a href="../shilajit-resin-new/">Pure Himalayan Shilajit Resin</a></h3><div class="pc__p" aria-live="polite"><strong>£29.99</strong><s>£42.35</s><em>29% OFF</em></div>
+        <select aria-label="Pure Himalayan Shilajit Resin: choose a pack"><option value="r20" data-old="42.35">1 JAR (20G) 80 SERVINGS</option><option value="resin" data-old="53.00">1 JAR (30G) 120 SERVINGS</option><option value="r40" data-old="85.00">2 JARS (2X20G) 160 SERVINGS</option><option value="r60" data-old="106.00">2 JARS (2X30G) 240 SERVINGS</option></select><button class="btn" type="button" data-add-card aria-label="Add Pure Himalayan Shilajit Resin to cart">ADD TO CART</button></li>
+      <li><div class="pc__t"><span class="pc__b">Low Stock</span><span class="pc__r" role="img" aria-label="Rated 5.0 out of 5, 3 Reviews"><svg><use href="#star"/></svg>5.0<i></i>3 Reviews</span></div><a class="pc__i" href="../shilajit-drops-new/" tabindex="-1" aria-hidden="true"><img src="images/up-drops.webp" alt="" loading="lazy" width="700" height="700"></a><h3><a href="../shilajit-drops-new/">Pure Himalayan Shilajit Liquid Drops</a></h3><div class="pc__p" aria-live="polite"><strong>£49.99</strong><s>£59.99</s><em>17% OFF</em></div>
+        <select aria-label="Pure Himalayan Shilajit Liquid Drops: choose a pack"><option value="d1" data-old="59.99">1 BOTTLE (25 ML)</option><option value="d2" data-old="109.99">2 BOTTLES (2X25ML)</option></select><button class="btn" type="button" data-add-card aria-label="Add Pure Himalayan Shilajit Liquid Drops to cart">ADD TO CART</button></li>
+      <li><div class="pc__t"><span class="pc__b">New Arrival</span><span class="pc__r">60 Capsules</span></div><a class="pc__i" href="../capsules/" tabindex="-1" aria-hidden="true"><img src="images/up-capsules.webp" alt="" loading="lazy" width="700" height="700"></a><h3><a href="../capsules/">Shilajit Capsules (Gold Graded)</a></h3><div class="pc__p" aria-live="polite"><strong>£39.99</strong><s>£70.00</s><em>43% OFF</em></div>
+        <select aria-label="Shilajit Capsules (Gold Graded): choose a pack"><option value="capsules" data-old="70.00">1 JAR (60 CAPSULES)</option><option value="capsules" data-n="2" data-old="140.00">2 JARS (120 CAPSULES)</option><option value="capsules" data-n="3" data-old="210.00">3 JARS (180 CAPSULES)</option></select><button class="btn" type="button" data-add-card aria-label="Add Shilajit Capsules (Gold Graded) to cart">ADD TO CART</button></li>
+      <li><div class="pc__t"><span class="pc__r" role="img" aria-label="Rated 5.0 out of 5, 1 Review"><svg><use href="#star"/></svg>5.0<i></i>1 Review</span></div><a class="pc__i" href="https://blackrocherbals.com/products/fresh-royal-jelly" tabindex="-1" aria-hidden="true"><img class="cr-g" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=700" alt="" loading="lazy" width="700" height="700"></a><h3><a href="https://blackrocherbals.com/products/fresh-royal-jelly">Fresh Royal Jelly</a></h3><p>Avoid with asthma or a bee allergy.</p><div class="pc__p" aria-live="polite"><strong>£39.99</strong><s>£60.00</s><em>33% OFF</em></div>
+        <select aria-label="Fresh Royal Jelly: choose a pack"><option value="jelly" data-old="60.00">50 GRAM</option><option value="jelly2" data-old="120.00">100 GRAM</option></select><button class="btn" type="button" data-add-card aria-label="Add Fresh Royal Jelly to cart">ADD TO CART</button></li>
+    </ul><div class="sl__n"><button type="button" data-go="-1" aria-label="Previous"><svg class="ic"><use href="#left"/></svg></button><span class="sl__d" aria-hidden="true"></span><button type="button" data-go="1" aria-label="Next"><svg class="ic"><use href="#right"/></svg></button></div></div>
+  </div>
+</section>
+
 <section class="sec" id="faq">
   <div class="wrap">
     <h2 class="h2 rise">Frequently Asked Questions</h2>
@@ -455,25 +477,17 @@
     </div>
   </div>
 </section>
-
-<!-- 16. YOU MAY ALSO LIKE -->
-<section class="sec sec--cream" id="also-like">
-  <div class="wrap">
-    <h2 class="h2 rise">You May Also Like</h2>
-    <p class="sub rise">More from BlackRoc. Free UK delivery on every order.</p>
-    <div class="sl sl--also rise" data-slider><ul class="sl__t also" tabindex="0" aria-label="More BlackRoc products">
-      <li><a href="../shilajit-resin-new/" tabindex="-1" aria-hidden="true"><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/Black_Roc_Shilajit_30g_Website.png?width=700" alt="" loading="lazy" width="700" height="700"></a><div><h3><a href="../shilajit-resin-new/">Shilajit Resin</a></h3><p>30 g jar. Sun dried for 60 days.</p><strong>£39.99</strong><button class="btn" type="button" data-add="resin" aria-label="Add Shilajit Resin to cart">ADD TO CART</button></div></li>
-      <li><a href="../shilajit-drops-new/" tabindex="-1" aria-hidden="true"><img src="images/up-drops.webp" alt="" loading="lazy" width="700" height="700"></a><div><h3><a href="../shilajit-drops-new/">Shilajit Drops</a></h3><p>25 ml bottle with a dropper.</p><strong>£49.99</strong><button class="btn" type="button" data-add="d1" aria-label="Add Shilajit Drops to cart">ADD TO CART</button></div></li>
-      <li><a href="../capsules/" tabindex="-1" aria-hidden="true"><img src="images/up-capsules.webp" alt="" loading="lazy" width="700" height="700"></a><div><h3><a href="../capsules/">Shilajit Capsules</a></h3><p>Easy to carry, nothing to mix.</p><strong>£39.99</strong><button class="btn" type="button" data-add="capsules" aria-label="Add Shilajit Capsules to cart">ADD TO CART</button></div></li>
-      <li><a href="https://blackrocherbals.com/products/fresh-royal-jelly" tabindex="-1" aria-hidden="true"><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=700" alt="" loading="lazy" width="700" height="700"></a><div><h3><a href="https://blackrocherbals.com/products/fresh-royal-jelly">Fresh Royal Jelly</a></h3><p>50 g jar. Not for anyone with asthma or a bee allergy.</p><strong>£39.99</strong><button class="btn" type="button" data-add="jelly" aria-label="Add Fresh Royal Jelly to cart">ADD TO CART</button></div></li>
-    </ul><div class="sl__n"><button type="button" data-go="-1" aria-label="Previous"><svg class="ic"><use href="#left"/></svg></button><span class="sl__d" aria-hidden="true"></span><button type="button" data-go="1" aria-label="Next"><svg class="ic"><use href="#right"/></svg></button></div></div>
-  </div>
-</section>
 </main>
 
 <!-- STICKY ADD TO CART -->
 <div class="stick" id="stick">
-  <div class="wrap stick__in"><img id="stickImg" src="images/pack-1.webp" alt=""><div><p>Shilajit Gummies</p><span data-name>1 Jar (60 gummies)</span></div><button class="btn" type="button" data-add-selected>ADD TO CART — <b data-price style="font-weight:inherit">£39.99</b></button></div>
+  <div class="stick__in">
+    <img class="stick__i" id="stickImg" src="images/pack-1.webp" alt="">
+    <div class="stick__n"><p>Shilajit Gummies</p><span data-name>1 Jar (60 gummies)</span></div>
+    <div class="stick__v" id="stickV" role="radiogroup" aria-label="Choose your pack"></div>
+    <div class="stick__p" aria-live="polite"><b data-price>£39.99</b><s data-was>£65.00</s></div>
+    <button class="btn" type="button" data-add-selected><svg class="ic" aria-hidden="true"><use href="#bagi"/></svg>ADD TO CART</button>
+  </div>
 </div>
 
 <!-- BAG BUTTON: shows only when something is in the bag -->
