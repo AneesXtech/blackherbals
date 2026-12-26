@@ -10,6 +10,8 @@
     { "source": "/resin", "destination": "/shilajit-resin/", "permanent": false },
     { "source": "/resin-new", "destination": "/shilajit-resin-new/", "permanent": false },
     { "source": "/capsules-new", "destination": "/shilajit-capsules-new/", "permanent": false },
+    { "source": "/royal-jelly", "destination": "/royal-jelly-new/", "permanent": false },
+    { "source": "/royal-jelly-new", "destination": "/royal-jelly-new/", "permanent": false },
     { "source": "/single shilajit resin page", "destination": "/shilajit-resin/", "permanent": true },
     { "source": "/single shilajit resin page/index.html", "destination": "/shilajit-resin/", "permanent": true },
     { "source": "/single%20shilajit%20resin%20page", "destination": "/shilajit-resin/", "permanent": true },
