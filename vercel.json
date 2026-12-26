@@ -6,6 +6,7 @@
     { "source": "/drops", "destination": "/shilajit-drops-new/", "permanent": false },
     { "source": "/drops-new", "destination": "/shilajit-drops-new/", "permanent": false },
     { "source": "/gummies", "destination": "/Gummiess/", "permanent": false },
+    { "source": "/gummies-new", "destination": "/shilajit-gummies-new/", "permanent": false },
     { "source": "/resin", "destination": "/shilajit-resin/", "permanent": false },
     { "source": "/resin-new", "destination": "/shilajit-resin-new/", "permanent": false },
     { "source": "/single shilajit resin page", "destination": "/shilajit-resin/", "permanent": true },
