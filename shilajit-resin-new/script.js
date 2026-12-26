@@ -1,0 +1,220 @@
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ic = n => `<svg class="ic" aria-hidden="true"><use href="#${n}"/></svg>`;
+  const gbp = n => '£' + n.toFixed(2);
+
+  /* The theme header sticks to the top, so leave room for it */
+  const hd = $('.section-header'), room = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px');
+  if (hd) { room(); addEventListener('resize', room); }
+
+  /* PRODUCTS: ids and prices match blackrocherbals.com. Change prices here AND in index.html. */
+  const P = {
+    r20: { id: 51961925927254, name: 'Shilajit Resin', sub: '1 Jar (20 g)', price: 29.99, img: 'images/jar.webp' },
+    r30: { id: 51961926025558, name: 'Shilajit Resin', sub: '1 Jar (30 g)', price: 39.99, img: 'images/jar-30.webp' },
+    r60: { id: 52310948151638, name: 'Shilajit Resin', sub: '2 Jars (2 × 30 g)', price: 79.99, img: 'images/jar-2.webp' },
+    drops: { id: 51985069506902, name: 'Shilajit Drops', sub: 'Liquid with dropper', price: 49.99, img: 'images/up-drops.webp', full: true },
+    gummies: { id: 53106510987606, name: 'Shilajit Gummies', sub: 'Apple flavour', price: 39.99, img: 'images/up-gummies.webp', full: true },
+    capsules: { id: 55621829198166, name: 'Shilajit Capsules', sub: 'Nothing to mix', price: 39.99, img: 'images/up-capsules.webp', full: true },
+    jelly: { id: 55131756233046, name: 'Fresh Royal Jelly', sub: '50 g jar', price: 39.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=400', full: true, note: 'Not for anyone with asthma or a bee allergy' }
+  };
+  const SUGGEST = ['drops', 'gummies', 'capsules', 'jelly'];
+
+  /* Reviews copied word for word from the live product page. v = verified buyer badge there. */
+  const REV = [
+    ['robert day', 5, 'The product is great, tastes earthy and potent. Just how real shilajit should be. I’ve had other in the past, they’ve shown no result and consistency. But this beats them all', '25 Dec 2025', true],
+    ['Abdul Nafay', 4, 'Really impressed with the quality you can tell it’s proper shilajit not the cheap stuff arrived quickly and well packaged.', '9 Jan 2026'],
+    ['Oliver Pope', 4, 'I tried many shilajit brands before but most of them were fake and disappointing then I decided to give Black Roc one last chance and I’m glad I did the quality is amazing and I can genuinely feel the difference. Best shilajit I’ve tried in the UK.', '15 Feb 2026'],
+    ['Anthony Davis', 4, 'Good taste dissolves well Not fake like market stuff.', '28 Dec 2025'],
+    ['Kevin Webb', 5, 'Very good', '31 May 2026', true],
+    ['Matthew Jd', 4, 'Tried many brands this one feels more authentic and strong recommend man', '28 Dec 2025'],
+    ['Anonymous', 5, 'Happy with the quality, will order again.', '18 Dec 2025'],
+    ['Bilal Ahmed', 4, 'Best shilajit in the Uk authentic', '28 Dec 2025']
+  ];
+  $('#revList').innerHTML = REV.map(([n, s, t, d, v]) => `<li class="rv"><header><span class="rv__av" aria-hidden="true">${n[0].toUpperCase()}</span><div><b>${n}</b><span class="stars" role="img" aria-label="${s} out of 5 stars">${[1, 2, 3, 4, 5].map(i => `<svg class="${i > s ? 'off' : ''}"><use href="#star"/></svg>`).join('')}</span></div></header><p>${t}</p><footer>${v ? `<span class="ver">${ic('check')}Verified buyer</span>` : '<span>Store review</span>'}<span>${d}</span></footer></li>`).join('');
+  $$('[data-loop]').forEach(b => { const u = b.firstElementChild; for (let i = 0; i < (b.closest('.certs') ? 3 : 1); i++) { const c = u.cloneNode(true); c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); b.append(c); } });
+  $$('[data-yn]').forEach(u => $$('li', u).forEach(li => { li.innerHTML = `<span class="yn">${ic(u.dataset.yn)}</span><span>${li.innerHTML}</span>`; }));
+
+  /* Lightbox */
+  const lb = $('#lb'), lbBody = $('#lbBody');
+  const openLb = html => { lbBody.innerHTML = html; lb.showModal(); };
+  lb.addEventListener('close', () => { if (!lb.open) lbBody.innerHTML = ''; });
+  lb.addEventListener('click', e => { if (!e.target.closest('img,iframe')) lb.close(); });
+  $$('[data-zoom]').forEach(b => b.onclick = () => openLb(`<img src="${b.dataset.zoom}" alt="Eurofins and PCSIR lab reports">`));
+  const yt = id => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+
+  /* Sliders: arrows, dots and swipe */
+  const slider = (box, onMove) => {
+    const t = $('.sl__t', box), nav = $('.sl__n', box), dots = $('.sl__d', box), [prev, next] = $$('.sl__n button', box);
+    const li = [...t.children]; let n = 0, at = -1;
+    const step = () => li[1].offsetLeft - li[0].offsetLeft;
+    const go = i => t.scrollTo({ left: i * step(), behavior: 'smooth' });
+    const upd = () => {
+      const left = t.scrollWidth - t.clientWidth - t.scrollLeft, i = left < 4 ? n - 1 : Math.min(n - 1, Math.round(t.scrollLeft / step()));
+      if (i === at) return; at = i;
+      [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+      prev.disabled = i < 1; next.disabled = i >= n - 1; if (onMove) onMove(i);
+    };
+    const size = () => {
+      n = Math.max(1, Math.ceil((t.scrollWidth - t.clientWidth - 4) / step()) + 1);
+      dots.innerHTML = '<i></i>'.repeat(n); nav.hidden = n < 2; at = -1; upd();
+    };
+    prev.onclick = () => go(at - 1); next.onclick = () => go(at + 1);
+    t.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+    addEventListener('resize', size); size();
+    /* Load every photo of a slider just before it comes into view, so swiping never shows a blank card */
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { $$('img', t).forEach(m => { m.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '600px 0px' }).observe(box);
+    return go;
+  };
+  const stops = $$('#tourL button');
+  $$('[data-slider]').forEach(b => {
+    if (b.dataset.slider !== 'tour') return slider(b);
+    const go = slider(b, i => stops.forEach((s, k) => k === i ? s.setAttribute('aria-current', 'true') : s.removeAttribute('aria-current')));
+    stops.forEach((s, k) => s.onclick = () => go(k));
+  });
+
+  /* Process film: [start second, title, text] */
+  const F = [[0, 'Pick the stone', 'Raw Himalayan stone, before any work starts.'], [3.8, 'Break and sort', 'Broken by hand into small pieces.'], [7.6, 'Dissolve', 'The pieces go into our steel tanks.'], [11.4, 'Filter', 'Poured through a sieve to take out rock.'], [15.2, 'Dry for 60 days', 'Trays sit in the sun until the resin is thick.'], [21.8, 'Lab test', 'Then it goes to Eurofins and PCSIR.']];
+  const film = $('#film'), fv = $('#filmV'), tap = $('#filmP'), capt = $$('.fd__cap > *'); let fs = -1, tick;
+  $('#filmB').innerHTML = F.map(() => '<i><b></b></i>').join(''); const bars = $$('#filmB b');
+  $('#filmL').innerHTML = F.map(([, t, p], i) => `<li><button type="button"><b>${i + 1}</b><span><strong>${t}</strong><span>${p}</span></span></button></li>`).join('');
+  const fl = $$('#filmL button');
+  const paint = () => {
+    const t = fv.currentTime, d = fv.duration || 25.5; let s = 0;
+    F.forEach(([a], i) => { const e = F[i + 1] ? F[i + 1][0] : d; if (t >= a - .03) s = i; bars[i].style.transform = `scaleX(${Math.max(0, Math.min(1, (t - a) / (e - a)))})`; });
+    if (s !== fs) {
+      fs = s; capt[0].textContent = `STEP ${s + 1} OF ${F.length}`; capt[1].textContent = F[s][1]; capt[2].textContent = F[s][2];
+      fl.forEach((b, i) => i === s ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    }
+  };
+  const loop = () => { paint(); tick = requestAnimationFrame(loop); };
+  const state = () => { film.classList.toggle('paused', fv.paused); tap.setAttribute('aria-label', fv.paused ? 'Play film' : 'Pause film'); };
+  const play = () => { const p = fv.play(); if (p) p.catch(state); };
+  /* Some servers cannot skip inside a video. If so, load the whole file once, then skipping works. */
+  let whole = false;
+  const jump = async i => {
+    const t = F[Math.max(0, Math.min(F.length - 1, i))][0] + .02;
+    if (t > 1 && !whole && fv.readyState && !(fv.seekable.length && fv.seekable.end(0) > t)) {
+      whole = true;
+      try {
+        const b = await (await fetch(fv.currentSrc)).blob();
+        fv.src = URL.createObjectURL(b); await new Promise(r => fv.addEventListener('loadedmetadata', r, { once: true }));
+      } catch (e) { whole = false; }
+    }
+    if (!film.open) return;
+    fv.currentTime = t; paint(); play();
+  };
+  ['play', 'pause', 'ended'].forEach(e => fv.addEventListener(e, state)); fv.addEventListener('seeked', paint);
+  tap.onclick = () => fv.ended ? jump(0) : fv.paused ? play() : fv.pause();
+  fl.forEach((b, i) => b.onclick = () => jump(i));
+  $$('[data-step]').forEach(b => b.onclick = () => jump(fs + +b.dataset.step));
+  $$('[data-film]').forEach(b => b.onclick = () => { film.showModal(); document.body.classList.add('locked'); fv.preload = 'auto'; jump(0); cancelAnimationFrame(tick); loop(); });
+  $$('[data-film-x]').forEach(b => b.addEventListener('click', () => film.close()));
+  film.addEventListener('click', e => { if (e.target === film) film.close(); });
+  film.addEventListener('close', () => { fv.pause(); cancelAnimationFrame(tick); document.body.classList.remove('locked'); });
+
+  /* Gallery */
+  const main = $('#galImg'), th = $$('#thumbs button'); let g = 0;
+  const first = () => $('.gal__btn--p').classList.toggle('first', !g); first();
+  const show = i => {
+    g = (i + th.length) % th.length; const im = $('img', th[g]);
+    main.src = im.src; main.alt = im.alt; first();
+    th.forEach((t, j) => j === g ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+    const box = $('#thumbs'); box.scrollTo({ left: th[g].offsetLeft - box.offsetLeft - 80, behavior: 'smooth' });
+  };
+  th.forEach((t, i) => t.onclick = () => show(i));
+  $$('[data-gal]').forEach(b => b.onclick = () => show(g + +b.dataset.gal));
+  $('#galZoom').onclick = () => openLb(`<img src="${main.src}" alt="${main.alt}">`);
+  let sx = null; main.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  main.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 40) show(g + (d < 0 ? 1 : -1)); });
+
+  /* Jar picker */
+  let sel = 'r30';
+  const pick = k => {
+    sel = k; const p = P[k];
+    $$('[data-price]').forEach(e => e.textContent = gbp(p.price));
+    $('[data-name]').textContent = p.sub; $('#stickImg').src = p.img;
+  };
+  $('#packs').addEventListener('change', e => pick(e.target.value));
+  pick($('#packs :checked').value);
+
+  /* Delivery estimate: 2 to 4 UK working days */
+  const HOL = ['2026-12-25', '2026-12-28', '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-03', '2027-05-31', '2027-08-30', '2027-12-27', '2027-12-28'];
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const addWork = n => { const d = new Date(); while (n) { d.setDate(d.getDate() + 1); if (d.getDay() % 6 && !HOL.includes(iso(d))) n--; } return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
+  $('[data-eta]').textContent = `${addWork(2)} to ${addWork(4)}`;
+
+  /* Cart */
+  let cart = {};
+  try { cart = JSON.parse(localStorage.getItem('br_resin_cart')) || {}; } catch (e) { }
+  Object.keys(cart).forEach(k => { if (!P[k] || !(cart[k] > 0)) delete cart[k]; });
+  const pic = p => `<img class="${p.full ? 'full' : ''}" src="${p.img}" alt="">`;
+  const render = () => {
+    const ks = Object.keys(cart), n = ks.reduce((a, k) => a + cart[k], 0);
+    $$('[data-count]').forEach(e => e.textContent = n); $('#bag').hidden = !n;
+    $('#items').innerHTML = ks.length ? ks.map(k => { const p = P[k]; return `<div class="ci">${pic(p)}<div><h3>${p.name}</h3><small>${p.sub}${p.note ? '. ' + p.note : ''}</small><br><span class="qty"><button type="button" data-q="-1" data-k="${k}" aria-label="Remove one ${p.name}">−</button><span>${cart[k]}</span><button type="button" data-q="1" data-k="${k}" aria-label="Add one ${p.name}">+</button></span></div><span class="p">${gbp(p.price * cart[k])}</span></div>`; }).join('')
+      : '<div class="empty">Your bag is empty.<br><button class="btn" type="button" data-add-selected>ADD SHILAJIT RESIN</button></div>';
+    const s = SUGGEST.filter(k => !cart[k]);
+    $('#sug').hidden = !s.length;
+    $('#sugList').innerHTML = s.map(k => { const p = P[k]; return `<li><img src="${p.img}" alt=""><div><b>${p.name}</b><small>${p.note || p.sub}</small><span>${gbp(p.price)}</span><button class="btn" type="button" data-add="${k}" aria-label="Add ${p.name}">+ ADD</button></div></li>`; }).join('');
+    $$('[data-sug]').forEach(b => b.hidden = s.length < 3);
+    $('#drawF').hidden = !ks.length;
+    $('#total').textContent = gbp(ks.reduce((a, k) => a + P[k].price * cart[k], 0));
+    $('#checkout').href = 'https://blackrocherbals.com/cart/' + ks.map(k => P[k].id + ':' + cart[k]).join(',');
+    try { localStorage.setItem('br_resin_cart', JSON.stringify(cart)); } catch (e) { }
+  };
+  $$('[data-sug]').forEach(b => b.onclick = () => $('#sugList').scrollBy({ left: 170 * b.dataset.sug, behavior: 'smooth' }));
+  const draw = $('#draw'), shade = $('#shade'); let back;
+  const toggle = on => {
+    if (on && !draw.classList.contains('on')) back = document.activeElement;
+    [draw, shade].forEach(e => e.classList.toggle('on', on)); document.body.classList.toggle('locked', on);
+    if (on) $('#drawX').focus(); else if (back && back.isConnected) back.focus();
+  };
+  $('#drawX').onclick = shade.onclick = () => toggle(false);
+  document.addEventListener('keydown', e => {
+    if (!draw.classList.contains('on')) return;
+    if (e.key === 'Escape') toggle(false);
+    if (e.key === 'Tab') {
+      const f = $$('button,a[href]', draw).filter(x => x.offsetParent), a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-add],[data-add-selected],[data-q],[data-open-cart]'); if (!t) return;
+    if (t.dataset.q) { const k = t.dataset.k; cart[k] += +t.dataset.q; if (cart[k] < 1) delete cart[k]; }
+    else if (!('openCart' in t.dataset)) { const k = t.dataset.add || sel; cart[k] = (cart[k] || 0) + 1; }
+    render(); toggle(true);
+  });
+  render();
+
+  /* Customer videos */
+  const tr = $('#vids'), vc = $$('.vc', tr); let cur = Math.floor(vc.length / 2);
+  const face = c => `<div class="vc__m"><img src="https://i.ytimg.com/vi/${c.dataset.yt}/hqdefault.jpg" alt="" loading="lazy"><button type="button" aria-label="Play ${c.dataset.l}"><span class="pill"><svg><use href="#play"/></svg>Play · ${c.dataset.l}</span></button></div>`;
+  vc.forEach(c => { c.innerHTML = face(c); });
+  const mark = i => {
+    if (i !== cur) { const o = vc[cur]; if ($('iframe', o)) o.innerHTML = face(o); }
+    cur = i; vc.forEach((c, j) => c.classList.toggle('on', j === i));
+    $('[data-vid="-1"]').disabled = !i; $('[data-vid="1"]').disabled = i === vc.length - 1;
+  };
+  const go = (i, smooth = true) => tr.scrollTo({ left: vc[i].offsetLeft - (tr.clientWidth - vc[i].offsetWidth) / 2, behavior: smooth ? 'smooth' : 'instant' });
+  const near = () => { const m = tr.scrollLeft + tr.clientWidth / 2; return vc.reduce((b, c, i) => Math.abs(c.offsetLeft + c.offsetWidth / 2 - m) < Math.abs(vc[b].offsetLeft + vc[b].offsetWidth / 2 - m) ? i : b, 0); };
+  let raf; tr.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => mark(near())); });
+  tr.addEventListener('click', e => {
+    const c = e.target.closest('.vc'); if (!c || !e.target.closest('button')) return; const i = vc.indexOf(c);
+    if (i !== cur) return go(i);
+    $('.vc__m', c).innerHTML = `<iframe src="${yt(c.dataset.yt)}" title="${c.dataset.l}" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  });
+  $$('[data-vid]').forEach(b => b.onclick = () => go(Math.max(0, Math.min(vc.length - 1, cur + +b.dataset.vid))));
+  mark(cur); go(cur, false); addEventListener('resize', () => go(cur, false));
+
+  /* Sticky bar: visible once the main button is off screen, hidden near the jar picker at the end */
+  const st = $('#stick'); let a = true, b = false;
+  const upd = () => st.classList.toggle('on', !a && !b);
+  new IntersectionObserver(([e]) => { a = e.isIntersecting; upd(); }, { rootMargin: '0px 0px 100000px 0px' }).observe($('#atc'));
+  new IntersectionObserver(([e]) => { b = e.isIntersecting; upd(); }, { threshold: .3 }).observe($('.jars'));
+
+  /* Soft reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+  $$('.rise').forEach(e => io.observe(e));
+})();

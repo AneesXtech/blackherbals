@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlackRoc Herbals — All Updated Product Pages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0c0c0d;
+      --ink: #141414;
+      --gold: #d4aa28;
+      --gold-l: #f5da7c;
+      --gold-d: #9a7410;
+      --cream: #faf3df;
+      --cream-soft: #fdfaf2;
+      --line: #e7d49c;
+      --muted: #5a5448;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream-soft);
+      color: var(--ink);
+      font-family: 'Poppins', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .topbar {
+      background: var(--black);
+      color: var(--gold-l);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(245, 218, 124, 0.2);
+    }
+
+    .hero {
+      background: radial-gradient(circle at top right, rgba(212, 170, 40, 0.18), transparent 52%), var(--ink);
+      color: #ffffff;
+      padding: clamp(44px, 6vw, 76px) 20px;
+      border-bottom: 1px solid rgba(245, 218, 124, 0.22);
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px; border-radius: 999px;
+      background: rgba(245, 218, 124, 0.12); border: 1px solid rgba(245, 218, 124, 0.35);
+      color: var(--gold-l); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Parkinsans', sans-serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    h1 span { color: var(--gold-l); }
+    .hero p {
+      margin: 0; max-width: 62ch;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: clamp(14px, 1.2vw, 16px);
+    }
+
+    .controls {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      margin: 34px 0 26px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 9px 18px; border-radius: 999px;
+      border: 1px solid var(--line); background: #ffffff; color: var(--ink);
+      font-family: 'Parkinsans', sans-serif; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s var(--ease);
+    }
+    .filter-btn:hover { border-color: var(--gold); }
+    .filter-btn.is-active {
+      background: var(--ink); color: var(--gold-l); border-color: var(--ink);
+    }
+    .count-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-bottom: 64px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 26px rgba(20, 20, 20, 0.05);
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 36px rgba(20, 20, 20, 0.11);
+    }
+    .card.is-hidden { display: none; }
+    .card__media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--ink);
+      overflow: hidden;
+    }
+    .card__media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.55s var(--ease);
+    }
+    .card:hover .card__media img { transform: scale(1.04); }
+    .card__badge {
+      position: absolute; top: 14px; left: 14px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(12, 12, 13, 0.85); color: var(--gold-l);
+      border: 1px solid rgba(245, 218, 124, 0.4);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .card__body {
+      padding: 20px 22px 22px;
+      display: flex; flex-direction: column; flex: 1;
+    }
+    .card__meta {
+      font-size: 11.5px; font-weight: 600; color: var(--gold-d);
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+    .card__title {
+      font-family: 'Parkinsans', sans-serif;
+      font-size: 20px; font-weight: 700; line-height: 1.25;
+      margin: 0 0 8px; color: var(--ink);
+    }
+    .card__desc {
+      font-size: 13.5px; color: var(--muted); margin: 0 0 16px; flex: 1;
+    }
+    .card__path {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px; color: var(--muted);
+      background: var(--cream); border: 1px solid var(--line);
+      padding: 6px 10px; border-radius: 8px;
+      margin-bottom: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .card__actions { display: flex; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 18px; border-radius: 999px;
+      font-family: 'Parkinsans', sans-serif; font-size: 13px; font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn--gold {
+      flex: 1;
+      background: linear-gradient(135deg, #f9e69b 0%, #e4be4a 45%, #c59722 100%);
+      color: var(--black);
+      border: 1px solid var(--gold);
+      box-shadow: 0 6px 16px rgba(196, 150, 26, 0.25);
+    }
+    .btn--gold:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(196, 150, 26, 0.36); }
+    .btn--outline {
+      border: 1px solid var(--line); background: var(--cream-soft); color: var(--ink);
+    }
+    .btn--outline:hover { border-color: var(--ink); background: var(--ink); color: #ffffff; }
+
+    footer {
+      background: var(--black); color: rgba(255, 255, 255, 0.7);
+      padding: 28px 20px; font-size: 13px;
+      border-top: 1px solid rgba(245, 218, 124, 0.18);
+    }
+    .foot-inner {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    footer a { color: var(--gold-l); }
+
+    @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">BlackRoc Herbals UK &nbsp;&bull;&nbsp; Updated Product Pages Directory</div>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">All Live &amp; Updated Pages</span>
+      <h1>BlackRoc Herbals <span>Product Pages Hub</span></h1>
+      <p>Open any updated product landing page directly below — Resin, Drops, Gummies, Capsules, and the Luxury Editorial Resin prototype.</p>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding: 0 20px;">
+    <div class="controls">
+      <div class="filters" role="group" aria-label="Filter product pages">
+        <button type="button" class="filter-btn is-active" data-filter="all">All Pages (5)</button>
+        <button type="button" class="filter-btn" data-filter="resin">Resin (2)</button>
+        <button type="button" class="filter-btn" data-filter="drops">Drops (1)</button>
+        <button type="button" class="filter-btn" data-filter="gummies">Gummies (1)</button>
+        <button type="button" class="filter-btn" data-filter="capsules">Capsules (1)</button>
+      </div>
+      <div class="count-label" id="visibleCount">Showing 5 updated pages</div>
+    </div>
+
+    <div class="grid" id="pagesGrid">
+
+      <!-- 1. Shilajit Resin (Main Updated Page) -->
+      <article class="card" data-category="resin">
+        <a href="./shilajit-resin/index.html" class="card__media">
+          <img src="./shilajit-resin/images/resin-gal-1.jpg" alt="BlackRoc Pure Shilajit Resin Main Page">
+          <span class="card__badge">Updated &bull; Main</span>
+        </a>
+        <div class="card__body">
+          <div class="card__meta">Shilajit Resin &bull; 12 Sections</div>
+          <h2 class="card__title">Pure Himalayan Shilajit Resin</h2>
+          <p class="card__desc">Full updated Resin page with new bespoke photography, Trust Bar, Story of Shilajit, 5-Step Journey, Lab Proof, Format Comparison, FAQs, Final CTA &amp; Sticky Bar.</p>
+          <div class="card__path">shilajit-resin/index.html</div>
+          <div class="card__actions">
+            <a href="./shilajit-resin/index.html" class="btn btn--gold">Open Page</a>
+            <a href="./shilajit-resin/index.html" target="_blank" rel="noopener" class="btn btn--outline" aria-label="Open Shilajit Resin in new tab">New Tab &#8599;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Shilajit Resin — Luxury Editorial Version -->
+      <article class="card" data-category="resin">
+        <a href="./blackroc-resin-editorial/index.html" class="card__media">
+          <img src="./blackroc-resin-editorial/assets/images/10-final-product.jpg" alt="BlackRoc Pure Shilajit Resin Editorial Version">
+          <span class="card__badge">New &bull; Editorial</span>
+        </a>
+        <div class="card__body">
+          <div class="card__meta">Shilajit Resin &bull; Luxury Prototype</div>
+          <h2 class="card__title">Shilajit Resin — Luxury Editorial</h2>
+          <p class="card__desc">Brand-new luxury editorial prototype with 10 bespoke art-directed images, Cormorant Garamond typography, AJAX Cart Drawer, Lightbox Zoom &amp; UTM checkout.</p>
+          <div class="card__path">blackroc-resin-editorial/index.html</div>
+          <div class="card__actions">
+            <a href="./blackroc-resin-editorial/index.html" class="btn btn--gold">Open Page</a>
+            <a href="./blackroc-resin-editorial/index.html" target="_blank" rel="noopener" class="btn btn--outline" aria-label="Open Luxury Editorial Resin in new tab">New Tab &#8599;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Shilajit Drops -->
+      <article class="card" data-category="drops">
+        <a href="./blackroc-shilajit-drops/index.html" class="card__media">
+          <img src="./blackroc-shilajit-drops/images/drops-gal-1.jpg" alt="BlackRoc Purified Shilajit Drops">
+          <span class="card__badge">Updated &bull; Live</span>
+        </a>
+        <div class="card__body">
+          <div class="card__meta">Shilajit Drops &bull; 25 ml Liquid</div>
+          <h2 class="card__title">Purified Shilajit Drops (25 ml)</h2>
+          <p class="card__desc">High-converting Drops landing page with video review carousel, infinite Trustpilot review cards, bundle switchers, comparison box, FAQs &amp; sticky ATC bar.</p>
+          <div class="card__path">blackroc-shilajit-drops/index.html</div>
+          <div class="card__actions">
+            <a href="./blackroc-shilajit-drops/index.html" class="btn btn--gold">Open Page</a>
+            <a href="./blackroc-shilajit-drops/index.html" target="_blank" rel="noopener" class="btn btn--outline" aria-label="Open Shilajit Drops in new tab">New Tab &#8599;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Shilajit Gummies -->
+      <article class="card" data-category="gummies">
+        <a href="./Gummiess/index.html" class="card__media">
+          <img src="./Gummiess/images/gummies-hero-ivory.jpg" alt="BlackRoc Shilajit Gummies">
+          <span class="card__badge">Updated &bull; Live</span>
+        </a>
+        <div class="card__body">
+          <div class="card__meta">Shilajit Gummies &bull; 60 Apple Gummies</div>
+          <h2 class="card__title">BlackRoc Shilajit Gummies</h2>
+          <p class="card__desc">Natural apple-flavoured chewable shilajit gummies (200 mg per serving) with UK &amp; Meta-ads compliant copy, bespoke imagery, bundles &amp; FAQs.</p>
+          <div class="card__path">Gummiess/index.html</div>
+          <div class="card__actions">
+            <a href="./Gummiess/index.html" class="btn btn--gold">Open Page</a>
+            <a href="./Gummiess/index.html" target="_blank" rel="noopener" class="btn btn--outline" aria-label="Open Shilajit Gummies in new tab">New Tab &#8599;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Shilajit Capsules -->
+      <article class="card" data-category="capsules">
+        <a href="./capsules/index.html" class="card__media">
+          <img src="./capsules/images/capsule-01-hero.jpg" alt="BlackRoc Shilajit Capsules">
+          <span class="card__badge">Updated &bull; Live</span>
+        </a>
+        <div class="card__body">
+          <div class="card__meta">Shilajit Capsules &bull; 300 mg</div>
+          <h2 class="card__title">BlackRoc Shilajit Capsules</h2>
+          <p class="card__desc">Travel-friendly pure shilajit capsules with sticky gallery, premium gold palette, 300+ customer reviews highlight &amp; direct Shopify cart checkout.</p>
+          <div class="card__path">capsules/index.html</div>
+          <div class="card__actions">
+            <a href="./capsules/index.html" class="btn btn--gold">Open Page</a>
+            <a href="./capsules/index.html" target="_blank" rel="noopener" class="btn btn--outline" aria-label="Open Shilajit Capsules in new tab">New Tab &#8599;</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div><strong>BLACKROCHERBALS LTD</strong> &bull; 13 Carr Street, Preston, England, PR1 4HR</div>
+      <div><a href="https://blackrocherbals.com" target="_blank" rel="noopener">blackrocherbals.com</a> &nbsp;&bull;&nbsp; <a href="mailto:info@blackrocherbals.com">info@blackrocherbals.com</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    const countEl = document.getElementById('visibleCount');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+        let shown = 0;
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('is-hidden', !match);
+          if (match) shown += 1;
+        });
+        countEl.textContent = `Showing ${shown} updated ${shown === 1 ? 'page' : 'pages'}`;
+      });
+    });
+  </script>
+</body>
+</html>
