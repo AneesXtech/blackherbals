@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact Us | BlackRoc Herbals</title>
+<meta name="description" content="Ask BlackRoc Herbals a question about our products or your order. Send a message or email info@blackrocherbals.com.">
+<link rel="canonical" href="https://blackrocherbals.com/pages/contact">
+<meta property="og:title" content="Contact Us | BlackRoc Herbals">
+<meta property="og:image" content="images/hero.webp">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.500" y="4.500" width="19" height="15" rx="2.500"/><path d="M3.500 7l8.500 6 8.500-6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-6.600 7-12a7 7 0 1 0-14 0c0 5.400 7 12 7 12z"/><circle cx="12" cy="10" r="2.600"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M4.500 12.500l5 5 10-11"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.7-4 3.700-6 7.500-6s6.800 2 7.500 6"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5.500h16v11H11l-4.500 3.800v-3.800H4z"/></symbol>
+  <symbol id="jar" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="4.500" rx="1.200"/><path d="M7 7.500c-1.300 1-2 2-2 3.700V18a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6.800c0-1.700-.7-2.700-2-3.700"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M12 2.800l8.500 4.500v9.400L12 21.200l-8.500-4.500V7.300zM3.500 7.300L12 11.800l8.500-4.500M12 11.800v9.400"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><path d="M17.300 6.700h.01"/></symbol>
+  <symbol id="fb" viewBox="0 0 24 24"><path d="M14 21v-7.500h3l.6-3.800H14V7.600c0-1.200.5-1.900 2-1.900h1.800V2.500a18 18 0 0 0-2.700-.2C12.300 2.300 10.300 4 10.300 7.200v2.500H7v3.800h3.300V21"/></symbol>
+  <symbol id="tt" viewBox="0 0 24 24"><path d="M13 3v12.200a3.800 3.800 0 1 1-3.800-3.800M13 3c.3 3 2.400 5.200 5.800 5.400"/></symbol>
+  <symbol id="yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4.500"/><path d="M10 9.200v5.600l4.800-2.800z"/></symbol>
+</svg>
+
+<!-- No header or footer here: the Shopify theme adds its own -->
+<main>
+
+<!-- 1. HERO -->
+<section class="ch">
+  <picture><source media="(max-width:899px)" srcset="images/hero-m.webp"><img src="images/hero.webp" alt="" width="2560" height="860" fetchpriority="high"></picture>
+  <div class="wrap"><div class="ch__t">
+    <nav aria-label="Breadcrumb"><ol><li><a href="https://blackrocherbals.com/">Home</a></li><li aria-current="page">Contact Us</li></ol></nav>
+    <h1>Contact <em>Us</em></h1>
+    <p>Ask us anything about our products or your order.</p>
+  </div></div>
+</section>
+
+<!-- 2. FORM AND INFORMATION -->
+<section class="cm">
+  <div class="wrap"><div class="cc">
+
+    <div class="cf">
+      <h2>Send Us a Message</h2>
+      <p class="cf__ok" id="sent" role="status" tabindex="-1" hidden><svg class="ic" aria-hidden="true"><use href="#check"/></svg><span><b>Thank you. Your message has been sent.</b>We will answer you by email.</span></p>
+      <!-- This posts to the store's own Shopify contact form. In a theme you can swap the form tag for {% form 'contact' %}. -->
+      <form id="ContactForm" method="post" action="https://blackrocherbals.com/contact#ContactForm" accept-charset="UTF-8">
+        <input type="hidden" name="form_type" value="contact"><input type="hidden" name="utf8" value="✓">
+        <fieldset>
+          <legend>What is it about?</legend>
+          <div class="cf__r">
+            <label><input type="radio" name="contact[Reason]" value="A product" checked><span><svg class="ic" aria-hidden="true"><use href="#jar"/></svg>A product</span></label>
+            <label><input type="radio" name="contact[Reason]" value="My order" data-order><span><svg class="ic" aria-hidden="true"><use href="#box"/></svg>My order</span></label>
+            <label><input type="radio" name="contact[Reason]" value="Other"><span><svg class="ic" aria-hidden="true"><use href="#chat"/></svg>Other</span></label>
+          </div>
+        </fieldset>
+        <div class="cf__f"><label for="cName">Your name</label><div class="cf__i"><svg class="ic" aria-hidden="true"><use href="#user"/></svg><input id="cName" name="contact[Name]" type="text" autocomplete="name" required aria-describedby="eName"></div><p class="cf__e" id="eName" hidden>Please write your name.</p></div>
+        <div class="cf__f"><label for="cMail">Email</label><div class="cf__i"><svg class="ic" aria-hidden="true"><use href="#mail"/></svg><input id="cMail" name="contact[email]" type="email" autocomplete="email" inputmode="email" autocapitalize="off" required aria-describedby="eMail"></div><p class="cf__e" id="eMail" hidden>Please write a full email address, like name@mail.com.</p></div>
+        <div class="cf__f cf__f--w" id="orderBox" hidden><label for="cOrder">Order number <small>if you have it</small></label><div class="cf__i"><svg class="ic" aria-hidden="true"><use href="#box"/></svg><input id="cOrder" name="contact[Order number]" type="text" autocomplete="off" disabled></div></div>
+        <div class="cf__f cf__f--w"><label for="cMsg">Message</label><div class="cf__i"><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><textarea id="cMsg" name="contact[body]" rows="5" required aria-describedby="eMsg"></textarea></div><p class="cf__e" id="eMsg" hidden>Please write your message.</p></div>
+        <button class="btn" type="submit">SEND MESSAGE<svg class="ic" aria-hidden="true"><use href="#right"/></svg></button>
+        <p class="cf__s">We use your details to answer your message. <a href="https://blackrocherbals.com/policies/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></p>
+      </form>
+    </div>
+
+    <aside class="ci" aria-label="Contact information">
+      <figure><img src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/WhatsApp_Image_2025-12-10_at_09.30.02_c4d3cd77.jpg?width=900" alt="Sami, founder of BlackRoc Herbals" width="900" height="900"><figcaption><b>Sami</b>Founder of BlackRoc Herbals</figcaption></figure>
+      <ul class="ci__l">
+        <li><a href="mailto:info@blackrocherbals.com"><svg class="ic" aria-hidden="true"><use href="#mail"/></svg><span><b>Email</b>info@blackrocherbals.com</span></a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=13+Carr+Street+Preston+PR1+4HR" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#pin"/></svg><span><b>Address</b>13 Carr Street, Preston<br>PR1 4HR, United Kingdom</span></a></li>
+      </ul>
+      <ul class="ci__s" aria-label="Follow us">
+        <li><a href="https://www.instagram.com/blackrocherbals/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" aria-hidden="true"><use href="#ig"/></svg></a></li>
+        <li><a href="https://www.facebook.com/share/17cWT1yLcC/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic" aria-hidden="true"><use href="#fb"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@blackrocherbals" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ic" aria-hidden="true"><use href="#tt"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@Blackrocherbals" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ic" aria-hidden="true"><use href="#yt"/></svg></a></li>
+      </ul>
+    </aside>
+
+  </div></div>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
