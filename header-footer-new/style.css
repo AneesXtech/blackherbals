@@ -181,7 +181,6 @@ main .tp{min-height:88px;vertical-align:middle}main .tp small{font-size:15px}mai
 @media (max-width:359px){main .pc__t{gap:5px}main .pc__t span{padding:0 7px;gap:4px;font-size:12px;letter-spacing:-.02em}}
 @media (max-width:989px){.hero .ovr{order:3;justify-content:center;margin:12px 0 0;font-size:16px;text-align:left}}
 .ovr i{font-style:normal}@media (max-width:619px){.ovr i{display:none}}
-@media (max-width:359px){main .pg li .pc__t .pc__r{padding:0;gap:3px;font-size:12px;letter-spacing:-.03em}main .pg li .pc__t .pc__r *{margin-inline:0;padding-inline:0}main .pg li .pc__t .pc__r .ic{font-size:13px}}
 /* 8 First words on the product pages */
 .hero .br-pw{margin:10px 0 0;font:800 21px/1.32 'Parkinsans',sans-serif;letter-spacing:-.025em;color:#7a560b}.hero .br-pw+.lead{margin-top:8px}.br-ny{float:right;display:inline-flex;align-items:center;min-height:28px;margin-left:10px;padding:3px 11px;border-radius:9px;background:#0c0c0d;font:700 14px/1.2 'Parkinsans',sans-serif;letter-spacing:-.01em;color:#f5da7c}
 .br-gd__m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:18px 0 0;font-size:16px;line-height:1.5}.br-gd__m b{font:800 17px/1.3 var(--head)}.br-gd__m a{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:#7a560b;text-underline-offset:4px}
