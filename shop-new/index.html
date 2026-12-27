@@ -19,6 +19,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="back" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v5h5"/></symbol>
   <symbol id="bagi" viewBox="0 0 24 24"><path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="doc" viewBox="0 0 24 24"><path d="M6 2.800h8.500L19 7.300v13.900H6zM14 3v5h5M9 12.500h6.500M9 16.500h6.500"/></symbol>
   <symbol id="fstar" viewBox="0 0 24 24"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200-5.600-3.100L6.400 20l1.200-6.200L3 9.500l6.300-.8z"/></symbol>
@@ -26,6 +27,7 @@
   <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.1.8-5.3 4.8 1.5 7L12 17.6 5.7 21.200l1.500-7L1.900 9.400 9 8.600z"/></symbol>
   <symbol id="truck" viewBox="0 0 24 24"><path d="M1 5h13v11H1zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="18.500" r="2"/><circle cx="18" cy="18.500" r="2"/></symbol>
+  <symbol id="works" viewBox="0 0 24 24"><path d="M3 21V10l6 3.500V10l6 3.500V4h5v17zM7 17.500h2M12 17.500h2"/></symbol>
 </svg>
 
 <!-- No header or footer here: the Shopify theme adds its own -->
@@ -33,15 +35,31 @@
 
 <!-- 1. HERO -->
 <section class="sh">
-  <picture><source media="(max-width:899px)" srcset="images/hero-m.webp"><img src="images/hero.webp" alt="" width="2560" height="800" fetchpriority="high"></picture>
+  <!-- The five products are separate pictures, so they can come in one after the other -->
+  <div class="sh__s" id="stage" aria-hidden="true">
+    <picture><source media="(max-width:899px)" srcset="images/hero-bg-m.webp"><img src="images/hero-bg.webp" alt="" width="2560" height="800"></picture>
+    <i class="sh__g"></i>
+    <div class="fam">
+      <img src="images/h-capsules.webp" alt="" width="477" height="663" style="left:13.53%;top:1.41%;width:31.63%;--n:1;--z:0.5">
+      <img src="images/h-gummies.webp" alt="" width="342" height="673" style="left:55.9%;top:0.0%;width:22.68%;--n:2;--z:0.5">
+      <img src="images/h-drops.webp" alt="" width="195" height="534" style="left:3.18%;top:20.65%;width:12.93%;--n:3;--z:1">
+      <img src="images/h-jelly.webp" alt="" width="304" height="451" style="left:79.84%;top:32.39%;width:20.16%;--n:4;--z:1">
+      <img src="images/h-pieces.webp" alt="" width="194" height="159" style="left:71.15%;top:72.14%;width:12.86%;--n:5;--z:1.3">
+      <img src="images/h-resin.webp" alt="" width="376" height="351" style="left:36.14%;top:47.38%;width:24.93%;--n:0;--z:1.5">
+    </div>
+    <canvas id="dust"></canvas>
+  </div>
   <div class="wrap"><div class="sh__t">
     <nav aria-label="Breadcrumb"><ol><li><a href="https://blackrocherbals.com/">Home</a></li><li aria-current="page">Shop</li></ol></nav>
-    <h1>Shop <em>All</em></h1>
+    <h1><span><i>Shop</i></span> <span><em>All</em></span></h1>
     <p>Five products. Free UK delivery on every order.</p>
   </div></div>
 </section>
 
-<!-- 2. PRODUCTS -->
+<!-- 2. MOVING STRIP -->
+<div class="strip" data-run><ul><li><svg class="ic" aria-hidden="true"><use href="#truck"/></svg>Free UK delivery</li><li><svg class="ic" aria-hidden="true"><use href="#doc"/></svg>2 shilajit lab reports</li><li><svg class="ic" aria-hidden="true"><use href="#back"/></svg>30-day returns</li><li><svg class="ic" aria-hidden="true"><use href="#works"/></svg>Our own shilajit factory</li><li><svg class="ic" aria-hidden="true"><use href="#fstar"/></svg>4.6 on Trustpilot</li></ul></div>
+
+<!-- 3. PRODUCTS -->
 <section class="sg" id="products">
   <div class="wrap">
     <h2 class="vh">All products</h2>
@@ -96,16 +114,45 @@
         <select aria-label="Fresh Royal Jelly: choose a pack"><option value="j50" data-n="1" data-now="39.99" data-old="60.00" data-img="images/jelly-50.webp">50 GRAM</option><option value="j100" data-n="1" data-now="79.99" data-old="120.00" data-img="images/jelly-100.webp">100 GRAM</option></select>
         <button class="btn" type="button" data-add-card aria-label="Add Fresh Royal Jelly to cart">ADD TO CART</button>
       </li>
-      <li class="tile" data-tile><a href="../about-us-new/index.html#our-factory"><img src="images/factory.webp" alt="Sami at the BlackRoc factory with a raw shilajit stone in each hand" width="720" height="1042" loading="lazy"><span class="tile__t"><b>Made in Our Own Factory</b>See how stone becomes shilajit.<span class="btn">SEE INSIDE</span></span></a></li>
+      <li class="tile" data-tile><a href="../about-us-new/index.html#lab-test"><span class="tile__r"><img src="images/report-2.webp" alt="PCSIR lab report for BlackRoc shilajit" width="685" height="948" loading="lazy"><img src="images/report-1.webp" alt="Eurofins lab report for BlackRoc shilajit" width="680" height="949" loading="lazy"></span><span class="tile__t"><b>Our Shilajit, Tested Twice</b>Eurofins, UK and PCSIR, Pakistan.<span class="btn">READ BOTH REPORTS</span></span></a></li>
     </ul>
   </div>
 </section>
 
-<!-- 3. TRUST -->
+<!-- 4. FACTORY: six real clips. The open one plays, then the next one opens. On phones you swipe. -->
+<section class="mk" id="made">
+  <div class="wrap">
+    <div class="mk__h rise"><h2>From Stone <em>to Resin</em></h2><p>Real clips from our own factory.</p></div>
+    <ol class="mk__l" id="made-l">
+      <li class="on"><button type="button" aria-label="Step 1: Pick the stone"><span class="mk__m"><video muted playsinline preload="none" poster="images/step-1.webp" src="images/step-1.mp4" aria-label="A raw shilajit stone in a steel tray with BlackRoc boxes"></video></span><span class="mk__t"><b>1</b><span><strong>Pick the stone</strong><small>Solid Himalayan rock.</small></span></span><i class="mk__b"><i></i></i></button></li>
+      <li><button type="button" aria-label="Step 2: Break and sort"><span class="mk__m"><video muted playsinline preload="none" poster="images/step-2.webp" src="images/step-2.mp4" aria-label="A gloved hand holding broken pieces of shilajit stone"></video></span><span class="mk__t"><b>2</b><span><strong>Break and sort</strong><small>Broken up by hand.</small></span></span><i class="mk__b"><i></i></i></button></li>
+      <li><button type="button" aria-label="Step 3: Dissolve"><span class="mk__m"><video muted playsinline preload="none" poster="images/step-3.webp" src="images/step-3.mp4" aria-label="Shilajit pieces being tipped into a steel tank"></video></span><span class="mk__t"><b>3</b><span><strong>Dissolve</strong><small>Into our steel tanks.</small></span></span><i class="mk__b"><i></i></i></button></li>
+      <li><button type="button" aria-label="Step 4: Filter"><span class="mk__m"><video muted playsinline preload="none" poster="images/step-4.webp" src="images/step-4.mp4" aria-label="Dark liquid being poured through a sieve"></video></span><span class="mk__t"><b>4</b><span><strong>Filter</strong><small>Rock and soil come out.</small></span></span><i class="mk__b"><i></i></i></button></li>
+      <li><button type="button" aria-label="Step 5: Dry"><span class="mk__m"><video muted playsinline preload="none" poster="images/step-5.webp" src="images/step-5.mp4" aria-label="Thick black resin being lifted in a drying tray"></video></span><span class="mk__t"><b>5</b><span><strong>Dry</strong><small>60 days in the sun.</small></span></span><i class="mk__b"><i></i></i></button></li>
+      <li><button type="button" aria-label="Step 6: Lab test"><span class="mk__m"><video muted playsinline preload="none" poster="images/step-6.webp" src="images/step-6.mp4" aria-label="Sami holding up the printed lab reports"></video></span><span class="mk__t"><b>6</b><span><strong>Lab test</strong><small>Eurofins and PCSIR.</small></span></span><i class="mk__b"><i></i></i></button></li>
+    </ol>
+    <p class="mk__c rise"><a class="btn" href="../about-us-new/index.html#our-factory">SEE OUR FACTORY</a></p>
+  </div>
+</section>
+
+<!-- 5. REVIEWS: word for word, same ones as on the About page -->
+<section class="rvs" id="reviews">
+  <div class="wrap rvs__h rise"><h2>What Buyers <em>Say</em></h2>
+    <a class="tp" href="https://uk.trustpilot.com/review/blackrocherbals.com" target="_blank" rel="noopener"><b>4.6</b><span><strong>Excellent on Trustpilot</strong><small>Read all 22 reviews</small></span><svg class="ic" aria-hidden="true"><use href="#right"/></svg></a></div>
+  <div class="rvs__b" data-run><ul>
+    <li class="rv"><header><span class="rv__a" aria-hidden="true">U</span><div><b>Uwaisse Adam</b><span class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></div></header><p>Spoken to the owner of the company at length about the purity testing etc so was happy to purchase. Can tell it’s genuine shilajit just from the smell and texture. Will definitely be buying again.</p><footer><span>Trustpilot</span><span>2 Apr 2026</span></footer></li>
+    <li class="rv"><header><span class="rv__a" aria-hidden="true">C</span><div><b>Craig</b><span class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></div></header><p>Open honest fast and trustworthy customer relations and product is good as described<br>Order 3x in recent months</p><footer><span>Trustpilot</span><span>25 Mar 2026</span></footer></li>
+    <li class="rv"><header><span class="rv__a" aria-hidden="true">J</span><div><b>Junayd Vorajee</b><span class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></div></header><p>Best shilajit I’ve had by far. The drips are by far the best way to take it, but the resin is also by far the best resin I’ve had. Couldn’t recommend highly enough</p><footer><span>Trustpilot</span><span>2 Aug 2026</span></footer></li>
+    <li class="rv"><header><span class="rv__a" aria-hidden="true">M</span><div><b>Mohsin Amin</b><span class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></div></header><p>Best Shilajit iv used! I have tried many Shilajit products over the years. But the Shilajit Drops are a game changer! I recommend these too all my customers and friends</p><footer><span>Trustpilot</span><span>9 Apr 2026</span></footer></li>
+    <li class="rv"><header><span class="rv__a" aria-hidden="true">L</span><div><b>Lily</b><span class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></div></header><p>Best Royal Jelly i ever Tried fresh and authentic</p><footer><span>Our store</span><span>16 Sept 2026</span></footer></li>
+  </ul></div>
+</section>
+
+<!-- 6. TRUST -->
 <section class="tr" aria-label="Why buy from BlackRoc">
   <div class="wrap"><ul>
     <li><a href="https://uk.trustpilot.com/review/blackrocherbals.com" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#fstar"/></svg><span><b>4.6 on Trustpilot</b>Read the 22 reviews</span></a></li>
-    <li><a href="../about-us-new/index.html#lab-test"><svg class="ic" aria-hidden="true"><use href="#doc"/></svg><span><b>2 lab reports</b>Open and read them</span></a></li>
+    <li><a href="../about-us-new/index.html#lab-test"><svg class="ic" aria-hidden="true"><use href="#doc"/></svg><span><b>2 lab reports</b>For our shilajit</span></a></li>
     <li><a href="https://blackrocherbals.com/policies/shipping-policy" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#truck"/></svg><span><b>Free UK delivery</b>2 to 4 working days</span></a></li>
     <li><a href="https://blackrocherbals.com/policies/refund-policy" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#back"/></svg><span><b>30-day returns</b>Read the policy</span></a></li>
   </ul></div>

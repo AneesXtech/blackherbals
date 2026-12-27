@@ -2,6 +2,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const gbp = n => '£' + n.toFixed(2);
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'), wide = matchMedia('(min-width:900px)');
+  const seen = (els, fn, o) => { const io = new IntersectionObserver(es => es.forEach(e => fn(e.target, e.isIntersecting, io)), o); els.forEach(e => io.observe(e)); };
 
   /* PRODUCTS: ids and prices match blackrocherbals.com. Change prices here AND in index.html. */
   const NOTE = 'Not for anyone with asthma or a bee allergy';
@@ -28,20 +30,31 @@
       $('strong', c).textContent = gbp(+o.now); $('s', c).textContent = gbp(+o.old); $('em', c).textContent = Math.round((1 - o.now / o.old) * 100) + '% OFF';
       if (i.getAttribute('src') !== o.img) i.src = o.img;
     };
-    s.addEventListener('change', show); show();
+    s.addEventListener('change', () => {
+      show(); if (calm.matches) return;
+      const ease = 'cubic-bezier(.16,.84,.28,1)'; (i.decode ? i.decode() : Promise.resolve()).catch(() => { }).then(() => i.animate([{ opacity: .2, transform: 'scale(.88)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: ease }));
+      $$('strong,s,em', $('.pc__p', c)).forEach((e, k) => e.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: k * 60, easing: ease, fill: 'backwards' }));
+    }); show();
   });
 
   /* Filter and sort */
   let how = 'all'; const sort = $('#sort');
-  const list = () => {
+  const place = () => {
     const d = +sort.value, order = d ? [...cards].sort((a, b) => (now(a) - now(b)) * d) : cards; let n = 0;
     order.forEach(c => { c.hidden = how !== 'all' && c.dataset.how !== how; n += !c.hidden; grid.append(c); });
     tile.hidden = how !== 'all'; grid.append(tile);
-    grid.classList.remove('go'); void grid.offsetWidth; grid.classList.add('go');
     $('#said').textContent = `${n} products shown`;
   };
+  /* On computers the cards glide to their new place, on phones they simply come in */
+  const list = () => {
+    [...cards, tile].forEach(c => c.classList.add('in'));
+    if (calm.matches) return place();
+    if (!document.startViewTransition || !wide.matches) { place(); grid.classList.remove('go'); void grid.offsetWidth; grid.classList.add('go'); return; }
+    [...cards, tile].forEach((c, i) => { c.style.viewTransitionName = 'card' + i; });
+    document.startViewTransition(place).finished.finally(() => [...cards, tile].forEach(c => { c.style.viewTransitionName = ''; }));
+  };
   $$('[data-f]').forEach(b => b.addEventListener('click', () => { how = b.dataset.f; $$('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); }));
-  sort.addEventListener('change', list); if (+sort.value) list();
+  sort.addEventListener('change', list); if (+sort.value) place();
 
   /* Cart */
   let cart = {};
@@ -78,13 +91,63 @@
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
   });
+  /* The product flies into the bag while the bag opens */
+  const fly = img => {
+    if (calm.matches || !img.animate) return; const a = img.getBoundingClientRect(), f = img.cloneNode(); f.className = 'fly'; f.removeAttribute('loading');
+    Object.assign(f.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' }); document.body.append(f);
+    const x = innerWidth - Math.min(430, innerWidth) + 58 - (a.left + a.width / 2), y = 156 - (a.top + a.height / 2), s = 76 / a.width;
+    f.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${x * .5}px,${y * .5 - 50}px) scale(${(1 + s) / 2.2}) rotate(5deg)`, opacity: 1, offset: .5 }, { transform: `translate(${x}px,${y}px) scale(${s})`, opacity: .15 }], { duration: 640, easing: 'cubic-bezier(.4,.1,.2,1)' }).finished.finally(() => f.remove());
+  };
+  const done = b => { clearTimeout(b.t); b.classList.add('ok'); b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#check"/></svg>ADDED'; b.t = setTimeout(() => { b.classList.remove('ok'); b.textContent = 'ADD TO CART'; }, 1900); };
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-add],[data-add-card],[data-q],[data-open-cart],[data-close]'); if (!t) return;
     if ('close' in t.dataset) return toggle(false);
-    if ('addCard' in t.dataset) { const o = $('select', t.closest('li')).selectedOptions[0]; cart[o.value] = (cart[o.value] || 0) + +o.dataset.n; }
+    if ('addCard' in t.dataset) { const c = t.closest('li'), o = $('select', c).selectedOptions[0]; cart[o.value] = (cart[o.value] || 0) + +o.dataset.n; fly($('.pc__i img', c)); done(t); }
     else if (t.dataset.q) { const k = t.dataset.k; cart[k] += +t.dataset.q; if (cart[k] < 1) delete cart[k]; }
     else if (t.dataset.add) cart[t.dataset.add] = (cart[t.dataset.add] || 0) + 1;
     render(); toggle(true);
   });
   render();
+
+  /* Things come in when you reach them. Without this script everything simply shows. */
+  document.documentElement.classList.add('js');
+  /* Neighbours: --d makes neighbours follow each other. */
+  $$('.tr li').forEach((e, i) => e.style.setProperty('--d', i));
+  [...cards, tile].forEach((e, i) => e.style.setProperty('--d', wide.matches ? i % 3 : 0));
+  seen($$('.rise,.also>li,.tr li'), (e, on, io) => { if (on) { e.classList.add('in'); io.unobserve(e); } }, { rootMargin: '0px 0px -7% 0px' });
+
+  /* Moving rows: copied so they never end, and they only move while you can see them */
+  $$('[data-run]').forEach(b => {
+    const u = $('ul', b), r = document.createElement('div'), n = b.classList.contains('strip') ? 5 : 3; r.className = 'run'; r.style.setProperty('--c', n); u.before(r); r.append(u);
+    if (!calm.matches) for (let i = 1; i < n; i++) { const c = u.cloneNode(true); c.setAttribute('aria-hidden', 'true'); r.append(c); }
+  });
+  seen($$('[data-run]'), (e, on) => e.classList.toggle('live', on));
+
+  /* Factory clips: the open one plays, then the next one opens. On phones the one in the middle plays. */
+  const box = $('#made-l'), li = [...box.children], vid = li.map(l => $('video', l)), bar = li.map(l => $('.mk__b i', l)); let at = 0, near = false, tick;
+  const paint = () => { const v = vid[at]; bar[at].style.transform = `scaleX(${v.duration ? v.currentTime / v.duration : 0})`; tick = requestAnimationFrame(paint); };
+  const open = i => {
+    at = (i + li.length) % li.length; cancelAnimationFrame(tick);
+    li.forEach((l, k) => { l.classList.toggle('on', k === at); if (k !== at) { vid[k].pause(); bar[k].style.transform = ''; } });
+    if (!near || calm.matches) return; const v = vid[at]; if (v.ended || v.currentTime) v.currentTime = 0; const p = v.play(); if (p) p.catch(() => { }); paint();
+    const nx = vid[(at + 1) % li.length]; if (nx.preload === 'none') nx.preload = 'auto';
+  };
+  li.forEach((l, i) => { $('button', l).addEventListener('click', () => { open(i); if (!wide.matches) box.scrollTo({ left: l.offsetLeft - (box.clientWidth - l.offsetWidth) / 2, behavior: 'smooth' }); }); vid[i].addEventListener('ended', () => { if (i === at) open(wide.matches ? i + 1 : i); }); });
+  seen([box], (e, on) => { near = on; if (on) open(at); else { vid[at].pause(); cancelAnimationFrame(tick); } }, { threshold: .25 });
+  let wait; box.addEventListener('scroll', () => { if (wide.matches) return; clearTimeout(wait); wait = setTimeout(() => { const m = box.scrollLeft + box.clientWidth / 2; let b = 0; li.forEach((l, i) => { if (Math.abs(l.offsetLeft + l.offsetWidth / 2 - m) < Math.abs(li[b].offsetLeft + li[b].offsetWidth / 2 - m)) b = i; }); if (b !== at) open(b); }, 90); }, { passive: true });
+
+  /* Hero: gold dust in the light, and the products answer to the mouse */
+  const hero = $('.sh'), fam = $('.fam'), cv = $('#dust'), g = cv.getContext('2d'); let live = false, raf, to = 0, mx = 0, W, H, D = [];
+  const fit = () => { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; D = Array.from({ length: wide.matches ? 34 : 16 }, () => ({ x: W * ((wide.matches ? .42 : .06) + Math.random() * (wide.matches ? .55 : .88)), y: Math.random() * H, r: .7 + Math.random() * 1.7, v: .1 + Math.random() * .28, p: Math.random() * 6.3 })); };
+  const frame = t => {
+    g.clearRect(0, 0, W, H); g.fillStyle = '#f5da7c';
+    D.forEach(d => { d.y -= d.v; if (d.y < -4) d.y = H * .9; g.globalAlpha = Math.max(0, .2 + .5 * Math.sin(t / 900 + d.p)) * Math.min(1, d.y / (H * .25)); g.beginPath(); g.arc(d.x + Math.sin(t / 1700 + d.p) * 9, d.y, d.r, 0, 6.3); g.fill(); });
+    if (Math.abs(to - mx) > .02) { mx += (to - mx) * .07; fam.style.setProperty('--mx', mx.toFixed(2)); }
+    raf = requestAnimationFrame(frame);
+  };
+  if (!calm.matches) {
+    fit(); let ww = innerWidth; addEventListener('resize', () => { if (innerWidth !== ww) { ww = innerWidth; fit(); } });
+    seen([hero], (e, on) => { if (on === live) return; live = on; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(frame); });
+    if (matchMedia('(hover:hover)').matches) { hero.addEventListener('pointermove', e => { to = (e.clientX / innerWidth - .5) * -22; }); hero.addEventListener('pointerleave', () => { to = 0; }); }
+  }
 })();
