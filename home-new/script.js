@@ -93,7 +93,7 @@
 
   /* Audio: the owner's own summary. Nothing loads before you press play. */
   const au = $('#au'), so = $('audio', au), pb = $('button', au), rg = $('input', au), tm = $('#aut'), w = $('.au__w', au), mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'), LONG = 139;
-  const at = () => { const all = so.duration || LONG; w.style.setProperty('--p', (so.currentTime / all).toFixed(4)); rg.value = Math.round(so.currentTime); rg.setAttribute('aria-valuetext', mmss(so.currentTime)); tm.textContent = so.currentTime ? mmss(so.currentTime) + ' / ' + mmss(all) : mmss(all); };
+  const at = () => { const all = so.duration || LONG; w.style.setProperty('--p', (so.currentTime / all).toFixed(4)); rg.value = Math.round(so.currentTime); rg.setAttribute('aria-valuetext', mmss(so.currentTime)); tm.innerHTML = so.currentTime ? mmss(so.currentTime) + '<i> / ' + mmss(all) + '</i>' : mmss(all); };
   pb.addEventListener('click', () => { if (so.paused) so.play().catch(() => { tm.textContent = 'Not available'; }); else so.pause(); });
   so.addEventListener('timeupdate', at); so.addEventListener('ended', () => { so.currentTime = 0; at(); });
   [['play', true], ['pause', false]].forEach(([e, on]) => so.addEventListener(e, () => { au.classList.toggle('on', on); pb.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ': What is shilajit?'); }));
@@ -128,7 +128,7 @@
   /* Moving rows rest when you cannot see them */
   seen([$('#strip'), $('#belt')], (e, on) => { $('ul', e).style.animationPlayState = on ? '' : 'paused'; });
 
-  /* Hero: gold sparks for the New Year, and the products answer to the mouse. Take data-gold off the section to stop the sparks. */
+  /* Hero: the products answer to the mouse. The snow of the whole site falls here too. Write data-gold on the section for gold sparks. */
   const hero = $('.hh'), cv = $('#sparks'), g = cv.getContext('2d'); let live = false, raf, to = 0, mx = 0, W, H, D = [];
   const fit = () => { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; D = 'gold' in hero.dataset ? Array.from({ length: wide.matches ? 58 : 30 }, () => { const z = Math.random(); return { x: Math.random() * W, y: Math.random() * H, r: .8 + z * 2, v: .22 + z * .6, a: .25 + z * .5, p: Math.random() * 6.3 }; }) : []; };
   const frame = t => {

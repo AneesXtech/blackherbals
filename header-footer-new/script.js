@@ -38,15 +38,30 @@
   /* A page with its own bag at the side opens that one. Other pages go to the bag page. */
   $('.br-hd__b').addEventListener('click', e => { const b = $('#bag'); if (b) { e.preventDefault(); b.click(); } });
 
-  /* Messages in the top bar change by themselves, and wait while you point at them */
-  const bar = $('.br-top'), msg = $$('li', bar); let at = 0, turn;
+  /* Top bar: first the clock, then the other messages. It turns by itself and waits while you point at it. */
+  const bar = $('.br-top'), ck = $('.br-ck', bar); let msg = $$('li', bar), at = 0, turn, run;
   const show = i => { const n = (i + msg.length) % msg.length; msg.forEach((m, k) => { m.classList.toggle('on', k === n); m.classList.toggle('off', k === at && k !== n); }); at = n; };
-  const wait = () => { clearInterval(turn); if (!calm.matches) turn = setInterval(() => { if (!document.hidden) show(at + 1); }, 4600); };
-  $$('[data-br-msg]').forEach(b => b.addEventListener('click', () => { show(at + +b.dataset.brMsg); wait(); })); wait();
-  bar.addEventListener('mouseenter', () => clearInterval(turn)); bar.addEventListener('mouseleave', wait); bar.addEventListener('focusin', () => clearInterval(turn)); bar.addEventListener('focusout', wait);
-  /* Sale clock: only with a real end date, and gone when the time is up */
-  const clock = $('[data-ends]', bar), end = Date.parse(clock.dataset.ends);
-  if (end > Date.now()) { const two = n => String(n).padStart(2, '0'), tick = () => { const s = Math.floor((end - Date.now()) / 1000); clock.hidden = s < 0; if (s < 0) return clearInterval(run); clock.textContent = `${Math.floor(s / 86400)}d ${two(Math.floor(s / 3600) % 24)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`; }, run = setInterval(tick, 1000); tick(); }
+  const wait = () => { clearTimeout(turn); if (!calm.matches) turn = setTimeout(() => { if (!document.hidden) show(at + 1); wait(); }, msg[at] === ck ? 9000 : 4600); }, hold = () => clearTimeout(turn);
+  $$('[data-br-msg]').forEach(b => b.addEventListener('click', () => { show(at + +b.dataset.brMsg); wait(); }));
+  bar.addEventListener('mouseenter', hold); bar.addEventListener('mouseleave', wait); bar.addEventListener('focusin', hold); bar.addEventListener('focusout', wait);
+  /* The clock counts to the New Year, or to the real end of the sale when data-ends has a date. When the time is up it goes away. */
+  if (ck) {
+    const ends = Date.parse(ck.dataset.ends), sale = ends > Date.now(), goal = sale ? ends : Date.parse(ck.dataset.to), num = $$('em', ck), two = n => String(n).padStart(2, '0'); if (sale) $('.br-ck__w', ck).innerHTML = '<span>Sale</span> ends in';
+    const tick = () => {
+      const s = Math.floor((goal - Date.now()) / 1000); if (!(s >= 0)) { clearInterval(run); ck.remove(); msg = $$('li', bar); at = 0; show(0); return; }
+      [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, k) => { const e = num[k], w = two(v); if (e.textContent === w) return; const first = e.textContent === '--'; e.textContent = w; if (!first && !calm.matches && at === 0) e.animate([{ transform: 'translateY(-35%)', opacity: .5 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'ease-out' }); });
+    };
+    run = setInterval(tick, 1000); tick();
+  }
+  wait();
+
+  /* Snow over the whole page. Not for people who asked their device for less movement. */
+  const snow = $('.br-snow');
+  if (snow && (calm.matches || Date.parse(snow.dataset.until) < Date.now())) snow.remove();
+  else if (snow) {
+    const r = (a, b) => (a + Math.random() * (b - a)).toFixed(1), n = innerWidth < 620 ? 24 : innerWidth < 1100 ? 34 : 48;
+    snow.innerHTML = Array.from({ length: n }, (_, i) => { const big = i % 3 === 0, t = big ? r(11, 17) : r(8, 16); return `<i${big ? ' class="c"' : ''} style="--l:${((i + Math.random()) / n * 100).toFixed(1)}%;--s:${big ? r(12, 21) : r(5, 11)}px;--t:${t}s;--d:-${r(0, t)}s;--x:${r(10, 34)}px;--w:${r(3, 6)}s;--o:${big ? r(.7, .9) : r(.6, .95)}"></i>`; }).join('');
+  }
 
   /* Shop panel for keyboard and touch. A mouse just points at it. */
   const shop = $('.br-hd__s'), more = $('button', shop), open = on => { shop.classList.toggle('on', on); more.setAttribute('aria-expanded', on); };
