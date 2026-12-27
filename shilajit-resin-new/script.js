@@ -12,6 +12,7 @@
   const P = {
     r20: { id: 51961925927254, name: 'Shilajit Resin', sub: '1 Jar (20 g)', price: 29.99, img: 'images/jar.webp' },
     r30: { id: 51961926025558, name: 'Shilajit Resin', sub: '1 Jar (30 g)', price: 39.99, img: 'images/jar-30.webp' },
+    r40: { id: 52310927343958, name: 'Shilajit Resin', sub: '2 Jars (2 × 20 g)', price: 59.99, img: 'images/jar-2.webp' },
     r60: { id: 52310948151638, name: 'Shilajit Resin', sub: '2 Jars (2 × 30 g)', price: 79.99, img: 'images/jar-2.webp' },
     drops: { id: 51985069506902, name: 'Shilajit Drops', sub: 'Liquid with dropper', price: 49.99, img: 'images/up-drops.webp', full: true },
     gummies: { id: 53106510987606, name: 'Shilajit Gummies', sub: 'Apple flavour', price: 39.99, img: 'images/up-gummies.webp', full: true },
@@ -150,8 +151,7 @@
   $('[data-eta]').textContent = `${addWork(2)} to ${addWork(4)}`;
 
   /* Cart */
-  let cart = {};
-  try { cart = JSON.parse(localStorage.getItem('br_resin_cart')) || {}; } catch (e) { }
+  let cart = window.BRBag ? BRBag.read(P) : {}; /* one bag for the whole shop: header-footer-new/script.js */
   Object.keys(cart).forEach(k => { if (!P[k] || !(cart[k] > 0)) delete cart[k]; });
   const pic = p => `<img class="${p.full ? 'full' : ''} ${p.bg || ''}" src="${p.img}" alt="">`;
   const render = () => {
@@ -166,7 +166,7 @@
     $('#drawF').hidden = !ks.length;
     $('#total').textContent = gbp(ks.reduce((a, k) => a + P[k].price * cart[k], 0));
     $('#checkout').href = 'https://blackrocherbals.com/cart/' + ks.map(k => P[k].id + ':' + cart[k]).join(',');
-    try { localStorage.setItem('br_resin_cart', JSON.stringify(cart)); } catch (e) { }
+    if (window.BRBag) BRBag.write(P, cart);
   };
   $$('[data-sug]').forEach(b => b.onclick = () => $('#sugList').scrollBy({ left: 170 * b.dataset.sug, behavior: 'smooth' }));
   const draw = $('#draw'), shade = $('#shade'); let back;

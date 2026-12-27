@@ -117,7 +117,7 @@ h1{font:800 clamp(27px,2.75vw,35.2px)/1.16 var(--head);letter-spacing:-.02em;tex
   .sub{margin-bottom:28px;font-size:14px}
   .belt li{margin:0 10px}
   .sl{--gap:12px}
-  .sl .sl__t{margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
+  .sl .sl__t{margin:0 calc(-1*var(--pad,16px));padding:0 var(--pad,16px);scroll-padding:0 var(--pad,16px)}
   .sl__n{margin-top:18px}
   .sl__n button{width:46px;height:46px}
   .rv{flex-basis:272px}

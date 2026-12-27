@@ -135,7 +135,7 @@ ul,ol{padding:0;list-style:none}
 .rv footer{display:flex;justify-content:space-between;margin-top:auto;padding-top:14px;border-top:1px solid #f0e8d2;font-size:14.6px;color:var(--mut)}
 
 /* 6 Trust */
-.tr{background:var(--dark);color:#fff}
+.tr{padding-bottom:clamp(24px,4vw,56px);background:var(--dark);color:#fff}
 .tr ul{display:grid;grid-template-columns:repeat(4,1fr)}
 .tr li+li{border-left:1px solid rgba(245,218,124,.22)}
 .tr a{display:flex;align-items:center;justify-content:center;gap:15px;height:100%;padding:30px 14px;font-size:15.4px;line-height:1.45;color:#ebe6da;text-decoration:none}

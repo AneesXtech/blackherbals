@@ -170,8 +170,7 @@
   $('[data-sent]').textContent = `By ${addWork(1)}`; $('[data-eta]').textContent = `${addWork(2)} to ${addWork(4)}`;
 
   /* Cart */
-  let cart = {};
-  try { cart = JSON.parse(localStorage.getItem('br_gummies_cart')) || {}; } catch (e) { }
+  let cart = window.BRBag ? BRBag.read(P) : {}; /* one bag for the whole shop: header-footer-new/script.js */
   Object.keys(cart).forEach(k => { if (!P[k] || !(cart[k] > 0)) delete cart[k]; });
   const pic = p => `<img class="${p.full ? 'full' : ''} ${p.bg || ''}" src="${p.img}" alt="">`;
   const render = () => {
@@ -186,7 +185,7 @@
     $('#drawF').hidden = !ks.length;
     $('#total').textContent = gbp(ks.reduce((a, k) => a + P[k].price * cart[k], 0));
     $('#checkout').href = 'https://blackrocherbals.com/cart/' + ks.map(k => P[k].id + ':' + cart[k]).join(',');
-    try { localStorage.setItem('br_gummies_cart', JSON.stringify(cart)); } catch (e) { }
+    if (window.BRBag) BRBag.write(P, cart);
   };
   $$('[data-sug]').forEach(b => b.onclick = () => $('#sugList').scrollBy({ left: 170 * b.dataset.sug, behavior: 'smooth' }));
   const draw = $('#draw'), shade = $('#shade'); let back;
