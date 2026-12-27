@@ -13,11 +13,11 @@
 
   /* Reviews copied word for word from the live store and Trustpilot. Last value: the product the review is about. */
   const REV = [
-    ['Lily', 'Best Royal Jelly i ever Tried fresh and authentic', '16 Sept 2026', 'Our store', 'ROYAL JELLY'],
-    ['Craig', 'Open honest fast and trustworthy customer relations and product is good as described<br>Order 3x in recent months', '25 Mar 2026', 'Trustpilot', 'BLACKROC'],
     ['Uwaisse Adam', 'Spoken to the owner of the company at length about the purity testing etc so was happy to purchase. Can tell it’s genuine shilajit just from the smell and texture. Will definitely be buying again.', '2 Apr 2026', 'Trustpilot', 'SHILAJIT'],
+    ['Craig', 'Open honest fast and trustworthy customer relations and product is good as described<br>Order 3x in recent months', '25 Mar 2026', 'Trustpilot', 'BLACKROC'],
     ['Junayd Vorajee', 'Best shilajit I’ve had by far. The drips are by far the best way to take it, but the resin is also by far the best resin I’ve had. Couldn’t recommend highly enough', '2 Aug 2026', 'Trustpilot', 'SHILAJIT'],
-    ['Mohsin Amin', 'Best Shilajit iv used! I have tried many Shilajit products over the years. But the Shilajit Drops are a game changer! I recommend these too all my customers and friends', '9 Apr 2026', 'Trustpilot', 'DROPS']
+    ['Mohsin Amin', 'Best Shilajit iv used! I have tried many Shilajit products over the years. But the Shilajit Drops are a game changer! I recommend these too all my customers and friends', '9 Apr 2026', 'Trustpilot', 'DROPS'],
+    ['Lily', 'Best Royal Jelly i ever Tried fresh and authentic', '16 Sept 2026', 'Our store', 'ROYAL JELLY']
   ];
   $('#revList').innerHTML = REV.map(([n, t, d, from, about]) => `<li class="rv"><header><span class="rv__av" aria-hidden="true">${n[0]}</span><div><b>${n}</b><span class="stars" role="img" aria-label="5 out of 5 stars">${'<svg><use href="#star"/></svg>'.repeat(5)}</span></div><em>${about}</em></header><p>${t}</p><footer><span>${from}</span><span>${d}</span></footer></li>`).join('');
   $$('[data-loop]').forEach(b => { const u = b.firstElementChild; for (let i = 0; i < (b.closest('.certs') ? 3 : 1); i++) { const c = u.cloneNode(true); c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); b.append(c); } });
@@ -27,7 +27,7 @@
   const openLb = html => { lbBody.innerHTML = html; lb.showModal(); };
   lb.addEventListener('close', () => { if (!lb.open) lbBody.innerHTML = ''; });
   lb.addEventListener('click', e => { if (!e.target.closest('img,iframe')) lb.close(); });
-  $$('[data-zoom]').forEach(b => b.onclick = () => openLb(`<img src="${b.dataset.zoom}" alt="Lab report">`));
+  $$('[data-zoom]').forEach(b => b.onclick = () => openLb(`<img src="${b.dataset.zoom}" alt="${b.dataset.alt || 'Lab report'}">`));
 
   /* Process film: [start second, title, text] */
   const F = [[0, 'Pick the stone', 'Raw Himalayan stone, before any work starts.'], [3.8, 'Break and sort', 'Broken by hand into small pieces.'], [7.6, 'Dissolve', 'The pieces go into our steel tanks.'], [11.4, 'Filter', 'Poured through a sieve to take out rock.'], [15.2, 'Dry for 60 days', 'Trays sit in the sun until the resin is thick.'], [21.8, 'Lab test', 'Then it goes to Eurofins and PCSIR.']];
@@ -94,12 +94,22 @@
   };
   $$('[data-slider]').forEach(slider);
 
+  /* Lab reports: one tap opens the report, another tap makes the words bigger */
+  $$('[data-doc]').forEach(b => b.onclick = () => {
+    openLb(`<p class="lb__h">Tap the report to make it bigger</p><img class="lb__d" src="${b.dataset.doc}" alt="${b.dataset.alt}">`); const m = $('.lb__d');
+    m.onclick = e => { const o = m.getBoundingClientRect(), x = (e.clientX - o.left) / o.width, y = (e.clientY - o.top) / o.height; if (!m.classList.toggle('big')) return; const n = m.getBoundingClientRect(); lb.scrollTo(lb.scrollLeft + n.left + n.width * x - innerWidth / 2, lb.scrollTop + n.top + n.height * y - innerHeight / 2); };
+  });
+
   /* Compare: raw stone and clean resin */
   const cmp = $('#cmp'), rg = $('input', cmp); const setCmp = () => cmp.style.setProperty('--p', rg.value + '%'); rg.addEventListener('input', setCmp); setCmp();
+  let used = false, from = null, held = false; const drag = e => { used = true; const b = cmp.getBoundingClientRect(); rg.value = (e.clientX - b.left) / b.width * 100; setCmp(); };
+  cmp.addEventListener('pointerdown', e => { if (e.button) return; from = [e.clientX, e.clientY]; held = e.pointerType === 'mouse'; if (held) { cmp.setPointerCapture(e.pointerId); drag(e); } });
+  cmp.addEventListener('pointermove', e => { if (!from) return; const x = Math.abs(e.clientX - from[0]), y = Math.abs(e.clientY - from[1]); if (!held && x > 8 && x > y * 1.5) { held = true; cmp.setPointerCapture(e.pointerId); } if (held) drag(e); });
+  ['pointerup', 'pointercancel'].forEach(t => cmp.addEventListener(t, () => { from = null; held = false; })); cmp.addEventListener('click', drag);
+  if (!calm) new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); const t0 = performance.now(); const f = t => { const k = (t - t0) / 1700; if (used || k >= 1) { if (!used) { rg.value = 50; setCmp(); } return; } if (k > 0) { rg.value = 50 + 17 * Math.sin(k * Math.PI * 2) * (1 - k * .4); setCmp(); } requestAnimationFrame(f); }; requestAnimationFrame(f); }, { threshold: .6 }).observe(cmp);
 
-  /* Step clips play only while you can see them */
+  /* Step clips: played and paused in move() below */
   const clips = $$('[data-clip]');
-  if (!calm) { const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { rootMargin: '120px 0px' }); clips.forEach(v => vo.observe(v)); }
 
   /* Story: split into words, so they can light up one after the other */
   const mani = $('#mani'), words = [];
@@ -107,21 +117,26 @@
   if (!calm) { [...mani.childNodes].forEach(split); mani.classList.add('lit'); }
 
   /* Everything that moves with the scroll */
-  const rows = $$('[data-row]'), hero = $('.hh'), shift = $$('[data-shift]'), man = $('.hh__m'), wide = matchMedia('(min-width:750px)'); let due = false, mx = 0;
+  const rows = $$('[data-row]'), hero = $('.hh'), shift = $$('[data-shift]'), man = $('.hh__m'), wide = matchMedia('(min-width:750px)'), cards = $$('.stk__c'), prog = $('#prog'), go = $('#go'), prod = $('#products'); if (!wide.matches && rows[1]) rows[1].scrollLeft = 150; let due = false, mx = 0;
+  /* Reading line at the top; the phone bar comes after the first screen and leaves at the products */
+  const bars2 = () => { const d = document.documentElement; prog.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, d.scrollHeight - innerHeight))})`; go.classList.toggle('on', hero.getBoundingClientRect().bottom < 0 && prod.getBoundingClientRect().top > innerHeight * .8); };
   const move = () => {
-    due = false; const H = innerHeight;
-    const m = mani.getBoundingClientRect(), k = Math.max(0, Math.min(1, (H * .82 - m.top) / (m.height + H * .22))) * words.length;
+    due = false; const H = innerHeight; bars2(); if (calm) return;
+    /* Only the clip you are looking at plays. Cards that are covered, or off the screen, rest. */
+    const tops = cards.map(c => c.getBoundingClientRect().top); cards.forEach((c, i) => { const v = clips[i], see = tops[i] < H * .7 && tops[i] + c.offsetHeight > 0 && (i === cards.length - 1 || tops[i + 1] - tops[i] > 90); if (see === v.see) return; v.see = see; if (see) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); });
+    const m = mani.getBoundingClientRect(), k = Math.max(0, Math.min(1, (H * .9 - m.top) / (m.height + H * .16))) * words.length;
     words.forEach((w, i) => w.classList.toggle('on', i < k));
     const y = Math.max(0, -hero.getBoundingClientRect().top);
-    if (y < hero.offsetHeight) { shift.forEach(e => { const d = +e.dataset.shift; e.style.transform = `translate3d(${wide.matches ? d * y * .22 - mx * 16 : 0}px,0,0)`; }); man.style.setProperty('--mx', (wide.matches ? mx * 12 : 0) + 'px'); }
-    rows.forEach(r => { const u = r.firstElementChild; if (!wide.matches) { u.style.transform = ''; return; } const b = r.getBoundingClientRect(); if (b.bottom < -200 || b.top > H + 200) return; const p = Math.max(0, Math.min(1, (H - b.top) / (H + b.height))), room = u.scrollWidth - r.clientWidth; u.style.transform = `translate3d(${-room * (r.dataset.row < 0 ? p : 1 - p)}px,0,0)`; });
+    if (y < hero.offsetHeight) { shift.forEach(e => { const d = +e.dataset.shift; e.style.transform = `translate3d(${wide.matches ? d * y * .22 - mx * 16 : d * y * .16}px,0,0)`; }); man.style.setProperty('--mx', (wide.matches ? mx * 12 : 0) + 'px'); }
+    rows.forEach(r => { const u = r.firstElementChild; const b = r.getBoundingClientRect(); if (b.bottom < -200 || b.top > H + 200) return; const p = Math.max(0, Math.min(1, (H - b.top) / (H + b.height))); if (!wide.matches) { if (u.style.transform) u.style.transform = ''; return; } const room = u.scrollWidth - r.clientWidth; u.style.transform = `translate3d(${-room * (r.dataset.row < 0 ? p : 1 - p)}px,0,0)`; });
   };
   const ask = () => { if (!due) { due = true; requestAnimationFrame(move); } };
-  if (!calm) { addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; ask(); } }); move(); }
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); move();
+  if (!calm) { hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; ask(); } }); }
 
   /* Numbers count up once */
   const cnt = $$('[data-count]');
-  if (!calm) { const co = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; co.unobserve(e.target); const n = +e.target.dataset.count, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 1100); e.target.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); }; if (n) requestAnimationFrame(f); }), { rootMargin: '0px 0px -10% 0px' }); cnt.forEach(e => co.observe(e)); }
+  if (!calm) { const co = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; co.unobserve(e.target); const n = +e.target.dataset.count, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 1100); e.target.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); else e.target.style.cssText = ''; }; if (n) e.target.style.cssText = `display:inline-block;text-align:right;min-width:${Math.floor(e.target.getBoundingClientRect().width)}px`; if (n) requestAnimationFrame(f); }), { rootMargin: '0px 0px -10% 0px' }); cnt.forEach(e => co.observe(e)); }
 
   /* Once the page is ready, load the other photos quietly so none is blank when you get there */
   addEventListener('load', () => setTimeout(() => $$('img[loading=lazy]').forEach((m, i) => setTimeout(() => { m.loading = 'eager'; }, i * 60)), 900));

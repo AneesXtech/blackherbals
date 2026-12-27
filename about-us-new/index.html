@@ -24,10 +24,13 @@
   <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="drag" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6.500 6.800 6.500 11.200a6.500 6.500 0 0 1-13 0C5.500 9.800 12 3 12 3z"/></symbol>
   <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-6.600 7-12a7 7 0 1 0-14 0c0 5.400 7 12 7 12z"/><circle cx="12" cy="10" r="2.600"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></symbol>
   <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.1.8-5.3 4.8 1.5 7L12 17.6 5.7 21.200l1.500-7L1.900 9.400 9 8.600z"/></symbol>
+  <symbol id="works" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V4h5v17zM7 17h.01M11 17h.01M15 17h.01"/></symbol>
   <symbol id="zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></symbol>
 </svg>
 
@@ -38,7 +41,7 @@
 <section class="hh" id="top">
   <div class="hh__in">
     <h1 class="hh__h"><small>It started with my grandfather’s</small> <span class="hh__w hh__w--a" data-shift="-1">Black</span> <span class="hh__w hh__w--b" data-shift="1">Rock</span></h1>
-    <img class="hh__m" src="images/sami.webp" alt="Sami, founder of BlackRoc Herbals, holding a large raw shilajit stone" width="1100" height="1689" fetchpriority="high">
+    <img class="hh__m" src="images/sami.webp" srcset="images/sami-s.webp 800w, images/sami.webp 1100w" sizes="(max-width:749px) 66vw, 500px" alt="Sami, founder of BlackRoc Herbals, holding a large raw shilajit stone" width="1100" height="1689" fetchpriority="high">
     <div class="hh__l">
       <p>As a boy in Pakistan, I watched my grandfather take shilajit. Years later, I set out to find one I could trust.</p>
       <div class="hh__b"><a class="btn" href="#story">READ MY STORY</a><button class="btn btn--ink" type="button" data-film><svg width="13" height="13" fill="currentColor"><use href="#play"/></svg>WATCH THE FILM</button></div>
@@ -50,21 +53,24 @@
   </div>
 </section>
 
-<!-- 2. TRUST STRIP -->
-<section class="certs" aria-label="Why people trust BlackRoc">
-  <div class="belt-box"><div class="belt" data-loop><ul>
-    <li>UK BRAND</li><li>OUR OWN FACTORY</li><li>SHILAJIT TESTED BY EUROFINS</li><li>AND BY PCSIR</li><li>FREE UK DELIVERY</li><li>SENT FROM PRESTON</li><li>30 DAYS TO RETURN</li>
-  </ul></div></div>
-</section>
+<!-- 2. PROOF TILES: each one jumps to its proof -->
+<nav class="tl" aria-label="Proof on this page">
+  <ul>
+    <li><a href="#from-preston"><svg class="ic" aria-hidden="true"><use href="#pin"/></svg><span><b>UK brand</b>Sent from Preston</span></a></li>
+    <li><a href="#lab-test"><svg class="ic" aria-hidden="true"><use href="#zoom"/></svg><span><b>2 lab reports</b>Tap to read</span></a></li>
+    <li><a href="#our-factory"><svg class="ic" aria-hidden="true"><use href="#works"/></svg><span><b>Own factory</b>See inside</span></a></li>
+    <li><a href="#from-preston"><svg class="ic" aria-hidden="true"><use href="#check"/></svg><span><b>30-day returns</b>Free UK delivery</span></a></li>
+  </ul>
+</nav>
 
 <!-- 3. STORY: Sami's letter from the old About page, made shorter. Health claims were taken out. The words light up as you scroll. -->
 <section class="sec sec--dark st" id="story">
   <div class="wrap">
     <span class="eyebrow">My story</span>
     <h2 class="vh">The story of BlackRoc Herbals</h2>
-    <p class="mani" id="mani">My Nana, my grandfather, had been taking shilajit since the early 1980s. As a child in Pakistan I was fascinated by this mysterious <img class="pill" src="images/stone-raw.webp" alt="Raw shilajit stone"> black rock. Years later it was all over the internet, and the same questions came back. <em>Is it pure? Is it safe? Is it the same shilajit my Nana trusted?</em> So I travelled, researched, tested <img class="pill" src="images/in-piece.webp" alt="A piece of raw shilajit between two fingers"> and spoke directly with harvesters in the Himalayan region of northern Pakistan. From that mission, BlackRoc Herbals <img class="pill" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/WhatsApp_Image_2025-12-10_at_09.30.02_c4d3cd77.jpg?width=900" alt="Sami in a BlackRoc T-shirt"> was born.</p>
+    <div class="mani" id="mani"><p>My Nana, my grandfather, had been taking shilajit since the early 1980s. As a child in Pakistan I was fascinated by this mysterious <img class="pill" src="images/stone-raw.webp" alt="Raw shilajit stone"> black rock.</p><p>Years later it was all over the internet, and the same questions came back. <em>Is it pure? Is it safe? Is it the same shilajit my Nana trusted?</em></p><p>So I travelled, researched, tested <img class="pill" src="images/in-piece.webp" alt="A piece of raw shilajit between two fingers"> and spoke directly with harvesters in the Himalayan region of northern Pakistan. From that mission, BlackRoc Herbals <img class="pill" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/WhatsApp_Image_2025-12-10_at_09.30.02_c4d3cd77.jpg?width=900" alt="Sami in a BlackRoc T-shirt"> was born.</p></div>
     <p class="sig"><i>Sami</i><span>Founder of BlackRoc Herbals</span></p>
-    <ul class="when">
+    <ul class="when rise">
       <li><b>Early 1980s</b><span>Nana starts taking shilajit in Pakistan.</span></li>
       <li><b>Age 11</b><span>Sami’s passion for fitness begins.</span></li>
       <li><b>The search</b><span>Travel, research and long talks with harvesters.</span></li>
@@ -138,42 +144,60 @@
       <span class="eyebrow">Shilajit lab test</span>
       <h2 class="h2">The UK Limit for Lead Is 3.0. <em>Ours Is 0.139.</em></h2>
       <p class="pf__n"><b><span data-count="21">21</span>×</b><span>lower than the UK limit for lead, measured by Eurofins</span></p>
-      <table class="labt">
-      <thead><tr><th scope="col">Metal</th><th scope="col">Our result</th><th scope="col">UK limit</th><th scope="col">Difference</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Lead</th><td>0.139 mg/kg</td><td>3.0 mg/kg</td><td class="good">21× lower</td></tr>
-        <tr><th scope="row">Cadmium</th><td>0.047 mg/kg</td><td>1.0 mg/kg</td><td class="good">21× lower</td></tr>
-        <tr><th scope="row">Mercury</th><td>0.009 mg/kg</td><td>0.1 mg/kg</td><td class="good">11× lower</td></tr>
-        <tr><th scope="row">Arsenic</th><td>0.135 mg/kg</td><td>None listed</td><td>Measured</td></tr>
-      </tbody>
-      </table>
+      <p class="mt__k"><i></i>Our result <i></i>UK limit, in mg/kg</p>
+      <ul class="mt rise">
+        <li><p><b>Lead</b><span class="good"><svg class="ic" aria-hidden="true"><use href="#check"/></svg>21× lower</span></p><i class="mt__b" aria-hidden="true"><i style="width:4.6%"></i></i><p><span>Ours <strong>0.139</strong></span><span>Limit <strong>3.0</strong></span></p></li>
+        <li><p><b>Cadmium</b><span class="good"><svg class="ic" aria-hidden="true"><use href="#check"/></svg>21× lower</span></p><i class="mt__b" aria-hidden="true"><i style="width:4.7%"></i></i><p><span>Ours <strong>0.047</strong></span><span>Limit <strong>1.0</strong></span></p></li>
+        <li><p><b>Mercury</b><span class="good"><svg class="ic" aria-hidden="true"><use href="#check"/></svg>11× lower</span></p><i class="mt__b" aria-hidden="true"><i style="width:9%"></i></i><p><span>Ours <strong>0.009</strong></span><span>Limit <strong>0.1</strong></span></p></li>
+        <li><p><b>Arsenic</b><span>Ours <strong>0.135</strong></span></p><p><span>These rules list no limit to compare it with.</span></p></li>
+      </ul>
       <p class="fine">Eurofins Food Testing UK, certificate AR-25-UD-498877-01, reported 12 November 2025. Limits from Regulation (EC) 1881/2006 as kept in UK law. The results are for our shilajit.</p>
       <ul class="pf__c"><li><svg class="ic" aria-hidden="true"><use href="#check"/></svg>Halal certified</li><li><svg class="ic" aria-hidden="true"><use href="#check"/></svg>ISO 9001</li><li><svg class="ic" aria-hidden="true"><use href="#check"/></svg>ISO 22000</li><li><svg class="ic" aria-hidden="true"><use href="#check"/></svg>GMP (Intercept)</li></ul>
-      <button class="btn" type="button" data-zoom="images/lab-reports.webp"><svg class="ic" aria-hidden="true"><use href="#zoom"/></svg>OPEN BOTH REPORTS</button>
+    </div>
+    <div class="pf__r rise">
+      <h3 class="rp__h">Read the real reports</h3>
+      <ul class="rp">
+        <li><button type="button" data-doc="images/report-1.webp" data-alt="Eurofins certificate of analysis for BlackRoc shilajit, 12 November 2025"><img src="images/report-1.webp" alt="" loading="lazy" width="680" height="949"><span><b>Eurofins, UK</b><i><svg class="ic" aria-hidden="true"><use href="#zoom"/></svg>OPEN</i></span></button></li>
+        <li><button type="button" data-doc="images/report-2.webp" data-alt="PCSIR test report for BlackRoc shilajit, 25 November 2025"><img src="images/report-2.webp" alt="" loading="lazy" width="685" height="948"><span><b>PCSIR, Pakistan</b><i><svg class="ic" aria-hidden="true"><use href="#zoom"/></svg>OPEN</i></span></button></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- 7. FACTORY PHOTOS: two rows that slide past each other -->
 <section class="sec ga" id="our-factory">
-  <div class="wrap"><h2 class="h2 rise">Come Inside Our Factory</h2><p class="sub rise">Dust, stone, steel and sun. This is where our resin is made.</p></div>
+  <div class="wrap"><h2 class="h2 rise">Come Inside Our Factory</h2><p class="sub rise">Dust, stone, steel and sun. Tap any photo to see it bigger.</p></div>
   <div class="ga__r" data-row="-1"><ul>
-      <li><img src="images/g-hammer.webp" alt="Sami breaking shilajit stone with a hammer" loading="lazy" width="760" height="983"><span>Breaking the stone by hand</span></li>
-      <li><img src="images/g-tanks.webp" alt="A steel tank with the BlackRoc Herbals label" loading="lazy" width="760" height="950"><span>Our steel tanks</span></li>
-      <li><img src="images/in-piece.webp" alt="Fingers holding a small shiny piece of raw shilajit" loading="lazy" width="760" height="960"><span>One raw piece, up close</span></li>
-      <li><img src="images/g-sort.webp" alt="Sami smiling while sorting broken stone in a tray" loading="lazy" width="760" height="942"><span>Sorting, piece by piece</span></li>
-      <li><img src="images/g-trays.webp" alt="Steel trays filled with dark resin on a rack" loading="lazy" width="760" height="757"><span>Resin in the drying trays</span></li>
+      <li><button type="button" data-zoom="images/g-hammer.webp" data-alt="Sami breaking shilajit stone with a hammer" aria-label="Open photo: Breaking the stone by hand"><img src="images/g-hammer.webp" alt="Sami breaking shilajit stone with a hammer" loading="lazy" width="760" height="983"><span>Breaking the stone by hand</span></button></li>
+      <li><button type="button" data-zoom="images/g-tanks.webp" data-alt="A steel tank with the BlackRoc Herbals label" aria-label="Open photo: Our steel tanks"><img src="images/g-tanks.webp" alt="A steel tank with the BlackRoc Herbals label" loading="lazy" width="760" height="950"><span>Our steel tanks</span></button></li>
+      <li><button type="button" data-zoom="images/in-piece.webp" data-alt="Fingers holding a small shiny piece of raw shilajit" aria-label="Open photo: One raw piece, up close"><img src="images/in-piece.webp" alt="Fingers holding a small shiny piece of raw shilajit" loading="lazy" width="760" height="960"><span>One raw piece, up close</span></button></li>
+      <li><button type="button" data-zoom="images/g-sort.webp" data-alt="Sami smiling while sorting broken stone in a tray" aria-label="Open photo: Sorting, piece by piece"><img src="images/g-sort.webp" alt="Sami smiling while sorting broken stone in a tray" loading="lazy" width="760" height="942"><span>Sorting, piece by piece</span></button></li>
+      <li><button type="button" data-zoom="images/g-trays.webp" data-alt="Steel trays filled with dark resin on a rack" aria-label="Open photo: Resin in the drying trays"><img src="images/g-trays.webp" alt="Steel trays filled with dark resin on a rack" loading="lazy" width="760" height="757"><span>Resin in the drying trays</span></button></li>
   </ul></div>
   <div class="ga__r ga__r--2" data-row="1"><ul>
-      <li><img src="images/in-rock.webp" alt="A thumb pressing into raw shilajit" loading="lazy" width="760" height="757"><span>Soft, dark and shiny</span></li>
-      <li><img src="images/g-sun.webp" alt="Drying racks in the sun outside the factory" loading="lazy" width="760" height="950"><span>The drying racks</span></li>
-      <li><img src="images/g-two.webp" alt="Sami holding two halves of a broken shilajit stone" loading="lazy" width="760" height="967"><span>What the inside looks like</span></li>
-      <li><img src="images/g-water.webp" alt="Two tall blue water filters with BlackRoc labels" loading="lazy" width="760" height="950"><span>Water filters</span></li>
-      <li><img src="images/g-wall.webp" alt="Sami holding a large raw stone next to the BlackRoc sign" loading="lazy" width="760" height="912"><span>Sami with a fresh stone</span></li>
+      <li><button type="button" data-zoom="images/in-rock.webp" data-alt="A thumb pressing into raw shilajit" aria-label="Open photo: Soft, dark and shiny"><img src="images/in-rock.webp" alt="A thumb pressing into raw shilajit" loading="lazy" width="760" height="757"><span>Soft, dark and shiny</span></button></li>
+      <li><button type="button" data-zoom="images/g-sun.webp" data-alt="Drying racks in the sun outside the factory" aria-label="Open photo: The drying racks"><img src="images/g-sun.webp" alt="Drying racks in the sun outside the factory" loading="lazy" width="760" height="950"><span>The drying racks</span></button></li>
+      <li><button type="button" data-zoom="images/g-two.webp" data-alt="Sami holding two halves of a broken shilajit stone" aria-label="Open photo: What the inside looks like"><img src="images/g-two.webp" alt="Sami holding two halves of a broken shilajit stone" loading="lazy" width="760" height="967"><span>What the inside looks like</span></button></li>
+      <li><button type="button" data-zoom="images/g-water.webp" data-alt="Two tall blue water filters with BlackRoc labels" aria-label="Open photo: Water filters"><img src="images/g-water.webp" alt="Two tall blue water filters with BlackRoc labels" loading="lazy" width="760" height="950"><span>Water filters</span></button></li>
+      <li><button type="button" data-zoom="images/g-wall.webp" data-alt="Sami holding a large raw stone next to the BlackRoc sign" aria-label="Open photo: Sami with a fresh stone"><img src="images/g-wall.webp" alt="Sami holding a large raw stone next to the BlackRoc sign" loading="lazy" width="760" height="912"><span>Sami with a fresh stone</span></button></li>
   </ul></div>
 </section>
 
-<!-- 8. SENT FROM PRESTON -->
+<!-- 8. BUYER CHECK -->
+<section class="sec sec--cream" id="before-you-buy">
+  <div class="wrap">
+    <h2 class="h2 rise">Buying Shilajit? Ask These 4 Things First</h2>
+    <p class="sub rise">From us or from anyone else.</p>
+    <ul class="ask">
+      <li class="rise"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#zoom"/></svg></span><div><h3>Is there a real lab report?</h3><p>Look for the lab’s name, the date, and numbers for lead, cadmium and mercury.</p><p class="ask__o"><svg class="ic" aria-hidden="true"><use href="#check"/></svg><span><b>Ours:</b> Eurofins, 12 November 2025</span></p><a href="#lab-test">See our reports<svg class="ic" aria-hidden="true"><use href="#right"/></svg></a></div></li>
+      <li class="rise"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#works"/></svg></span><div><h3>Can you see who makes it?</h3><p>Ask for photos or film of the factory, not only of the jar.</p><p class="ask__o"><svg class="ic" aria-hidden="true"><use href="#check"/></svg><span><b>Ours:</b> 6 clips and 10 photos, all ours</span></p><a href="#our-factory">See our factory<svg class="ic" aria-hidden="true"><use href="#right"/></svg></a></div></li>
+      <li class="rise"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#drop"/></svg></span><div><h3>What is in it?</h3><p>The list should be short, with nothing you cannot name.</p><p class="ask__o"><svg class="ic" aria-hidden="true"><use href="#check"/></svg><span><b>Ours:</b> One ingredient: shilajit</span></p><a href="../shilajit-resin-new/index.html">See our resin<svg class="ic" aria-hidden="true"><use href="#right"/></svg></a></div></li>
+      <li class="rise"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#pin"/></svg></span><div><h3>Where is it sent from?</h3><p>Look for a real address and clear rules for returns.</p><p class="ask__o"><svg class="ic" aria-hidden="true"><use href="#check"/></svg><span><b>Ours:</b> 13 Carr Street, Preston</span></p><a href="#from-preston">See our address<svg class="ic" aria-hidden="true"><use href="#right"/></svg></a></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9. SENT FROM PRESTON -->
 <section class="sec sec--dark" id="from-preston">
   <div class="wrap pr2">
     <div class="rise">
@@ -196,7 +220,7 @@
   </div>
 </section>
 
-<!-- 9. REVIEWS (word for word) -->
+<!-- 10. REVIEWS (word for word) -->
 <section class="revs" id="reviews">
   <div class="wrap center rise"><h2 class="h2">What Buyers <em>Say</em></h2>
     <a class="tp" href="https://uk.trustpilot.com/review/blackrocherbals.com" target="_blank" rel="noopener"><b data-tp="score">4.6</b><span><strong>Excellent on Trustpilot</strong><span class="sq" aria-hidden="true"><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i></span><small>Read all <span data-tp="count">22</span> reviews</small></span><svg class="ic"><use href="#right"/></svg></a>
@@ -204,7 +228,24 @@
   <div class="revs__box"><div class="belt" data-loop><ul id="revList"></ul></div></div>
 </section>
 
-<!-- 10. PRODUCTS -->
+<!-- 11. PROMISE: Sami to approve the wording -->
+<section class="sec sec--dark pm" id="promise">
+  <div class="wrap">
+    <img class="pm__i" src="https://cdn.shopify.com/s/files/1/0963/8490/9654/files/WhatsApp_Image_2025-12-10_at_09.30.02_c4d3cd77.jpg?width=900" alt="Sami, founder of BlackRoc Herbals" loading="lazy">
+    <div class="pm__t rise">
+      <span class="eyebrow">My promise</span>
+      <h2 class="h2">If I Cannot Show You the Proof, <em>I Will Not Say It.</em></h2>
+      <ul>
+        <li><svg class="ic" aria-hidden="true"><use href="#check"/></svg>You can read both lab reports.</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#check"/></svg>You can watch our factory at work.</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#check"/></svg>You have 30 days to return unused items.</li>
+      </ul>
+      <p class="sig"><i>Sami</i><span>Founder of BlackRoc Herbals</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 12. PRODUCTS -->
 <section class="sec sec--cream" id="products">
   <div class="wrap">
     <h2 class="h2 rise">From That Black Rock to These</h2>
@@ -220,14 +261,12 @@
   </div>
 </section>
 
-<!-- 11. FAQ -->
+<!-- 13. FAQ -->
 <section class="sec" id="faq">
   <div class="wrap">
     <h2 class="h2 rise">Questions About BlackRoc</h2>
     <p class="sub rise">Short answers, plain words.</p>
-    <div class="fq">
-      <figure class="rise"><img src="images/faq-jar.webp" alt="BlackRoc Shilajit Resin jar on dark rock with a gold spoon" loading="lazy" width="860" height="1024"></figure>
-      <div class="faqs">
+    <div class="faqs">
         <details class="faq" open><summary>Who started BlackRoc Herbals?<i></i></summary><p>Sami, our founder. He grew up in Pakistan, where his grandfather took shilajit from the early 1980s.</p></details>
         <details class="faq"><summary>Where are you based?<i></i></summary><p>We are a UK brand at 13 Carr Street, Preston, PR1 4HR. All orders are sent from Preston.</p></details>
         <details class="faq"><summary>Do you really make it yourselves?<i></i></summary><p>Yes. The photos and clips on this page were taken at our own factory, and the person in them is our founder.</p></details>
@@ -236,10 +275,13 @@
         <details class="faq"><summary>How long does delivery take?<i></i></summary><p>UK delivery is free and usually takes 2 to 4 working days. Orders to other countries can take up to 2 weeks.</p></details>
         <details class="faq"><summary>What if I change my mind?<i></i></summary><p>Tell us within 30 days of getting your order. Items must be unused. <a href="https://blackrocherbals.com/policies/refund-policy" target="_blank" rel="noopener">Read the full refund policy</a>.</p></details>
         <details class="faq"><summary>Who should not take your products?<i></i></summary><p>They are for adults only. Speak to your doctor first if you are pregnant, breastfeeding, taking medicine or have a medical condition. Do not take royal jelly if you have asthma or a bee allergy.</p></details>
-      </div>
     </div>
   </div>
 </section>
+
+<!-- Gold line that shows how far you have read, and a small bar at the bottom of phones -->
+<i class="prog" id="prog" aria-hidden="true"></i>
+<div class="go" id="go"><a class="go__r" href="#reviews"><svg><use href="#star"/></svg><b data-tp="score">4.6</b><span>on Trustpilot</span></a><a class="btn" href="#products">SEE PRODUCTS</a></div>
 </main>
 
 <dialog class="lb" id="lb" aria-label="Large view"><button class="x" type="button" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#cross"/></svg></button><div id="lbBody"></div></dialog>
