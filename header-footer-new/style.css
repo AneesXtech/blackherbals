@@ -200,6 +200,35 @@ main .tp{min-height:88px;vertical-align:middle}main .tp small{font-size:15px}mai
 .br-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:379px){main .br-vs table thead .us img,.br-vs table thead .us img{height:104px}}
 @media (max-width:387px){.br-gd--s table :is(th,td):nth-child(3){display:none}.br-gd--s table :is(th,td){padding:9px 6px}}
+/* HERO ROOM */
+/* The height of a hero follows its content. --sp is the free room above and below. */
+main{--sp:clamp(44px,3.9vw,64px)}main :is(.sh,.ch) p{text-wrap:balance}
+@media (min-width:900px){
+ main .sh:not(.hero){min-height:clamp(390px,32vw,520px);padding-block:var(--sp)}
+ main .sh.sh--lab{min-height:clamp(450px,35vw,560px)}main .sh--lab .pr{top:var(--sp);bottom:var(--sp);right:max(5%,calc(50% - 600px));height:auto}main .sh--lab .pr span{top:0;height:100%}main .sh--lab .pr__j{bottom:-3%}
+ main .sh .fam{top:50%;translate:0 -50%}main .sh__s:has(>.fam){inset:0;width:100%;aspect-ratio:auto;transform:none}
+ main .ch{min-height:clamp(430px,35vw,570px);padding-block:var(--sp) calc(var(--sp) + 44px)}main .ch img{translate:6% 0}
+ main .ph .wrap{padding-block:var(--sp)}
+ main .wrap:has(>.hero__t){min-height:0;padding-block:var(--sp)}main .hero.sh .hero__v{height:clamp(420px,35vw,500px);min-height:0}main .hero.sh .stn{top:0;height:100%}
+ main .hero__v:has(.wl){min-height:450px}main .wl{grid-template-columns:repeat(2,minmax(0,1fr))}main .wl ul{grid-template-columns:minmax(0,1fr)}main .hero:has(.wl) h1{font-size:clamp(42px,4.8vw,68px)}main .hero:has(.wl) .hero__t>.btn{margin-top:20px}
+ main .hh__in{height:calc(min(13.5vw,211px) + 506px)}main .hh__in .hh__m{left:53%;height:91%}main .hh__in .hh__h small{top:40px}main .hh__in .hh__w{top:74px;margin-top:0}main .hh__in :is(.hh__l,.hh__r){bottom:var(--sp)}
+ main .hh{--h:clamp(42px,4.4vw,68px);--b:80px}main .hh>.wrap{grid-template-rows:auto auto auto auto var(--sp) var(--b);min-height:0;padding-top:var(--sp)}main .hh>.wrap h1{margin-top:16px}main .hh .hh__t>p:not(.hh__g){margin:16px 0 24px}main .hh>.wrap .hh__v{margin-bottom:22px}
+}
+@media (min-width:1280px){main .hh__in{height:calc(min(13.5vw,211px) + 444px)}main .hh__in .hh__m{left:50%}main .hh__in .hh__b{flex-direction:row}main .hh__in .hh__b .btn{flex:1;min-width:0;padding-inline:10px;font-size:14px;white-space:nowrap}}
+@media (min-width:900px) and (max-width:1279px){main .ch img{translate:10% 0}main .hero__v:has(.wl)>img{width:46%}}
+@media (min-width:900px) and (max-width:1019px){main .hh>.wrap .hh__v{width:100%;margin-left:0}}
+main .tb .wrap{padding-block:clamp(28px,3.2vw,48px)}
+main .nf{min-height:0}main .nf .wrap{padding-block:clamp(32px,3.4vw,54px)}
+@media (max-width:899px){
+ main .sh:not(.hero){min-height:0;padding-block:28px calc(min(100vw,620px)*.6)}
+ main .sh.sh--lab{padding-bottom:calc(min(100vw,620px)*.8 + 8px)}main .sh--lab .sh__s{aspect-ratio:1/.8}main .sh--lab .pr span{top:7%;height:81%}main .sh--lab .pr__j{bottom:6%}
+ main .ch{min-height:calc(min(100vw,480px)*.9 + 128px);padding-top:32px}
+ main .wrap:has(>.hero__t){padding-block:26px 34px}main .hero__v:has(.wl)>img{margin-top:18px}
+ main .hh>.wrap{padding-block:26px 30px}main .hh>.wrap h1{margin-top:16px}main .hh .hh__t>p:not(.hh__g){margin:14px 0 20px}main .hh>.wrap .hh__v{margin-top:-14px}
+}
+@media (min-width:750px) and (max-width:899px){main .hh__in{height:620px}main .hh__in .hh__m{height:auto;width:42vw;left:54%}main .hh__in .hh__h small{top:38px}main .hh__in .hh__w{top:70px;margin-top:0}main .hh__in :is(.hh__l,.hh__r){bottom:44px}main .hh__in .hh__r{width:150px}}
+@media (max-width:749px){main .hh__in{padding-top:30px}main .hh__in .hh__l{padding-top:28px}main .hh__in .hh__r{padding-bottom:20px}main .ph .wrap{padding-block:26px 32px}}
+/* END HERO ROOM */
 
 /* 7 COMPARISON */
 .br-vs{position:relative;padding:66px 0 70px;background:#fff;color:#1a1a1a;overflow:hidden}.br-vs--c{background:#faf3df}.br-vs--d{background:radial-gradient(90% 80% at 50% 30%,#241d0e,#0c0c0d 70%);color:#fff}
