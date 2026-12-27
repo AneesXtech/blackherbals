@@ -13,15 +13,14 @@
     gum: { id: 53106510987606, name: 'Shilajit Gummies', sub: '1 jar (60 gummies)', price: 39.99, img: 'images/pack-1.webp' },
     resin: { id: 51961926025558, name: 'Shilajit Resin', sub: '1 Jar (30 g)', price: 39.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/Black_Roc_Shilajit_30g_Website.png?width=400', full: true, bg: 'cr-w' },
     d1: { id: 51985069506902, name: 'Shilajit Drops', sub: '1 bottle (25 ml)', price: 49.99, img: 'images/up-drops.webp', full: true },
-    capsules: { id: 55621829198166, name: 'Shilajit Capsules', sub: 'Nothing to mix', price: 39.99, img: 'images/up-capsules.webp', full: true },
-    jelly: { id: 55131756233046, name: 'Fresh Royal Jelly', sub: '50 g jar', price: 39.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=400', full: true, bg: 'cr-g', note: 'Not for anyone with asthma or a bee allergy' },
+    capsules: { id: 55621829198166, name: 'Shilajit Capsules', sub: '1 Jar (60 capsules)', price: 39.99, img: 'images/up-capsules.webp', full: true },
+    jelly: { id: 55131756233046, name: 'Fresh Royal Jelly', sub: '50 g', price: 39.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=400', full: true, bg: 'cr-g', note: 'Not for anyone with asthma or a bee allergy' },
     r20: { id: 51961925927254, name: 'Shilajit Resin', sub: '1 Jar (20 g)', price: 29.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/shilajit_20g.webp?width=400', full: true, bg: 'cr-g' },
     r40: { id: 52310927343958, name: 'Shilajit Resin', sub: '2 Jars (2 × 20 g)', price: 59.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/shilajit_20g.webp?width=400', full: true, bg: 'cr-g' },
     r60: { id: 52310948151638, name: 'Shilajit Resin', sub: '2 Jars (2 × 30 g)', price: 79.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/Black_Roc_Shilajit_30g_Website.png?width=400', full: true, bg: 'cr-w' },
     d2: { id: 52359427391830, name: 'Shilajit Drops', sub: '2 Bottles (2 × 25 ml)', price: 89.99, img: 'images/up-drops.webp', full: true },
     jelly2: { id: 55164756164950, name: 'Fresh Royal Jelly', sub: '100 g', price: 79.99, img: 'https://cdn.shopify.com/s/files/1/0963/8490/9654/files/file_00000000493c8211a6bc22ab798495f4.webp?width=400', full: true, bg: 'cr-g', note: 'Not for anyone with asthma or a bee allergy' }
   };
-  const SUGGEST = ['resin', 'd1', 'capsules', 'jelly'];
   /* PACKS: number of jars and the text for the bar at the bottom */
   const PACK = { 1: '1 Jar (60 gummies)', 2: '2 Jars (120 gummies)', 3: '3 Jars (180 gummies)' };
 
@@ -38,7 +37,7 @@
   if (diet.length > 3) { $('#dietList').innerHTML = diet.map(([t, a]) => `<li><h3>${t}</h3><p>${a}</p></li>`).join(''); $('#diet').hidden = false; }
 
   /* TRUSTPILOT: update these two numbers when they change. Checked on 26 December 2026. */
-  const TP = { score: 4.6, count: 22 };
+  const TP = { score: 4.6 };
   $$('[data-tp]').forEach(e => { e.textContent = TP[e.dataset.tp]; });
 
   /* Reviews copied word for word from Trustpilot and the live store. Last value: the product the review talks about, if it says so. */
@@ -178,16 +177,12 @@
     $$('[data-count]').forEach(e => e.textContent = n); $('#bag').hidden = !n;
     $('#items').innerHTML = ks.length ? ks.map(k => { const p = P[k]; return `<div class="ci">${pic(p)}<div><h3>${p.name}</h3><small>${p.sub}${p.note ? '. ' + p.note : ''}</small><br><span class="qty"><button type="button" data-q="-1" data-k="${k}" aria-label="Remove one ${p.name}">−</button><span>${cart[k]}</span><button type="button" data-q="1" data-k="${k}" aria-label="Add one ${p.name}">+</button></span></div><span class="p">${gbp(p.price * cart[k])}</span></div>`; }).join('')
       : '<div class="empty">Your bag is empty.<br><button class="btn" type="button" data-add-selected>ADD SHILAJIT GUMMIES</button></div>';
-    const has = ks.map(k => P[k].name), s = SUGGEST.filter(k => !has.includes(P[k].name));
-    $('#sug').hidden = !s.length;
-    $('#sugList').innerHTML = s.map(k => { const p = P[k]; return `<li><img class="${p.bg || ''}" src="${p.img}" alt=""><div><b>${p.name}</b><small>${p.note || p.sub}</small><span>${gbp(p.price)}</span><button class="btn" type="button" data-add="${k}" aria-label="Add ${p.name}">+ ADD</button></div></li>`; }).join('');
-    $$('[data-sug]').forEach(b => b.hidden = s.length < 3);
+    if (window.BRBag) BRBag.suggest(P, cart);
     $('#drawF').hidden = !ks.length;
     $('#total').textContent = gbp(ks.reduce((a, k) => a + P[k].price * cart[k], 0));
     $('#checkout').href = 'https://blackrocherbals.com/cart/' + ks.map(k => P[k].id + ':' + cart[k]).join(',');
     if (window.BRBag) BRBag.write(P, cart);
   };
-  $$('[data-sug]').forEach(b => b.onclick = () => $('#sugList').scrollBy({ left: 170 * b.dataset.sug, behavior: 'smooth' }));
   const draw = $('#draw'), shade = $('#shade'); let back;
   const toggle = on => {
     if (on && !draw.classList.contains('on')) back = document.activeElement;

@@ -8,7 +8,7 @@
   if (hd) { room(); addEventListener('resize', room); }
 
   /* TRUSTPILOT: update these two numbers when they change. Checked on 26 December 2026. */
-  const TP = { score: 4.6, count: 22 };
+  const TP = { score: 4.6 };
   $$('[data-tp]').forEach(e => { e.textContent = TP[e.dataset.tp]; });
 
   /* Reviews copied word for word from the live store and Trustpilot. Last value: the product the review is about. */

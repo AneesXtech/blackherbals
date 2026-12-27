@@ -19,7 +19,6 @@
     j50: { id: 55131756233046, name: 'Fresh Royal Jelly', sub: '50 g', price: 39.99, img: 'images/jelly-50.webp', note: NOTE },
     j100: { id: 55164756164950, name: 'Fresh Royal Jelly', sub: '100 g', price: 79.99, img: 'images/jelly-100.webp', note: NOTE }
   };
-  const SUGGEST = ['r30', 'd1', 'gum', 'caps', 'j50'];
 
   /* Cards: price, old price, % off and photo follow the chosen pack */
   const grid = $('#grid'), cards = $$('li[data-how]', grid);
@@ -46,16 +45,12 @@
     $$('[data-count]').forEach(e => { e.textContent = n; }); $('#bag').hidden = !n;
     $('#items').innerHTML = ks.length ? ks.map(k => { const p = P[k]; return `<div class="ci"><img class="full" src="${p.img}" alt=""><div><h3>${p.name}</h3><small>${p.sub}${p.note ? '. ' + p.note : ''}</small><br><span class="qty"><button type="button" data-q="-1" data-k="${k}" aria-label="Remove one ${p.name}">−</button><span>${cart[k]}</span><button type="button" data-q="1" data-k="${k}" aria-label="Add one ${p.name}">+</button></span></div><span class="p">${gbp(p.price * cart[k])}</span></div>`; }).join('')
       : '<div class="empty">Your bag is empty.<br><button class="btn" type="button" data-close>KEEP SHOPPING</button></div>';
-    const has = ks.map(k => P[k].name), s = SUGGEST.filter(k => !has.includes(P[k].name));
-    $('#sug').hidden = !s.length || !ks.length;
-    $('#sugList').innerHTML = s.map(k => { const p = P[k]; return `<li><img src="${p.img}" alt=""><div><b>${p.name}</b><small>${p.note || p.sub}</small><span>${gbp(p.price)}</span><button class="btn" type="button" data-add="${k}" aria-label="Add ${p.name}">+ ADD</button></div></li>`; }).join('');
-    $$('[data-sug]').forEach(b => { b.hidden = s.length < 3; });
+    if (window.BRBag) BRBag.suggest(P, cart);
     $('#drawF').hidden = !ks.length;
     $('#total').textContent = gbp(ks.reduce((a, k) => a + P[k].price * cart[k], 0));
     $('#checkout').href = 'https://blackrocherbals.com/cart/' + ks.map(k => P[k].id + ':' + cart[k]).join(',');
     try { localStorage.setItem('br_shop_cart', JSON.stringify(cart)); } catch (e) { }
   };
-  $$('[data-sug]').forEach(b => b.addEventListener('click', () => $('#sugList').scrollBy({ left: 170 * b.dataset.sug, behavior: 'smooth' })));
   const draw = $('#draw'), shade = $('#shade'); let back;
   const toggle = on => {
     if (on && !draw.classList.contains('on')) back = document.activeElement;
@@ -92,14 +87,9 @@
 
   /* Things come in when you reach them. Without this script everything simply shows. */
   document.documentElement.classList.add('js');
-  seen($$('.rise,.sl'), (e, on, io) => { if (on) { e.classList.add('in'); io.unobserve(e); } }, { rootMargin: '0px 0px -7% 0px' });
+  seen($$('.rise,.pg'), (e, on, io) => { if (on) { e.classList.add('in'); io.unobserve(e); } }, { rootMargin: '0px 0px -7% 0px' });
 
-  /* Product slider */
-  const go = $$('[data-go]'), step = () => cards[1].offsetLeft - cards[0].offsetLeft;
   cards.forEach((c, i) => c.style.setProperty('--d', i));
-  const ends = () => { go[0].disabled = grid.scrollLeft < 8; go[1].disabled = grid.scrollLeft > grid.scrollWidth - grid.clientWidth - 8; };
-  go.forEach(b => b.addEventListener('click', () => grid.scrollBy({ left: step() * b.dataset.go, behavior: calm.matches ? 'auto' : 'smooth' })));
-  grid.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
 
   /* Audio: the owner's own summary. Nothing loads before you press play. */
   const au = $('#au'), so = $('audio', au), pb = $('button', au), rg = $('input', au), tm = $('#aut'), w = $('.au__w', au), mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'), LONG = 139;
@@ -109,28 +99,41 @@
   [['play', true], ['pause', false]].forEach(([e, on]) => so.addEventListener(e, () => { au.classList.toggle('on', on); pb.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ': What is shilajit?'); }));
   rg.addEventListener('input', () => { so.currentTime = +rg.value; at(); });
 
-  /* Customer videos: the one in the middle is big, it plays in place */
-  const tr = $('#vids'), vc = $$('li', tr), arrow = $$('[data-vid]'), front = new Map(vc.map(c => [c, $('button', c)])); let cur = -1, vraf;
-  const mark = i => { if (i === cur) return; if (cur > -1 && $('iframe', vc[cur])) $('div', vc[cur]).replaceChildren(front.get(vc[cur])); cur = i; vc.forEach((c, j) => c.classList.toggle('on', j === i)); arrow[0].disabled = !i; arrow[1].disabled = i === vc.length - 1; };
-  const show = (i, soft = true) => tr.scrollTo({ left: vc[i].offsetLeft - (tr.clientWidth - vc[i].offsetWidth) / 2, behavior: soft && !calm.matches ? 'smooth' : 'instant' });
-  const near = () => { const m = tr.scrollLeft + tr.clientWidth / 2; return vc.reduce((b, c, i) => Math.abs(c.offsetLeft + c.offsetWidth / 2 - m) < Math.abs(vc[b].offsetLeft + vc[b].offsetWidth / 2 - m) ? i : b, 0); };
-  tr.addEventListener('scroll', () => { cancelAnimationFrame(vraf); vraf = requestAnimationFrame(() => mark(near())); }, { passive: true });
-  arrow.forEach(b => b.addEventListener('click', () => show(Math.max(0, Math.min(vc.length - 1, cur + +b.dataset.vid)))));
+  /* Customer videos: a round of cards. The one in front plays in place. It turns by itself until you touch it. */
+  const tr = $('#vids'), vb = $('.vd__b'), vc = $$('li', tr), dots = $$('button', $('#vdD')), N = vc.length, front = new Map(vc.map(c => [c, $('button', c)])), was = new Map(); let cur = 2, tick, hands = false, over = false, inView = false;
+  const place = () => vc.forEach((c, i) => {
+    let o = i - cur; if (o > N / 2) o -= N; if (o < -N / 2) o += N; const far = Math.abs(o - (was.get(c) ?? o)) > 2; was.set(c, o);
+    if (far) c.classList.add('skip'); c.style.setProperty('--o', o); c.style.setProperty('--a', Math.abs(o)); c.classList.toggle('on', !o); front.get(c).tabIndex = o ? -1 : 0; if (far) { void c.offsetWidth; c.classList.remove('skip'); }
+    if (o && $('iframe', c)) $('div', c).replaceChildren(front.get(c));
+  });
+  const auto = () => { clearTimeout(tick); const on = !hands && !over && inView && !calm.matches; vb.classList.toggle('auto', on); if (on) tick = setTimeout(() => turn(1), 5500); };
+  const turn = n => { cur = (cur + n + N) % N; place(); dots.forEach((d, i) => { if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); auto(); };
+  const mine = n => { hands = true; turn(n); };
+  $$('[data-vid]').forEach(b => b.addEventListener('click', () => mine(+b.dataset.vid))); dots.forEach((d, i) => d.addEventListener('click', () => mine(i - cur)));
+  vb.addEventListener('mouseenter', () => { over = true; auto(); }); vb.addEventListener('mouseleave', () => { over = false; auto(); }); vb.addEventListener('focusin', () => { over = true; auto(); }); vb.addEventListener('focusout', () => { over = false; auto(); });
+  let sx = null, moved = false; tr.addEventListener('pointerdown', e => { sx = e.clientX; moved = false; }); addEventListener('pointerup', e => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 36) { moved = true; mine(d < 0 ? 1 : -1); } }); addEventListener('pointercancel', () => { sx = null; });
   vc.forEach((c, i) => front.get(c).addEventListener('click', () => {
-    if (i !== cur) return show(i);
+    if (moved) { moved = false; return; } hands = true; auto(); if (i !== cur) return mine(was.get(c));
     so.pause(); const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${c.dataset.yt}?autoplay=1&playsinline=1&rel=0`; f.title = 'Customer video ' + (i + 1); f.allow = 'autoplay; encrypted-media; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; $('div', c).replaceChildren(f);
   }));
-  show(2, false); mark(2); let vw = innerWidth; addEventListener('resize', () => { if (innerWidth !== vw) { vw = innerWidth; show(cur, false); } });
+  turn(0); seen([tr], (e, on) => { inView = on; auto(); }, { threshold: .3 });
+
+  /* Royal jelly: photos and sizes */
+  const ji = $('#jlI'), jb = $$('button', $('#jlS')), ja = $('#jlA'); let jn = 0;
+  const pic = n => { jn = (n + jb.length) % jb.length; jb.forEach((b, i) => { if (i === jn) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); ji.src = `images/j-${jn + 1}.webp`; ji.alt = jb[jn].dataset.alt; ji.classList.remove('go'); void ji.offsetWidth; ji.classList.add('go'); };
+  jb.forEach((b, i) => b.addEventListener('click', () => pic(i))); $$('[data-jl]').forEach(b => b.addEventListener('click', () => pic(jn + +b.dataset.jl)));
+  let jx = null; ji.addEventListener('touchstart', e => { jx = e.touches[0].clientX; }, { passive: true }); ji.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - jx; if (Math.abs(d) > 36) pic(jn + (d < 0 ? 1 : -1)); });
+  $('#jlO').addEventListener('change', e => { ja.dataset.add = e.target.value; $('span', ja).textContent = e.target.dataset.now; }); ja.addEventListener('click', () => fly(ji));
 
   /* Moving rows rest when you cannot see them */
   seen([$('#strip'), $('#belt')], (e, on) => { $('ul', e).style.animationPlayState = on ? '' : 'paused'; });
 
-  /* Hero: light snow, and the products answer to the mouse. Take data-snow off the section to stop the snow. */
-  const hero = $('.hh'), cv = $('#snow'), g = cv.getContext('2d'); let live = false, raf, to = 0, mx = 0, W, H, D = [];
-  const fit = () => { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; D = 'snow' in hero.dataset ? Array.from({ length: wide.matches ? 58 : 30 }, () => { const z = Math.random(); return { x: Math.random() * W, y: Math.random() * H, r: .8 + z * 2, v: .22 + z * .6, a: .25 + z * .5, p: Math.random() * 6.3 }; }) : []; };
+  /* Hero: gold sparks for the New Year, and the products answer to the mouse. Take data-gold off the section to stop the sparks. */
+  const hero = $('.hh'), cv = $('#sparks'), g = cv.getContext('2d'); let live = false, raf, to = 0, mx = 0, W, H, D = [];
+  const fit = () => { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; D = 'gold' in hero.dataset ? Array.from({ length: wide.matches ? 58 : 30 }, () => { const z = Math.random(); return { x: Math.random() * W, y: Math.random() * H, r: .8 + z * 2, v: .22 + z * .6, a: .25 + z * .5, p: Math.random() * 6.3 }; }) : []; };
   const frame = t => {
-    g.clearRect(0, 0, W, H); g.fillStyle = '#fff6df';
-    D.forEach(d => { d.y += d.v; if (d.y > H + 4) d.y = -4; g.globalAlpha = d.a; g.beginPath(); g.arc(d.x + Math.sin(t / 1900 + d.p) * 14, d.y, d.r, 0, 6.3); g.fill(); });
+    g.clearRect(0, 0, W, H); g.fillStyle = '#f5da7c';
+    D.forEach(d => { d.y -= d.v; if (d.y < -4) d.y = H + 4; g.globalAlpha = d.a * (.55 + .45 * Math.sin(t / 420 + d.p * 5)); g.beginPath(); g.arc(d.x + Math.sin(t / 1900 + d.p) * 14, d.y, d.r, 0, 6.3); g.fill(); });
     if (Math.abs(to - mx) > .02) { mx += (to - mx) * .07; hero.style.setProperty('--mx', mx.toFixed(2)); }
     raf = requestAnimationFrame(frame);
   };

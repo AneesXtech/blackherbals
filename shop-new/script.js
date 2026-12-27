@@ -19,7 +19,6 @@
     j50: { id: 55131756233046, name: 'Fresh Royal Jelly', sub: '50 g', price: 39.99, img: 'images/jelly-50.webp', note: NOTE },
     j100: { id: 55164756164950, name: 'Fresh Royal Jelly', sub: '100 g', price: 79.99, img: 'images/jelly-100.webp', note: NOTE }
   };
-  const SUGGEST = ['r30', 'd1', 'gum', 'caps', 'j50'];
 
   /* Cards: price, old price, % off and photo follow the chosen pack */
   const grid = $('#grid'), cards = $$('li[data-how]', grid), tile = $('[data-tile]', grid), now = c => +$('select', c).selectedOptions[0].dataset.now;
@@ -65,16 +64,12 @@
     $$('[data-count]').forEach(e => { e.textContent = n; }); $('#bag').hidden = !n;
     $('#items').innerHTML = ks.length ? ks.map(k => { const p = P[k]; return `<div class="ci"><img class="full" src="${p.img}" alt=""><div><h3>${p.name}</h3><small>${p.sub}${p.note ? '. ' + p.note : ''}</small><br><span class="qty"><button type="button" data-q="-1" data-k="${k}" aria-label="Remove one ${p.name}">−</button><span>${cart[k]}</span><button type="button" data-q="1" data-k="${k}" aria-label="Add one ${p.name}">+</button></span></div><span class="p">${gbp(p.price * cart[k])}</span></div>`; }).join('')
       : '<div class="empty">Your bag is empty.<br><button class="btn" type="button" data-close>KEEP SHOPPING</button></div>';
-    const has = ks.map(k => P[k].name), s = SUGGEST.filter(k => !has.includes(P[k].name));
-    $('#sug').hidden = !s.length || !ks.length;
-    $('#sugList').innerHTML = s.map(k => { const p = P[k]; return `<li><img src="${p.img}" alt=""><div><b>${p.name}</b><small>${p.note || p.sub}</small><span>${gbp(p.price)}</span><button class="btn" type="button" data-add="${k}" aria-label="Add ${p.name}">+ ADD</button></div></li>`; }).join('');
-    $$('[data-sug]').forEach(b => { b.hidden = s.length < 3; });
+    if (window.BRBag) BRBag.suggest(P, cart);
     $('#drawF').hidden = !ks.length;
     $('#total').textContent = gbp(ks.reduce((a, k) => a + P[k].price * cart[k], 0));
     $('#checkout').href = 'https://blackrocherbals.com/cart/' + ks.map(k => P[k].id + ':' + cart[k]).join(',');
     try { localStorage.setItem('br_shop_cart', JSON.stringify(cart)); } catch (e) { }
   };
-  $$('[data-sug]').forEach(b => b.addEventListener('click', () => $('#sugList').scrollBy({ left: 170 * b.dataset.sug, behavior: 'smooth' })));
   const draw = $('#draw'), shade = $('#shade'); let back;
   const toggle = on => {
     if (on && !draw.classList.contains('on')) back = document.activeElement;

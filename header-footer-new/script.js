@@ -11,7 +11,25 @@
     if (badge.textContent === String(n)) return; const up = n > +badge.textContent; badge.textContent = n; badge.hidden = !n; badge.parentNode.setAttribute('aria-label', `Your bag, ${n} ${n === 1 ? 'item' : 'items'}`);
     if (up) { badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop'); }
   };
+  /* SLIDER IN THE SIDE CART. o = shop key, how many, words, price now, price before, picture. */
+  const MORE = [
+    ['Shilajit Resin', 'shilajit-resin-new', [['r30', 1, '1 jar, 30 g', 39.99, 53, 'resin-30'], ['r20', 1, '1 jar, 20 g', 29.99, 42.35, 'resin-20'], ['r40', 1, '2 jars, 20 g', 59.99, 85, 'resin-40'], ['r60', 1, '2 jars, 30 g', 79.99, 106, 'resin-60']]],
+    ['Shilajit Drops', 'shilajit-drops-new', [['d1', 1, '1 bottle', 49.99, 59.99, 'drops-1'], ['d2', 1, '2 bottles', 89.99, 109.99, 'drops-2']]],
+    ['Shilajit Gummies', 'shilajit-gummies-new', [['gum', 1, '1 jar', 39.99, 65, 'gummies-1'], ['gum', 2, '2 jars', 79.98, 130, 'gummies-2'], ['gum', 3, '3 jars', 119.97, 195, 'gummies-3']]],
+    ['Shilajit Capsules', 'shilajit-capsules-new', [['caps', 1, '1 jar', 39.99, 70, 'capsules-1'], ['caps', 2, '2 jars', 79.98, 140, 'capsules-2'], ['caps', 3, '3 jars', 119.97, 210, 'capsules-3']]],
+    ['Fresh Royal Jelly', 'royal-jelly-new', [['j50', 1, '50 g jar', 39.99, 60, 'jelly-50'], ['j100', 1, '100 g', 79.99, 120, 'jelly-100']]]
+  ], pound = n => '£' + n.toFixed(2), pics = '../header-footer-new/images/b-';
+  const ends = () => { const u = $('#sugList'); if (!u) return; const max = u.scrollWidth - u.clientWidth; $('[data-br-sl="-1"]').disabled = u.scrollLeft < 6; $('[data-br-sl="1"]').disabled = u.scrollLeft > max - 6; $$('[data-br-sl]').forEach(b => { b.hidden = max < 6; }); };
+  addEventListener('click', e => { const b = e.target.closest('[data-br-sl]'); if (!b) return; const u = $('#sugList'); u.scrollBy({ left: (u.firstElementChild.offsetWidth + 12) * b.dataset.brSl, behavior: calm.matches ? 'auto' : 'smooth' }); });
+  addEventListener('change', e => { const s = e.target; if (!s.matches('#sugList select')) return; const o = s.selectedOptions[0].dataset, c = s.closest('li'), i = $('img', c); $('strong', c).textContent = pound(+o.now); $('s', c).textContent = pound(+o.old); i.src = o.img; if (!calm.matches && i.animate) i.animate([{ opacity: .2, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'ease-out' }); });
+  addEventListener('resize', ends); addEventListener('transitionend', e => { if (e.target.id === 'draw') ends(); });
   window.BRBag = {
+    suggest: (P, cart) => {
+      const u = $('#sugList'); if (!u) return; const own = Object.fromEntries(Object.keys(P).map(k => [KEY[P[k].id], k])), kinds = new Set(Object.keys(cart).filter(k => cart[k] > 0 && P[k]).map(k => KEY[P[k].id][0]));
+      const L = MORE.filter(m => !kinds.has(m[2][0][0][0]) && m[2].every(o => own[o[0]])), sig = L.map(m => m[1]).join(); $('#sug').hidden = !L.length; if (u.dataset.sig === sig) return; u.dataset.sig = sig;
+      u.innerHTML = L.map(([name, dir, os]) => `<li><a class="pc__i" href="../${dir}/index.html"><img src="${pics}${os[0][5]}.webp" alt="BlackRoc ${name}" width="420" height="373"></a><div><b>${name}</b><p><strong>${pound(os[0][3])}</strong><s>${pound(os[0][4])}</s></p><select aria-label="${name}: choose a pack">${os.map(o => `<option value="${own[o[0]]}" data-n="${o[1]}" data-now="${o[3]}" data-old="${o[4]}" data-img="${pics}${o[5]}.webp">${o[2]}</option>`).join('')}</select><button class="btn" type="button" data-add-card aria-label="Add ${name}">ADD TO CART</button></div></li>`).join('');
+      u.scrollLeft = 0; if (!u.dataset.on) { u.dataset.on = 1; u.addEventListener('scroll', ends, { passive: true }); } requestAnimationFrame(ends);
+    },
     read: P => { const c = all(), o = {}; for (const k in P) { const n = c[KEY[P[k].id]]; if (n > 0) o[k] = n; } return o; },
     write: (P, cart) => { const c = all(); for (const k in P) { const s = KEY[P[k].id]; if (cart[k] > 0) c[s] = cart[k]; else delete c[s]; } try { localStorage.setItem('br_shop_cart', JSON.stringify(c)); } catch (e) { } paint(); }
   };
@@ -54,5 +72,27 @@
     groups.forEach(b => b.addEventListener('click', () => { if (!small.matches) return; const on = b.getAttribute('aria-expanded') !== 'true'; groups.forEach(g => set(g, g === b && on)); }));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }); $$('.br-ft,.br-ft__x').forEach(e => io.observe(e));
     if (/[?&]customer_posted=true/.test(location.search)) { const f = $('.br-ft form'); f.innerHTML = '<h2>Thank You. You Are In.</h2>'; f.scrollIntoView({ block: 'center' }); }
+  });
+  /* Comparison: the rows come in when you reach them */
+  addEventListener('DOMContentLoaded', () => { const v = $$('.br-vs'); if (calm.matches || !v.length) return; const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }), { rootMargin: '0px 0px -22% 0px' }); v.forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('go'); o.observe(e); } }); });
+  /* ORDER MESSAGE and the bag at the side. The message is kept while you shop and goes with the checkout link. In Shopify it is cart.note. */
+  const NK = 'br_note', OLD = { r20: 42.35, r30: 53, r40: 85, r60: 106, d1: 59.99, d2: 109.99, gum: 65, caps: 70, j50: 60, j100: 120 }, NOW = { r20: 29.99, r30: 39.99, r40: 59.99, r60: 79.99, d1: 49.99, d2: 89.99, gum: 39.99, caps: 39.99, j50: 39.99, j100: 79.99 }, gbp = n => '£' + n.toFixed(2);
+  const word = v => { try { if (v === undefined) return localStorage.getItem(NK) || ''; localStorage.setItem(NK, v); } catch (e) { } return v || ''; };
+  addEventListener('click', e => { const a = e.target.closest('a[href*="blackrocherbals.com/cart"]'); if (!a) return; const u = new URL(a.href), n = word().trim(); if (n) u.searchParams.set('note', n); else u.searchParams.delete('note'); a.href = u.href; }, true);
+  addEventListener('DOMContentLoaded', () => {
+    const boxes = $$('[data-br-note]'); let said;
+    const fill = from => boxes.forEach(t => { const v = word(), p = t.closest('.br-nt'); if (t !== from) t.value = v; $('[data-br-left]', p).textContent = v ? `${250 - v.length} letters left` : ''; $$('[data-br-say]', p).forEach(b => b.setAttribute('aria-pressed', v.includes(b.dataset.brSay))); });
+    const saved = p => { clearTimeout(said); said = setTimeout(() => { const s = $('[data-br-said]', p); s.textContent = word().trim() ? 'Saved with your order' : ''; }, 500); };
+    boxes.forEach(t => t.addEventListener('input', () => { word(t.value); fill(t); saved(t.closest('.br-nt')); }));
+    $$('[data-br-say]').forEach(b => b.addEventListener('click', () => { const s = b.dataset.brSay, v = word(), has = v.includes(s), n = has ? v.replace(s, '').replace(/ {2,}/g, ' ').trim() : (v.trim() + ' ' + s).trim(); if (n.length > 250) return; word(n); fill(); saved(b.closest('.br-nt')); }));
+    fill();
+    const box = $('.br-dr #items'); if (!box) return;
+    const save = $('#brSave'), flat = s => s.replace(/\s+/g, ' ').trim();
+    const WAS = { '1 jar (20 g)': 42.35, '1 jar (30 g)': 53, '2 jars (2 × 20 g)': 85, '2 jars (2 × 30 g)': 106, '1 bottle (25 ml)': 59.99, '2 bottles (2 × 25 ml)': 109.99, '1 jar (60 gummies)': 65, '1 jar (60 capsules)': 70, '60 gummies': 65, '60 capsules': 70, '50 g': 60, '100 g': 120 };
+    const look = () => {
+      const c = all(), off = Object.keys(c).filter(k => IDS[k] && c[k] > 0).reduce((a, k) => a + (OLD[k] - NOW[k]) * c[k], 0); save.hidden = off < .01; $('b', save).textContent = gbp(off);
+      $$('.ci', box).forEach(r => { const o = WAS[flat($('small', r).textContent).split('. ')[0].toLowerCase()], p = $('.p', r), n = +$('.qty span', r).textContent; if (o && !$('s', p)) { const s = document.createElement('s'); s.textContent = gbp(o * n); p.append(s); } });
+    };
+    look(); new MutationObserver(look).observe(box, { childList: true });
   });
 })();
